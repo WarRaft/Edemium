@@ -227,7 +227,6 @@ effect array udg_CreepCastEffect
 integer udg_IG_ItemEffect_Helmet = 0
 integer udg_IG_ItemEffect_Pauldrons = 0
 boolean array udg_EM_Boss
-leaderboard udg_HandleBoard = null
 boolean array udg_TutorialHint
 boolean udg_TutorialHintsOn = false
 boolean array udg_Difficulty_Unlocked
@@ -2080,35 +2079,17 @@ function InitTrig_Initialisation
     gg_trg_Initialisation = CreateTrigger()
     TriggerAddAction(gg_trg_Initialisation, function Trig_Initialisation_Actions)
 endfunction
-function Trig_Initialisation_Elapsed_Func006Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x68303036) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Initialisation_Elapsed_Func006Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x68303132) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Initialisation_Elapsed_Func006Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6830304B) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Initialisation_Elapsed_Func006A
-    if Trig_Initialisation_Elapsed_Func006Func001C() then
+    if GetUnitTypeId(GetEnumUnit()) == 0x6830304B then
         SetUnitUserData(GetEnumUnit(), 10)
         SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
     else
-        if Trig_Initialisation_Elapsed_Func006Func001Func001C() then
+        if GetUnitTypeId(GetEnumUnit()) == 0x68303132 then
             AddItemToStockBJ(0x49303047, GetEnumUnit(), 1, 1)
             SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
             UnitAddAbilityBJ(0x416E6575, GetEnumUnit())
         else
-            if Trig_Initialisation_Elapsed_Func006Func001Func001Func001C() then
+            if GetUnitTypeId(GetEnumUnit()) == 0x68303036 then
                 SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
                 UnitAddAbilityBJ(0x416E6575, GetEnumUnit())
                 UnitAddAbilityBJ(0x41303241, GetEnumUnit())
@@ -2120,14 +2101,8 @@ function Trig_Initialisation_Elapsed_Func140A
     ShowUnitHide(GetEnumUnit())
     GroupAddUnitSimple(GetEnumUnit(), udg_SecretGroup)
 endfunction
-function Trig_Initialisation_Elapsed_Func144Func001C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303042) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Initialisation_Elapsed_Func144A
-    if Trig_Initialisation_Elapsed_Func144Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303042 then
         ShowDestructableBJ(false, GetEnumDestructable())
     endif
 endfunction
@@ -2290,26 +2265,8 @@ function InitTrig_Initialisation_Elapsed
     TriggerRegisterTimerEventSingle(gg_trg_Initialisation_Elapsed, 0.00)
     TriggerAddAction(gg_trg_Initialisation_Elapsed, function Trig_Initialisation_Elapsed_Actions)
 endfunction
-function Trig_Initialisation_Dialog_Func001Func020Func040C returns boolean
-    if not (not udg_CC_SecretUnlocked[udg_RandomNumber]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Initialisation_Dialog_Func001Func020C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Initialisation_Dialog_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[1]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Initialisation_Dialog_Actions
-    if Trig_Initialisation_Dialog_Func001C() then
+    if GetClickedButtonBJ() == udg_DialogButton[1] then
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Artefactorium)
         UnitAddItemByIdSwapped(0x4930304C, gg_unit_H000_0004)
         ConditionalTriggerExecute(gg_trg_Tutorial_Initialisation)
@@ -2336,7 +2293,7 @@ function Trig_Initialisation_Dialog_Actions
         EnableTrigger(gg_trg_Item_Pickup)
         udg_TutorialHintsOn = false
         EnablePreSelect(false, false)
-        if Trig_Initialisation_Dialog_Func001Func020C() then
+        if GetClickedButtonBJ() == udg_DialogButton[2] then
             CinematicModeExBJ(false, GetPlayersAll(), 2.00)
             CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 2.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 100.00, 100.00, 100.00, 0.00)
             UnitAddItemByIdSwapped(0x4930304C, gg_unit_H000_0004)
@@ -2367,7 +2324,7 @@ function Trig_Initialisation_Dialog_Actions
             RemoveLocation(udg_Point)
             CameraSetupApplyForceDuration(udg_Camera, true, 0.00)
             udg_RandomNumber = GetRandomInt(1, 20)
-            if Trig_Initialisation_Dialog_Func001Func020Func040C() then
+            if not udg_CC_SecretUnlocked[udg_RandomNumber] then
                 AddItemToStockBJ(udg_SecretsList[udg_RandomNumber], gg_unit_n009_0061, 1, 1)
             endif
             udg_EM_Generate = 1
@@ -2674,18 +2631,12 @@ function InitTrig_CodeGen_Init
     gg_trg_CodeGen_Init = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Init, function Trig_CodeGen_Init_Actions)
 endfunction
-function Trig_CodeGen_Save_Func001Func001C returns boolean
-    if not udg_CC_SecretUnlocked[GetForLoopIndexA()] then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Save_Actions
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 20
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_CodeGen_Save_Func001Func001C() then
+        if udg_CC_SecretUnlocked[GetForLoopIndexA()] then
             udg_SecretUnlocked[GetForLoopIndexA()] = 1
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -2864,16 +2815,10 @@ function InitTrig_CodeGen_Save_4
     gg_trg_CodeGen_Save_4 = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Save_4, function Trig_CodeGen_Save_4_Actions)
 endfunction
-function Trig_CodeGen_Load_Func004C returns boolean
-    if not (not udg_SaveLoad_Valid) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Load_Actions
     udg_Code = udg_ImportCode1
     CodeGen_Load(udg_Code)
-    if Trig_CodeGen_Load_Func004C() then
+    if not udg_SaveLoad_Valid then
         return
     endif
     udg_LoadCount = 0
@@ -2929,12 +2874,6 @@ function InitTrig_CodeGen_Load
     gg_trg_CodeGen_Load = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Load, function Trig_CodeGen_Load_Actions)
 endfunction
-function Trig_CodeGen_Load_2_Func005C returns boolean
-    if not (not udg_SaveLoad_Valid) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Load_2_Actions
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 4
@@ -2945,7 +2884,7 @@ function Trig_CodeGen_Load_2_Actions
     endloop
     udg_Code = udg_ImportCode2
     CodeGen_Load(udg_Code)
-    if Trig_CodeGen_Load_2_Func005C() then
+    if not udg_SaveLoad_Valid then
         return
     endif
     udg_LoadCount = 0
@@ -3011,16 +2950,10 @@ function InitTrig_CodeGen_Load_2
     gg_trg_CodeGen_Load_2 = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Load_2, function Trig_CodeGen_Load_2_Actions)
 endfunction
-function Trig_CodeGen_Load_3_Func004C returns boolean
-    if not (not udg_SaveLoad_Valid) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Load_3_Actions
     udg_Code = udg_ImportCode3
     CodeGen_Load(udg_Code)
-    if Trig_CodeGen_Load_3_Func004C() then
+    if not udg_SaveLoad_Valid then
         return
     endif
     udg_LoadCount = 0
@@ -3040,16 +2973,10 @@ function InitTrig_CodeGen_Load_3
     gg_trg_CodeGen_Load_3 = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Load_3, function Trig_CodeGen_Load_3_Actions)
 endfunction
-function Trig_CodeGen_Load_4_Func004C returns boolean
-    if not (not udg_SaveLoad_Valid) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Load_4_Actions
     udg_Code = udg_ImportCode4
     CodeGen_Load(udg_Code)
-    if Trig_CodeGen_Load_4_Func004C() then
+    if not udg_SaveLoad_Valid then
         return
     endif
     udg_LoadCount = 0
@@ -3079,53 +3006,23 @@ function InitTrig_CodeGen_Load_4
     gg_trg_CodeGen_Load_4 = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Load_4, function Trig_CodeGen_Load_4_Actions)
 endfunction
-function Trig_CodeGen_Other_Func002Func003Func001C returns boolean
-    if not (GetForLoopIndexA() == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func002Func003C returns boolean
-    if not (GetForLoopIndexA() == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Other_Func005Func002Func002A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_CodeGen_Other_Func005Func002C returns boolean
-    if not (udg_EM_LevelCV[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))] == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func005Func003C returns boolean
-    if not (udg_EM_LevelDiscovered[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func005Func004C returns boolean
-    if not (udg_EM_TargetCV == R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Other_Func005A
     SetUnitUserData(GetEnumUnit(), udg_EM_LevelCV[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))])
-    if Trig_CodeGen_Other_Func005Func002C() then
+    if udg_EM_LevelCV[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))] == 8 then
         udg_Point = GetUnitLoc(GetEnumUnit())
         EnumDestructablesInCircleBJ(50.00, udg_Point, function Trig_CodeGen_Other_Func005Func002Func002A)
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Pearlescence.mdl")
         CreateDestructableLoc(0x42303139, udg_Point, 270.00, 12.00, 0)
         RemoveLocation(udg_Point)
     endif
-    if Trig_CodeGen_Other_Func005Func003C() then
+    if udg_EM_LevelDiscovered[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()))] == 1 then
         udg_Target = GetEnumUnit()
         ConditionalTriggerExecute(gg_trg_CodeGen_Dungeon)
     endif
-    if Trig_CodeGen_Other_Func005Func004C() then
+    if udg_EM_TargetCV == R2I(GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit())) then
         udg_EM_Target = GetEnumUnit()
         udg_TargetPoint = GetUnitLoc(udg_EM_Target)
         CreateDestructableLoc(0x42303141, udg_TargetPoint, 0.00, 0.30, 0)
@@ -3133,193 +3030,43 @@ function Trig_CodeGen_Other_Func005A
         RemoveLocation(udg_TargetPoint)
     endif
 endfunction
-function Trig_CodeGen_Other_Func008Func002Func003Func001C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303136) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Other_Func008Func002Func003A
-    if Trig_CodeGen_Other_Func008Func002Func003Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303136 then
         udg_Point = GetDestructableLoc(GetEnumDestructable())
         CreateDestructableLoc(0x42303146, udg_Point, 270.00, 12.00, 0)
         RemoveLocation(udg_Point)
         RemoveDestructable(GetEnumDestructable())
     endif
-endfunction
-function Trig_CodeGen_Other_Func008Func002C returns boolean
-    if not (udg_TierUnlocked == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func008Func007Func001C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303136) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_CodeGen_Other_Func008Func007A
-    if Trig_CodeGen_Other_Func008Func007Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303136 then
         udg_Point = GetDestructableLoc(GetEnumDestructable())
         CreateDestructableLoc(0x42303146, udg_Point, 270.00, 12.00, 0)
         RemoveLocation(udg_Point)
         RemoveDestructable(GetEnumDestructable())
     endif
-endfunction
-function Trig_CodeGen_Other_Func008C returns boolean
-    if not (udg_TierUnlocked == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func010Func001Func001C returns boolean
-    if not (udg_SecretUnlocked[GetForLoopIndexA()] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func010Func001C returns boolean
-    if not (udg_ART[GetForLoopIndexA()] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func011C returns boolean
-    if not (udg_ART[7] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func012C returns boolean
-    if not (udg_ART[12] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func013C returns boolean
-    if not (udg_ART[16] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func015C returns boolean
-    if not (udg_AS_AbilityStudied[1] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func016C returns boolean
-    if not (udg_AS_AbilityStudied[2] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func017C returns boolean
-    if not (udg_AS_AbilityStudied[3] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func018C returns boolean
-    if not (udg_AS_AbilityStudied[4] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func019C returns boolean
-    if not (udg_AS_AbilityStudied[5] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func020C returns boolean
-    if not (udg_AS_AbilityStudied[6] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func021C returns boolean
-    if not (udg_AS_AbilityStudied[7] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func022C returns boolean
-    if not (udg_AS_AbilityStudied[8] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func023C returns boolean
-    if not (udg_AS_AbilityStudied[9] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func024C returns boolean
-    if not (udg_AS_AbilityStudied[10] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func025C returns boolean
-    if not (udg_AS_AbilityStudied[11] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func026C returns boolean
-    if not (udg_AS_AbilityStudied[12] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func029Func002Func004Func001Func001C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func029Func002Func004Func001C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func029Func002Func004C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Other_Func029Func002C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(GetEnumUnit())] > 0) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_CodeGen_Other_Func029A
     udg_Target = GetEnumUnit()
-    if Trig_CodeGen_Other_Func029Func002C() then
+    if udg_AS_Value[GetUnitUserData(GetEnumUnit())] > 0 then
         udg_Point = GetUnitLoc(udg_Target)
         CreateDestructableLoc(0x42303037, udg_Point, 0.00, 0.50, 0)
         RemoveLocation(udg_Point)
-        if Trig_CodeGen_Other_Func029Func002Func004C() then
+        if udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 1 then
             udg_MagneticField[1] = GetLastCreatedDestructable()
             udg_AS_Logic[1] = true
             udg_AS_SeriesNumber = 1
             CreateTextTagUnitBJ("TRIGSTR_6487", udg_Target, 0, 15.00, 100, 100, 100, 0)
             udg_AS_TextNumber[1] = GetLastCreatedTextTag()
         else
-            if Trig_CodeGen_Other_Func029Func002Func004Func001C() then
+            if udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 2 then
                 udg_MagneticField[2] = GetLastCreatedDestructable()
                 udg_AS_Logic[2] = true
                 udg_AS_SeriesNumber = 2
                 CreateTextTagUnitBJ("TRIGSTR_6488", udg_Target, 0, 15.00, 100, 100, 100, 0)
                 udg_AS_TextNumber[2] = GetLastCreatedTextTag()
             else
-                if Trig_CodeGen_Other_Func029Func002Func004Func001Func001C() then
+                if udg_AS_Value[GetUnitUserData(GetEnumUnit())] == 3 then
                     udg_MagneticField[3] = GetLastCreatedDestructable()
                     udg_AS_Logic[3] = true
                     udg_AS_SeriesNumber = 3
@@ -3345,11 +3092,11 @@ function Trig_CodeGen_Other_Actions
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_AugmentCost[GetForLoopIndexA()] = udg_AugmentLevel[GetForLoopIndexA()] * 10
         udg_AugmentCost[GetForLoopIndexA()] = udg_AugmentCost[GetForLoopIndexA()] + 50
-        if Trig_CodeGen_Other_Func002Func003C() then
+        if GetForLoopIndexA() == 1 then
             ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, udg_AugmentLevel[1])
             udg_Point = GetUnitLoc(gg_unit_h012_0012)
         else
-            if Trig_CodeGen_Other_Func002Func003Func001C() then
+            if GetForLoopIndexA() == 2 then
                 ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, udg_AugmentLevel[2])
                 udg_Point = GetUnitLoc(gg_unit_h012_0011)
             else
@@ -3365,7 +3112,7 @@ function Trig_CodeGen_Other_Actions
     udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_3_Camera)
     ForGroupBJ(udg_UnitGroup, function Trig_CodeGen_Other_Func005A)
     DestroyGroup(udg_UnitGroup)
-    if Trig_CodeGen_Other_Func008C() then
+    if udg_TierUnlocked == 2 then
         udg_Difficulty_Unlocked[1] = true
         udg_Difficulty_Unlocked[2] = true
         udg_Difficulty_Unlocked[3] = true
@@ -3373,7 +3120,7 @@ function Trig_CodeGen_Other_Actions
         udg_EM_Boss[2] = true
         EnumDestructablesInRectAll(gg_rct_Tier_3_Camera, function Trig_CodeGen_Other_Func008Func007A)
     else
-        if Trig_CodeGen_Other_Func008Func002C() then
+        if udg_TierUnlocked == 1 then
             udg_Difficulty_Unlocked[1] = true
             udg_EM_Boss[1] = true
             EnumDestructablesInRectAll(gg_rct_Tier_2_Camera, function Trig_CodeGen_Other_Func008Func002Func003A)
@@ -3383,7 +3130,7 @@ function Trig_CodeGen_Other_Actions
     bj_forLoopAIndexEnd = 20
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_CodeGen_Other_Func010Func001C() then
+        if udg_ART[GetForLoopIndexA()] > 0 then
             udg_Point = GetUnitLoc(udg_CC_SecretUnit[GetForLoopIndexA()])
             CreateTextTagLocBJ(I2S(udg_ART[GetForLoopIndexA()]), udg_Point, GetUnitFlyHeight(udg_CC_SecretUnit[GetForLoopIndexA()]) + 40.00, 10, 100, 100, 100, 0)
             RemoveLocation(udg_Point)
@@ -3391,7 +3138,7 @@ function Trig_CodeGen_Other_Actions
             udg_CC_SecretUnlocked[GetForLoopIndexA()] = true
             ShowUnitShow(udg_CC_SecretUnit[GetForLoopIndexA()])
         else
-            if Trig_CodeGen_Other_Func010Func001Func001C() then
+            if udg_SecretUnlocked[GetForLoopIndexA()] == 1 then
                 udg_CC_SecretUnlocked[GetForLoopIndexA()] = true
                 ShowUnitShow(udg_CC_SecretUnit[GetForLoopIndexA()])
             else
@@ -3401,84 +3148,84 @@ function Trig_CodeGen_Other_Actions
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_CodeGen_Other_Func011C() then
+    if udg_ART[7] > 0 then
         udg_ChanceCrit = udg_ChanceCrit + I2R(udg_ART[7])
     endif
-    if Trig_CodeGen_Other_Func012C() then
+    if udg_ART[12] > 0 then
         udg_ChanceBlock = udg_ChanceBlock + I2R(udg_ART[12])
     endif
-    if Trig_CodeGen_Other_Func013C() then
+    if udg_ART[16] > 0 then
         ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, udg_ART[16])
         ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, udg_ART[16])
         ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, udg_ART[16])
     endif
-    if Trig_CodeGen_Other_Func015C() then
+    if udg_AS_AbilityStudied[1] == 1 then
         udg_Target = gg_unit_h006_0081
         RemoveDestructable(gg_dest_B003_2936)
         ShowDestructableBJ(true, gg_dest_B00B_1355)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func016C() then
+    if udg_AS_AbilityStudied[2] == 1 then
         udg_Target = gg_unit_h006_0075
         RemoveDestructable(gg_dest_B003_2937)
         ShowDestructableBJ(true, gg_dest_B00B_1357)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func017C() then
+    if udg_AS_AbilityStudied[3] == 1 then
         udg_Target = gg_unit_h006_0077
         RemoveDestructable(gg_dest_B003_2939)
         ShowDestructableBJ(true, gg_dest_B00B_1354)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func018C() then
+    if udg_AS_AbilityStudied[4] == 1 then
         udg_Target = gg_unit_h006_0079
         RemoveDestructable(gg_dest_B003_2941)
         ShowDestructableBJ(true, gg_dest_B00B_1356)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func019C() then
+    if udg_AS_AbilityStudied[5] == 1 then
         udg_Target = gg_unit_h006_0082
         RemoveDestructable(gg_dest_B003_2935)
         ShowDestructableBJ(true, gg_dest_B00B_1366)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func020C() then
+    if udg_AS_AbilityStudied[6] == 1 then
         udg_Target = gg_unit_h006_0076
         RemoveDestructable(gg_dest_B003_2938)
         ShowDestructableBJ(true, gg_dest_B00B_1367)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func021C() then
+    if udg_AS_AbilityStudied[7] == 1 then
         udg_Target = gg_unit_h006_0078
         RemoveDestructable(gg_dest_B003_2940)
         ShowDestructableBJ(true, gg_dest_B00B_1389)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func022C() then
+    if udg_AS_AbilityStudied[8] == 1 then
         udg_Target = gg_unit_h006_0080
         RemoveDestructable(gg_dest_B003_2942)
         ShowDestructableBJ(true, gg_dest_B00B_1390)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func023C() then
+    if udg_AS_AbilityStudied[9] == 1 then
         udg_Target = gg_unit_h006_0071
         RemoveDestructable(gg_dest_B003_2928)
         ShowDestructableBJ(true, gg_dest_B00B_1359)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func024C() then
+    if udg_AS_AbilityStudied[10] == 1 then
         udg_Target = gg_unit_h006_0069
         RemoveDestructable(gg_dest_B003_2929)
         ShowDestructableBJ(true, gg_dest_B00B_1362)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func025C() then
+    if udg_AS_AbilityStudied[11] == 1 then
         udg_Target = gg_unit_h006_0073
         RemoveDestructable(gg_dest_B003_2932)
         ShowDestructableBJ(true, gg_dest_B00B_1361)
         ConditionalTriggerExecute(gg_trg_CodeGen_Abilities)
     endif
-    if Trig_CodeGen_Other_Func026C() then
+    if udg_AS_AbilityStudied[12] == 1 then
         udg_Target = gg_unit_h006_0067
         RemoveDestructable(gg_dest_B003_2930)
         ShowDestructableBJ(true, gg_dest_B00B_1360)
@@ -3507,79 +3254,31 @@ endfunction
 function Trig_CodeGen_Dungeon_Func002A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001Func002Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001Func002C returns boolean
-    if not (GetUnitUserData(udg_Target) == 73) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 72) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 71) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003Func001C returns boolean
-    if not (GetUnitUserData(udg_Target) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_CodeGen_Dungeon_Func003C returns boolean
-    if not (GetUnitUserData(udg_Target) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_CodeGen_Dungeon_Actions
     udg_Point = GetUnitLoc(udg_Target)
     EnumDestructablesInCircleBJ(50.00, udg_Point, function Trig_CodeGen_Dungeon_Func002A)
-    if Trig_CodeGen_Dungeon_Func003C() then
+    if GetUnitUserData(udg_Target) == 1 then
         CreateDestructableLoc(0x42303142, udg_Point, 270.00, 12.00, 0)
     else
-        if Trig_CodeGen_Dungeon_Func003Func001C() then
+        if GetUnitUserData(udg_Target) == 3 then
             CreateDestructableLoc(0x42303143, udg_Point, 270.00, 12.00, 0)
         else
-            if Trig_CodeGen_Dungeon_Func003Func001Func001C() then
+            if GetUnitUserData(udg_Target) == 4 then
                 CreateDestructableLoc(0x42303144, udg_Point, 270.00, 12.00, 0)
             else
-                if Trig_CodeGen_Dungeon_Func003Func001Func001Func001C() then
+                if GetUnitUserData(udg_Target) == 6 then
                     CreateDestructableLoc(0x42303137, udg_Point, 270.00, 12.00, 0)
                 else
-                    if Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001C() then
+                    if GetUnitUserData(udg_Target) == 71 then
                         CreateDestructableLoc(0x42303145, udg_Point, 270.00, 12.00, 0)
                     else
-                        if Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001C() then
+                        if GetUnitUserData(udg_Target) == 72 then
                             CreateDestructableLoc(0x42303341, udg_Point, 270.00, 12.00, 0)
                         else
-                            if Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001Func002C() then
+                            if GetUnitUserData(udg_Target) == 73 then
                                 CreateDestructableLoc(0x42303138, udg_Point, 270.00, 12.00, 0)
                             else
-                                if Trig_CodeGen_Dungeon_Func003Func001Func001Func001Func001Func001Func002Func001C() then
+                                if GetUnitUserData(udg_Target) == 74 then
                                     CreateDestructableLoc(0x42303342, udg_Point, 270.00, 12.00, 0)
                                 else
                                     CreateDestructableLoc(0x42303139, udg_Point, 270.00, 12.00, 0)
@@ -3597,14 +3296,8 @@ function InitTrig_CodeGen_Dungeon
     gg_trg_CodeGen_Dungeon = CreateTrigger()
     TriggerAddAction(gg_trg_CodeGen_Dungeon, function Trig_CodeGen_Dungeon_Actions)
 endfunction
-function Trig_Loading_Succes_Func001C returns boolean
-    if not udg_LoadSucces then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Loading_Succes_Actions
-    if Trig_Loading_Succes_Func001C() then
+    if udg_LoadSucces then
         CinematicModeExBJ(false, GetPlayersAll(), 2.00)
         CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 2.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 100.00, 100.00, 100.00, 0.00)
         ConditionalTriggerExecute(gg_trg_Attributes_Multiboard)
@@ -3629,28 +3322,7 @@ function InitTrig_Loading_Succes
     TriggerAddAction(gg_trg_Loading_Succes, function Trig_Loading_Succes_Actions)
 endfunction
 function Trig_Map_Enter_Conditions returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Enter_Func020Func001Func002C returns boolean
-    if not (not udg_EM_Boss[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Enter_Func020Func001C returns boolean
-    if not udg_EM_Boss[1] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Enter_Func020C returns boolean
-    if not udg_EM_Boss[2] then
-        return false
-    endif
-    return true
+    return GetClickedButtonBJ() == udg_DialogButton[1]
 endfunction
 function Trig_Map_Enter_Actions
     VolumeGroupSetVolumeBJ(SOUND_VOLUMEGROUP_FIRE, 0.00)
@@ -3672,13 +3344,13 @@ function Trig_Map_Enter_Actions
     RemoveLocation(udg_TargetPoint)
     udg_TargetPoint = GetUnitLoc(udg_Target)
     udg_Camera = gg_cam_Dungeon_Camera
-    if Trig_Map_Enter_Func020C() then
+    if udg_EM_Boss[2] then
         SetCameraBoundsToRect(gg_rct_Tier_3_Camera)
     else
-        if Trig_Map_Enter_Func020Func001C() then
+        if udg_EM_Boss[1] then
             SetCameraBoundsToRect(gg_rct_Tier_2_Camera)
         else
-            if Trig_Map_Enter_Func020Func001Func002C() then
+            if not udg_EM_Boss[1] then
                 SetCameraBoundsToRect(gg_rct_Tier_1_Camera)
             endif
         endif
@@ -3697,31 +3369,19 @@ function InitTrig_Map_Enter
     TriggerAddCondition(gg_trg_Map_Enter, Condition(function Trig_Map_Enter_Conditions))
     TriggerAddAction(gg_trg_Map_Enter, function Trig_Map_Enter_Actions)
 endfunction
-function Trig_Map_Generate_Func014Func002Func001Func004C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303136) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Generate_Func014Func002Func001A
     udg_Point = GetDestructableLoc(GetEnumDestructable())
     CreateDestructableLoc(0x42303146, udg_Point, 270.00, 12.00, 0)
     RemoveLocation(udg_Point)
-    if Trig_Map_Generate_Func014Func002Func001Func004C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303136 then
         RemoveDestructable(GetEnumDestructable())
     endif
-endfunction
-function Trig_Map_Generate_Func014Func002Func003Func001Func004C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303136) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Map_Generate_Func014Func002Func003Func001A
     udg_Point = GetDestructableLoc(GetEnumDestructable())
     CreateDestructableLoc(0x42303146, udg_Point, 270.00, 12.00, 0)
     RemoveLocation(udg_Point)
-    if Trig_Map_Generate_Func014Func002Func003Func001Func004C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303136 then
         RemoveDestructable(GetEnumDestructable())
     endif
 endfunction
@@ -3756,12 +3416,6 @@ function Trig_Map_Generate_Func014Func002Func003Func022A
     SetUnitUserData(GetEnumUnit(), 74)
     GroupRemoveUnitSimple(GetEnumUnit(), udg_UnitGroup)
 endfunction
-function Trig_Map_Generate_Func014Func002Func003C returns boolean
-    if not (udg_EM_Generate == 3) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Generate_Func014Func002Func007A
     SetUnitUserData(GetEnumUnit(), 7)
 endfunction
@@ -3793,12 +3447,6 @@ function Trig_Map_Generate_Func014Func002Func021A
     SetUnitUserData(GetEnumUnit(), 74)
     GroupRemoveUnitSimple(GetEnumUnit(), udg_UnitGroup)
 endfunction
-function Trig_Map_Generate_Func014Func002C returns boolean
-    if not (udg_EM_Generate == 2) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Generate_Func014Func008A
     SetUnitUserData(GetEnumUnit(), 7)
 endfunction
@@ -3822,14 +3470,8 @@ function Trig_Map_Generate_Func014Func018A
     SetUnitUserData(GetEnumUnit(), 72)
     GroupRemoveUnitSimple(GetEnumUnit(), udg_UnitGroup)
 endfunction
-function Trig_Map_Generate_Func014C returns boolean
-    if not (udg_EM_Generate == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Generate_Actions
-    if Trig_Map_Generate_Func014C() then
+    if udg_EM_Generate == 1 then
         udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_1)
         GroupRemoveUnitSimple(gg_unit_h00K_0105, udg_UnitGroup)
         GroupRemoveUnitSimple(gg_unit_h00K_0095, udg_UnitGroup)
@@ -3843,7 +3485,7 @@ function Trig_Map_Generate_Actions
         ForGroupBJ(GetRandomSubGroup(2, udg_UnitGroup), function Trig_Map_Generate_Func014Func018A)
         DestroyGroup(udg_UnitGroup)
     else
-        if Trig_Map_Generate_Func014Func002C() then
+        if udg_EM_Generate == 2 then
             EnumDestructablesInRectAll(gg_rct_Tier_2, function Trig_Map_Generate_Func014Func002Func001A)
             udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_2)
             GroupRemoveUnitSimple(gg_unit_h00K_0123, udg_UnitGroup)
@@ -3858,7 +3500,7 @@ function Trig_Map_Generate_Actions
             ForGroupBJ(GetRandomSubGroup(2, udg_UnitGroup), function Trig_Map_Generate_Func014Func002Func021A)
             DestroyGroup(udg_UnitGroup)
         else
-            if Trig_Map_Generate_Func014Func002Func003C() then
+            if udg_EM_Generate == 3 then
                 EnumDestructablesInRectAll(gg_rct_Tier_3, function Trig_Map_Generate_Func014Func002Func003Func001A)
                 udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_3)
                 ForGroupBJ(udg_UnitGroup, function Trig_Map_Generate_Func014Func002Func003Func003A)
@@ -3887,180 +3529,15 @@ function InitTrig_Map_Generate
     TriggerAddAction(gg_trg_Map_Generate, function Trig_Map_Generate_Actions)
 endfunction
 function Trig_Map_Buttons_Conditions returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6830304B) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func002C returns boolean
-    if not (udg_EM_EncounterChance < 75) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func003C returns boolean
-    if not (GetRandomInt(1, 100) <= udg_EM_EncounterChance) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func001C returns boolean
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0142) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0123) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0105) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func011C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0142) then
-        return false
-    endif
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009C returns boolean
-    if not Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func011C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func010C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0123) then
-        return false
-    endif
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009C returns boolean
-    if not Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func010C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func010C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00K_0105) then
-        return false
-    endif
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003C returns boolean
-    if not Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func010C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func001C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func002Func002C returns boolean
-    if SubStringBJ(I2S(GetUnitUserData(udg_EM_Target)), 1, 1) == "7" then
-        return true
-    endif
-    if GetUnitUserData(GetTriggerUnit()) == 8 then
-        return true
-    endif
-    if GetUnitUserData(GetTriggerUnit()) == 5 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003Func002C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6830304B) then
-        return false
-    endif
-    if not Trig_Map_Buttons_Func002Func004Func001Func003Func002Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001Func003C returns boolean
-    if not Trig_Map_Buttons_Func002Func004Func001Func003Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x4130354D) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004Func007C returns boolean
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) >= udg_EM_Cost) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002Func004C returns boolean
-    if not (GetSpellAbilityId() == 0x4130354E) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func002C returns boolean
-    if not (GetSpellAbilityId() == 0x4130345A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Buttons_Func003C returns boolean
-    if not udg_EM_Bool then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x6830304B
 endfunction
 function Trig_Map_Buttons_Actions
-    if Trig_Map_Buttons_Func002C() then
+    if GetSpellAbilityId() == 0x4130345A then
         ClearTextMessagesBJ(GetPlayersAll())
-        if Trig_Map_Buttons_Func002Func002C() then
+        if udg_EM_EncounterChance < 75 then
             udg_EM_EncounterChance = udg_EM_EncounterChance + 4
         endif
-        if Trig_Map_Buttons_Func002Func003C() then
+        if GetRandomInt(1, 100) <= udg_EM_EncounterChance then
             UnitAddAbilityBJ(0x4130345A, GetTriggerUnit())
             udg_EM_Bool = false
             udg_EM_Encounter = true
@@ -4071,13 +3548,13 @@ function Trig_Map_Buttons_Actions
             udg_EM_Bool = true
         endif
     else
-        if Trig_Map_Buttons_Func002Func004C() then
+        if GetSpellAbilityId() == 0x4130354E then
             udg_D_Point1 = GetUnitLoc(udg_EM_Target)
             udg_D_Point2 = GetUnitLoc(udg_Target)
             udg_EM_Cost = R2I(DistanceBetweenPoints(udg_D_Point1, udg_D_Point2))
             udg_EM_Cost = udg_EM_Cost / 8
             udg_EM_Encounter = false
-            if Trig_Map_Buttons_Func002Func004Func007C() then
+            if GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) >= udg_EM_Cost then
                 udg_EM_Bool = true
                 SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) - udg_EM_Cost)
             else
@@ -4088,10 +3565,10 @@ function Trig_Map_Buttons_Actions
                 DisplayTimedTextToForce(GetPlayersAll(), 1.00, "Понадобится Света: " + I2S(udg_EM_Cost))
             endif
         else
-            if Trig_Map_Buttons_Func002Func004Func001C() then
+            if GetSpellAbilityId() == 0x4130354D then
                 VolumeGroupSetVolumeBJ(SOUND_VOLUMEGROUP_FIRE, 100.00)
                 udg_EM_BossRoom = false
-                if Trig_Map_Buttons_Func002Func004Func001Func003C() then
+                if GetUnitTypeId(GetTriggerUnit()) == 0x6830304B and SubStringBJ(I2S(GetUnitUserData(udg_EM_Target)), 1, 1) == "7" or GetUnitUserData(GetTriggerUnit()) == 8 or GetUnitUserData(GetTriggerUnit()) == 5 then
                     bj_forLoopAIndex = 1
                     bj_forLoopAIndexEnd = 4
                     loop
@@ -4102,28 +3579,28 @@ function Trig_Map_Buttons_Actions
                     ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
                     ConditionalTriggerExecute(gg_trg_Gen_Start)
                 else
-                    if Trig_Map_Buttons_Func002Func004Func001Func003Func001C() then
+                    if GetUnitUserData(GetTriggerUnit()) == 4 then
                         udg_EnchantingRoom = true
                         EnableTrigger(gg_trg_Escape_Dialog_Dummy)
                         EnableTrigger(gg_trg_Escape_Dialog)
                         ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
                         SetDayNightModels("Environment\\DNC\\DNCLordaeron\\DNCLordaeronTerrain\\DNCLordaeronTerrain.mdl", "Environment\\DNC\\DNCLordaeron\\DNCLordaeronUnit\\DNCLordaeronUnit.mdl")
                     else
-                        if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001C() then
+                        if GetUnitUserData(GetTriggerUnit()) == 3 then
                             udg_OnkieRoom = true
                             EnableTrigger(gg_trg_Escape_Dialog_Dummy)
                             EnableTrigger(gg_trg_Escape_Dialog)
                             ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
                             SetDayNightModels("", "")
                         else
-                            if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001C() then
+                            if GetUnitUserData(GetTriggerUnit()) == 2 then
                                 udg_CS_Bool = true
                                 CinematicFadeBJ(bj_CINEFADETYPE_FADEOUT, 0.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
                                 ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
                                 SetDayNightModels("", "")
                             else
-                                if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006C() then
-                                    if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func001C() then
+                                if GetUnitUserData(GetTriggerUnit()) == 1 then
+                                    if GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) > 0 then
                                         SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_LUMBER, GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) - 1)
                                         udg_ER_Logic = true
                                         ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
@@ -4134,7 +3611,7 @@ function Trig_Map_Buttons_Actions
                                         DisplayTimedTextToForce(GetPlayersAll(), 1.00, "TRIGSTR_5280")
                                     endif
                                 else
-                                    if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003C() then
+                                    if GetTriggerUnit() == gg_unit_h00K_0105 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 1 then
                                         udg_EM_BossEnterDialog = 1
                                         DialogClearBJ(udg_MapBossDialog)
                                         DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6466")
@@ -4145,7 +3622,7 @@ function Trig_Map_Buttons_Actions
                                         BlzEnableCursor(true)
                                         DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
                                     else
-                                        if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009C() then
+                                        if GetTriggerUnit() == gg_unit_h00K_0123 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 2 then
                                             udg_EM_BossEnterDialog = 2
                                             DialogClearBJ(udg_MapBossDialog)
                                             DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6472")
@@ -4156,7 +3633,7 @@ function Trig_Map_Buttons_Actions
                                             BlzEnableCursor(true)
                                             DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
                                         else
-                                            if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009C() then
+                                            if GetTriggerUnit() == gg_unit_h00K_0142 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 3 then
                                                 udg_EM_BossEnterDialog = 3
                                                 DialogClearBJ(udg_MapBossDialog)
                                                 DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6478")
@@ -4168,13 +3645,13 @@ function Trig_Map_Buttons_Actions
                                                 DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
                                             else
                                                 ClearTextMessagesBJ(GetPlayersAll())
-                                                if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010C() then
+                                                if GetTriggerUnit() == gg_unit_h00K_0105 then
                                                     DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6427")
                                                 else
-                                                    if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010Func001C() then
+                                                    if GetTriggerUnit() == gg_unit_h00K_0123 then
                                                         DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6426")
                                                     else
-                                                        if Trig_Map_Buttons_Func002Func004Func001Func003Func001Func001Func001Func006Func003Func009Func009Func010Func001Func001C() then
+                                                        if GetTriggerUnit() == gg_unit_h00K_0142 then
                                                             DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6425")
                                                         endif
                                                     endif
@@ -4190,7 +3667,7 @@ function Trig_Map_Buttons_Actions
             endif
         endif
     endif
-    if Trig_Map_Buttons_Func003C() then
+    if udg_EM_Bool then
         ConditionalTriggerExecute(gg_trg_Map_Move)
     endif
 endfunction
@@ -4200,31 +3677,13 @@ function InitTrig_Map_Buttons
     TriggerAddCondition(gg_trg_Map_Buttons, Condition(function Trig_Map_Buttons_Conditions))
     TriggerAddAction(gg_trg_Map_Buttons, function Trig_Map_Buttons_Actions)
 endfunction
-function Trig_Map_Boss_Button_Func002Func005Func001C returns boolean
-    if not (udg_EM_BossEnterDialog == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Boss_Button_Func002Func005C returns boolean
-    if not (udg_EM_BossEnterDialog == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Boss_Button_Func002C returns boolean
-    if not (GetClickedButtonBJ() == udg_MapBossButton[1]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Boss_Button_Actions
-    if Trig_Map_Boss_Button_Func002C() then
+    if GetClickedButtonBJ() == udg_MapBossButton[1] then
         udg_EM_BossRoom = true
         udg_EM_Bool = false
         udg_EM_Encounter = true
         udg_ARTInteger[4] = 0
-        if Trig_Map_Boss_Button_Func002Func005C() then
+        if udg_EM_BossEnterDialog == 1 then
             udg_EM_BossLevel = gg_unit_h00K_0105
             udg_EM_BossCreate[1] = true
             udg_EM_BossDead[1] = false
@@ -4238,7 +3697,7 @@ function Trig_Map_Boss_Button_Actions
             SetTerrainFogExBJ(0, 500.00, 10000.00, 0.50, 0.00, 100.00, 0.00)
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6462", gg_snd_HeroAlchemistYes2, "TRIGSTR_6463", bj_TIMETYPE_ADD, 0, false)
         else
-            if Trig_Map_Boss_Button_Func002Func005Func001C() then
+            if udg_EM_BossEnterDialog == 2 then
                 udg_EM_BossLevel = gg_unit_h00K_0123
                 udg_EM_BossCreate[2] = true
                 udg_EM_BossDead[2] = false
@@ -4279,72 +3738,12 @@ endfunction
 function Trig_Map_Move_Func002Func003A
     udg_EM_Target = GetEnumUnit()
 endfunction
-function Trig_Map_Move_Func002C returns boolean
-    if not udg_EM_Encounter then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Move_Func012A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002Func002Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002Func002C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 73) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 72) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 71) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001Func003C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Move_Func016C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Move_Actions
     UnitRemoveAbilityBJ(0x4130354D, udg_EM_Target)
-    if Trig_Map_Move_Func002C() then
+    if udg_EM_Encounter then
         udg_EM_Encounter = false
         ForGroupBJ(GetRandomSubGroup(1, udg_EM_EventGroup), function Trig_Map_Move_Func002Func003A)
     else
@@ -4363,31 +3762,31 @@ function Trig_Map_Move_Actions
     RemoveDestructable(udg_EM_Effect)
     CreateDestructableLoc(0x42303141, udg_TargetPoint, 0.00, 0.30, 0)
     udg_EM_Effect = GetLastCreatedDestructable()
-    if Trig_Map_Move_Func016C() then
+    if GetUnitUserData(udg_EM_Target) == 1 then
         CreateDestructableLoc(0x42303142, udg_Point, 270.00, 12.00, 0)
     else
-        if Trig_Map_Move_Func016Func001C() then
+        if GetUnitUserData(udg_EM_Target) == 2 then
             CreateDestructableLoc(0x42303339, udg_Point, 270.00, 12.00, 0)
         else
-            if Trig_Map_Move_Func016Func001Func003C() then
+            if GetUnitUserData(udg_EM_Target) == 3 then
                 CreateDestructableLoc(0x42303143, udg_Point, 270.00, 12.00, 0)
             else
-                if Trig_Map_Move_Func016Func001Func003Func001C() then
+                if GetUnitUserData(udg_EM_Target) == 4 then
                     CreateDestructableLoc(0x42303144, udg_Point, 270.00, 12.00, 0)
                 else
-                    if Trig_Map_Move_Func016Func001Func003Func001Func001C() then
+                    if GetUnitUserData(udg_EM_Target) == 6 then
                         CreateDestructableLoc(0x42303137, udg_Point, 270.00, 12.00, 0)
                     else
-                        if Trig_Map_Move_Func016Func001Func003Func001Func001Func001C() then
+                        if GetUnitUserData(udg_EM_Target) == 71 then
                             CreateDestructableLoc(0x42303145, udg_Point, 270.00, 12.00, 0)
                         else
-                            if Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002C() then
+                            if GetUnitUserData(udg_EM_Target) == 72 then
                                 CreateDestructableLoc(0x42303341, udg_Point, 270.00, 12.00, 0)
                             else
-                                if Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002Func002C() then
+                                if GetUnitUserData(udg_EM_Target) == 73 then
                                     CreateDestructableLoc(0x42303138, udg_Point, 270.00, 12.00, 0)
                                 else
-                                    if Trig_Map_Move_Func016Func001Func003Func001Func001Func001Func002Func002Func001C() then
+                                    if GetUnitUserData(udg_EM_Target) == 74 then
                                         CreateDestructableLoc(0x42303342, udg_Point, 270.00, 12.00, 0)
                                     else
                                         CreateDestructableLoc(0x42303139, udg_Point, 270.00, 12.00, 0)
@@ -4407,40 +3806,7 @@ function InitTrig_Map_Move
     TriggerAddAction(gg_trg_Map_Move, function Trig_Map_Move_Actions)
 endfunction
 function Trig_Map_Choose_Conditions returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6830304B) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Choose_Func015Func001C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) >= 180.00) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) != 10) then
-        return false
-    endif
-    if not udg_Difficulty_Unlocked[1] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Choose_Func015Func003C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) <= 180.00) then
-        return false
-    endif
-    if not (GetTriggerUnit() != udg_EM_Target) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) != 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Choose_Func015C returns boolean
-    if not Trig_Map_Choose_Func015Func003C() then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x6830304B
 endfunction
 function Trig_Map_Choose_Actions
     UnitRemoveAbilityBJ(0x4130345A, udg_Target)
@@ -4452,10 +3818,10 @@ function Trig_Map_Choose_Actions
     udg_D_Point1 = GetUnitLoc(udg_EM_Target)
     udg_D_Point2 = GetUnitLoc(GetTriggerUnit())
     UnitAddAbilityBJ(0x4130354D, udg_EM_Target)
-    if Trig_Map_Choose_Func015C() then
+    if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) <= 180.00 and GetTriggerUnit() != udg_EM_Target and GetUnitUserData(GetTriggerUnit()) != 10 then
         UnitAddAbilityBJ(0x4130345A, GetTriggerUnit())
     else
-        if Trig_Map_Choose_Func015Func001C() then
+        if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) >= 180.00 and GetUnitUserData(GetTriggerUnit()) != 10 and udg_Difficulty_Unlocked[1] then
             UnitAddAbilityBJ(0x4130354E, GetTriggerUnit())
         endif
     endif
@@ -4468,61 +3834,19 @@ function InitTrig_Map_Choose
     TriggerAddCondition(gg_trg_Map_Choose, Condition(function Trig_Map_Choose_Conditions))
     TriggerAddAction(gg_trg_Map_Choose, function Trig_Map_Choose_Actions)
 endfunction
-function Trig_Map_Events_Func005Func001Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005Func001Func002Func002Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005Func001Func002Func002C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005Func001Func002C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Func005C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Events_Actions
     udg_RandomNumber = GetRandomInt(1, 4)
     udg_EventAttribute = 10 + GetHeroLevel(udg_Arct)
     udg_EventLux = udg_EventAttribute * 3
     DialogClearBJ(udg_EventDialog)
-    if Trig_Map_Events_Func005C() then
+    if udg_RandomNumber == 1 then
         DialogSetMessageBJ(udg_EventDialog, "TRIGSTR_5430")
         DialogAddButtonBJ(udg_EventDialog, "TRIGSTR_5431")
         udg_EM_Encounter = true
         ConditionalTriggerExecute(gg_trg_Map_Move)
     else
-        if Trig_Map_Events_Func005Func001C() then
-            if Trig_Map_Events_Func005Func001Func001C() then
+        if udg_RandomNumber == 2 then
+            if GetRandomInt(1, 2) == 1 then
                 DialogSetMessageBJ(udg_EventDialog, "TRIGSTR_5433")
                 DialogAddButtonBJ(udg_EventDialog, "Разгрести (необходимо " + (I2S(udg_EventAttribute) + " стойкости)."))
             else
@@ -4531,8 +3855,8 @@ function Trig_Map_Events_Actions
             endif
             udg_EventButton[1] = GetLastCreatedButtonBJ()
         else
-            if Trig_Map_Events_Func005Func001Func002C() then
-                if Trig_Map_Events_Func005Func001Func002Func001C() then
+            if udg_RandomNumber == 3 then
+                if GetRandomInt(1, 2) == 1 then
                     DialogSetMessageBJ(udg_EventDialog, "TRIGSTR_6713")
                     DialogAddButtonBJ(udg_EventDialog, "Изучить (необходимо " + (I2S(udg_EventAttribute) + " мудрости)."))
                 else
@@ -4541,8 +3865,8 @@ function Trig_Map_Events_Actions
                 endif
                 udg_EventButton[2] = GetLastCreatedButtonBJ()
             else
-                if Trig_Map_Events_Func005Func001Func002Func002C() then
-                    if Trig_Map_Events_Func005Func001Func002Func002Func001C() then
+                if udg_RandomNumber == 4 then
+                    if GetRandomInt(1, 2) == 1 then
                         DialogSetMessageBJ(udg_EventDialog, "TRIGSTR_6715")
                         DialogAddButtonBJ(udg_EventDialog, "Пройти (необходимо " + (I2S(udg_EventAttribute) + " ловкости)."))
                     else
@@ -4561,100 +3885,34 @@ function InitTrig_Map_Events
     gg_trg_Map_Events = CreateTrigger()
     TriggerAddAction(gg_trg_Map_Events, function Trig_Map_Events_Actions)
 endfunction
-function Trig_Map_Events_Buttons_Func001Func001Func001Func001Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 50) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func001Func001Func001C returns boolean
-    if not (GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) >= udg_EventAttribute) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_EventButton[3]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 50) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func001Func002C returns boolean
-    if not (GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) >= udg_EventAttribute) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_EventButton[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 50) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001Func002C returns boolean
-    if not (GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) >= udg_EventAttribute) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_EventButton[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func002Func001C returns boolean
-    if not (udg_RandomNumber != 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Map_Events_Buttons_Func002C returns boolean
-    if not udg_EventSucces then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Map_Events_Buttons_Actions
-    if Trig_Map_Events_Buttons_Func001C() then
-        if Trig_Map_Events_Buttons_Func001Func002C() then
+    if GetClickedButtonBJ() == udg_EventButton[1] then
+        if GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) >= udg_EventAttribute then
             udg_EventSucces = true
         else
-            if Trig_Map_Events_Buttons_Func001Func002Func001C() then
+            if GetRandomInt(1, 100) <= 50 then
                 udg_EventSucces = true
             else
                 udg_EventSucces = false
             endif
         endif
     else
-        if Trig_Map_Events_Buttons_Func001Func001C() then
-            if Trig_Map_Events_Buttons_Func001Func001Func002C() then
+        if GetClickedButtonBJ() == udg_EventButton[2] then
+            if GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) >= udg_EventAttribute then
                 udg_EventSucces = true
             else
-                if Trig_Map_Events_Buttons_Func001Func001Func002Func001C() then
+                if GetRandomInt(1, 100) <= 50 then
                     udg_EventSucces = true
                 else
                     udg_EventSucces = false
                 endif
             endif
         else
-            if Trig_Map_Events_Buttons_Func001Func001Func001C() then
-                if Trig_Map_Events_Buttons_Func001Func001Func001Func001C() then
+            if GetClickedButtonBJ() == udg_EventButton[3] then
+                if GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) >= udg_EventAttribute then
                     udg_EventSucces = true
                 else
-                    if Trig_Map_Events_Buttons_Func001Func001Func001Func001Func001C() then
+                    if GetRandomInt(1, 100) <= 50 then
                         udg_EventSucces = true
                     else
                         udg_EventSucces = false
@@ -4663,10 +3921,10 @@ function Trig_Map_Events_Buttons_Actions
             endif
         endif
     endif
-    if Trig_Map_Events_Buttons_Func002C() then
+    if udg_EventSucces then
         CreateTextTagUnitBJ("TRIGSTR_6709", udg_Target, 0, 10.00, 0.00, 100.00, 0.00, 0)
     else
-        if Trig_Map_Events_Buttons_Func002Func001C() then
+        if udg_RandomNumber != 1 then
             SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) - udg_EventLux)
             CreateTextTagUnitBJ("TRIGSTR_6711", udg_Target, 0, 10.00, 100.00, 0.00, 0.00, 0)
         endif
@@ -4740,72 +3998,6 @@ function InitTrig_Edemor_Start
     gg_trg_Edemor_Start = CreateTrigger()
     TriggerAddAction(gg_trg_Edemor_Start, function Trig_Edemor_Start_Actions)
 endfunction
-function Trig_Edemor_Process_Func011Func001Func001Func001Func001C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303230) then
-        return false
-    endif
-    if not (udg_ER_Count < 10 + 2 * udg_TierUnlocked) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func001Func001Func001C returns boolean
-    if not Trig_Edemor_Process_Func011Func001Func001Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func001Func001Func002C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x4930315A) then
-        return false
-    endif
-    if not (udg_ER_Count < 10 + 2 * udg_TierUnlocked) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func001Func001C returns boolean
-    if not Trig_Edemor_Process_Func011Func001Func001Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func001Func002C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303159) then
-        return false
-    endif
-    if not (udg_ER_Count < 10 + 2 * udg_TierUnlocked) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func001C returns boolean
-    if not Trig_Edemor_Process_Func011Func001Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011Func002C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303158) then
-        return false
-    endif
-    if not (udg_ER_Count < 10 + 2 * udg_TierUnlocked) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func011C returns boolean
-    if not Trig_Edemor_Process_Func011Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Process_Func017C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303231) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Process_Actions
     RemoveItemFromStockBJ(0x49303158, GetTriggerUnit())
     RemoveItemFromStockBJ(0x49303159, GetTriggerUnit())
@@ -4817,22 +4009,22 @@ function Trig_Edemor_Process_Actions
     AddItemToStockBJ(0x4930315A, GetTriggerUnit(), 0, 1)
     AddItemToStockBJ(0x49303230, GetTriggerUnit(), 0, 1)
     AddItemToStockBJ(0x49303231, GetTriggerUnit(), 0, 1)
-    if Trig_Edemor_Process_Func011C() then
+    if GetItemTypeId(GetSoldItem()) == 0x49303158 and udg_ER_Count < 10 + 2 * udg_TierUnlocked then
         udg_ER_Creeps[1] = udg_ER_Creeps[1] + 1
         udg_ER_Reward = udg_ER_Reward + 4
         udg_ER_Count = udg_ER_Count + 1
     else
-        if Trig_Edemor_Process_Func011Func001C() then
+        if GetItemTypeId(GetSoldItem()) == 0x49303159 and udg_ER_Count < 10 + 2 * udg_TierUnlocked then
             udg_ER_Creeps[2] = udg_ER_Creeps[2] + 1
             udg_ER_Reward = udg_ER_Reward + 6
             udg_ER_Count = udg_ER_Count + 1
         else
-            if Trig_Edemor_Process_Func011Func001Func001C() then
+            if GetItemTypeId(GetSoldItem()) == 0x4930315A and udg_ER_Count < 10 + 2 * udg_TierUnlocked then
                 udg_ER_Creeps[3] = udg_ER_Creeps[3] + 1
                 udg_ER_Reward = udg_ER_Reward + 8
                 udg_ER_Count = udg_ER_Count + 1
             else
-                if Trig_Edemor_Process_Func011Func001Func001Func001C() then
+                if GetItemTypeId(GetSoldItem()) == 0x49303230 and udg_ER_Count < 10 + 2 * udg_TierUnlocked then
                     udg_ER_Creeps[4] = udg_ER_Creeps[4] + 1
                     udg_ER_Reward = udg_ER_Reward + 10
                     udg_ER_Count = udg_ER_Count + 1
@@ -4845,7 +4037,7 @@ function Trig_Edemor_Process_Actions
     DisplayTimedTextToForce(GetPlayersAll(), 600.00, "Обычных монстров: " + I2S(udg_ER_Creeps[2]))
     DisplayTimedTextToForce(GetPlayersAll(), 600.00, "Сильных монстров: " + I2S(udg_ER_Creeps[3]))
     DisplayTimedTextToForce(GetPlayersAll(), 600.00, "Ужасных монстров: " + I2S(udg_ER_Creeps[4]))
-    if Trig_Edemor_Process_Func017C() then
+    if GetItemTypeId(GetSoldItem()) == 0x49303231 then
         RemoveItemFromStockBJ(0x49303158, GetTriggerUnit())
         RemoveItemFromStockBJ(0x49303159, GetTriggerUnit())
         RemoveItemFromStockBJ(0x4930315A, GetTriggerUnit())
@@ -4866,32 +4058,8 @@ function InitTrig_Edemor_Process
     TriggerRegisterUnitEvent(gg_trg_Edemor_Process, gg_unit_h00V_0063, EVENT_UNIT_SELL_ITEM)
     TriggerAddAction(gg_trg_Edemor_Process, function Trig_Edemor_Process_Actions)
 endfunction
-function Trig_Edemor_Periodic_Func001Func010Func012Func012C returns boolean
-    if not (udg_ER_Creeps[4] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Periodic_Func001Func010Func012C returns boolean
-    if not (udg_ER_Creeps[3] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Periodic_Func001Func010C returns boolean
-    if not (udg_ER_Creeps[2] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Periodic_Func001C returns boolean
-    if not (udg_ER_Creeps[1] > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Periodic_Actions
-    if Trig_Edemor_Periodic_Func001C() then
+    if udg_ER_Creeps[1] > 0 then
         udg_ER_Creeps[1] = udg_ER_Creeps[1] - 1
         udg_Point = GetRandomLocInRect(gg_rct_Arena_Spawn)
         CreateNUnitsAtLoc(1, udg_D_CreepType[1], Player(11), udg_Point, GetRandomReal(0, 360.00))
@@ -4902,7 +4070,7 @@ function Trig_Edemor_Periodic_Actions
         DestroyEffectBJ(GetLastCreatedEffectBJ())
         RemoveLocation(udg_Point)
     else
-        if Trig_Edemor_Periodic_Func001Func010C() then
+        if udg_ER_Creeps[2] > 0 then
             udg_ER_Creeps[2] = udg_ER_Creeps[2] - 1
             udg_Point = GetRandomLocInRect(gg_rct_Arena_Spawn)
             CreateNUnitsAtLoc(1, udg_D_CreepType[2], Player(11), udg_Point, GetRandomReal(0, 360.00))
@@ -4915,7 +4083,7 @@ function Trig_Edemor_Periodic_Actions
             DestroyEffectBJ(GetLastCreatedEffectBJ())
             RemoveLocation(udg_Point)
         else
-            if Trig_Edemor_Periodic_Func001Func010Func012C() then
+            if udg_ER_Creeps[3] > 0 then
                 udg_ER_Creeps[3] = udg_ER_Creeps[3] - 1
                 udg_Point = GetRandomLocInRect(gg_rct_Arena_Spawn)
                 CreateNUnitsAtLoc(1, udg_D_CreepType[3], Player(11), udg_Point, GetRandomReal(0, 360.00))
@@ -4928,7 +4096,7 @@ function Trig_Edemor_Periodic_Actions
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
                 RemoveLocation(udg_Point)
             else
-                if Trig_Edemor_Periodic_Func001Func010Func012Func012C() then
+                if udg_ER_Creeps[4] > 0 then
                     udg_ER_Creeps[4] = udg_ER_Creeps[4] - 1
                     udg_Point = GetRandomLocInRect(gg_rct_Arena_Spawn)
                     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(4, 5)], Player(11), udg_Point, GetRandomReal(0, 360.00))
@@ -4954,16 +4122,10 @@ function InitTrig_Edemor_Periodic
     TriggerRegisterTimerEventPeriodic(gg_trg_Edemor_Periodic, 0.20)
     TriggerAddAction(gg_trg_Edemor_Periodic, function Trig_Edemor_Periodic_Actions)
 endfunction
-function Trig_Edemor_Transparent_Func003C returns boolean
-    if not (udg_Transparent >= 100.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Transparent_Actions
     udg_Transparent = udg_Transparent + 2.00
     SetUnitVertexColorBJ(gg_unit_h00V_0063, 100, 100, 100, udg_Transparent)
-    if Trig_Edemor_Transparent_Func003C() then
+    if udg_Transparent >= 100.00 then
         ShowUnitHide(gg_unit_h00V_0063)
         udg_Transparent = 0.00
         DisableTrigger(GetTriggeringTrigger())
@@ -4975,16 +4137,10 @@ function InitTrig_Edemor_Transparent
     TriggerRegisterTimerEventPeriodic(gg_trg_Edemor_Transparent, 0.10)
     TriggerAddAction(gg_trg_Edemor_Transparent, function Trig_Edemor_Transparent_Actions)
 endfunction
-function Trig_Edemor_Check_Func003C returns boolean
-    if not (udg_ER_Count == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Check_Actions
     udg_UnitGroup = GetUnitsInRectOfPlayer(gg_rct_Arena_Pick, Player(11))
     udg_ER_Count = CountUnitsInGroup(udg_UnitGroup)
-    if Trig_Edemor_Check_Func003C() then
+    if udg_ER_Count == 0 then
         udg_QG_Count[3] = udg_QG_Count[3] + 1
         ConditionalTriggerExecute(gg_trg_QG_Change_Text)
         udg_ER_RewardReal = I2R(udg_ER_Reward)
@@ -5008,26 +4164,8 @@ function InitTrig_Edemor_Check
     TriggerRegisterTimerEventPeriodic(gg_trg_Edemor_Check, 1.00)
     TriggerAddAction(gg_trg_Edemor_Check, function Trig_Edemor_Check_Actions)
 endfunction
-function Trig_Edemor_Exit_Func004C returns boolean
-    if not udg_AS_Effect2 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemor_Exit_Func005C returns boolean
-    if not udg_AS_Effect11 then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Exit_Func006Func013002
     RemoveUnit(GetEnumUnit())
-endfunction
-function Trig_Edemor_Exit_Func006C returns boolean
-    if not udg_Dead then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Edemor_Exit_Func020002
     RemoveItem(GetEnumItem())
@@ -5045,17 +4183,17 @@ function Trig_Edemor_Exit_Actions
         RemoveUnit(udg_AntiCheatUnit[GetForLoopIndexA()])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_Edemor_Exit_Func004C() then
+    if udg_AS_Effect2 then
         udg_AS_Effect2 = false
         udg_ChanceCrit = udg_ChanceCrit - 10.00
     endif
-    if Trig_Edemor_Exit_Func005C() then
+    if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
         DestroyEffectBJ(udg_AS_Effect11SE)
         SetUnitVertexColorBJ(udg_Arct, 100.00, 100.00, 100, 0)
     endif
-    if Trig_Edemor_Exit_Func006C() then
+    if udg_Dead then
         udg_Dead = false
         udg_Point = GetRectCenter(gg_rct_Edemium_Leave)
         SetUnitPositionLoc(udg_Arct, udg_Point)
@@ -5177,14 +4315,8 @@ function InitTrig_Coliseum_Start
     gg_trg_Coliseum_Start = CreateTrigger()
     TriggerAddAction(gg_trg_Coliseum_Start, function Trig_Coliseum_Start_Actions)
 endfunction
-function Trig_Keeper_Appear_Func001C returns boolean
-    if not (not udg_CS_KeeperBool) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Keeper_Appear_Actions
-    if Trig_Keeper_Appear_Func001C() then
+    if not udg_CS_KeeperBool then
         udg_CS_KeeperBool = true
         SetUnitVertexColorBJ(gg_unit_n006_0028, 100, 100, 100, 100.00)
         udg_Transparent = 100.00
@@ -5204,16 +4336,10 @@ function InitTrig_Keeper_Appear
     TriggerRegisterTimerExpireEventBJ(gg_trg_Keeper_Appear, udg_CS_Timer)
     TriggerAddAction(gg_trg_Keeper_Appear, function Trig_Keeper_Appear_Actions)
 endfunction
-function Trig_Keeper_Transparent_Func003C returns boolean
-    if not (udg_Transparent <= 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Keeper_Transparent_Actions
     udg_Transparent = udg_Transparent - 3.00
     SetUnitVertexColorBJ(gg_unit_n006_0028, 100, 100, 100, udg_Transparent)
-    if Trig_Keeper_Transparent_Func003C() then
+    if udg_Transparent <= 0.00 then
         DisableTrigger(GetTriggeringTrigger())
     endif
 endfunction
@@ -5233,10 +4359,7 @@ function InitTrig_Keeper_Look
     TriggerAddAction(gg_trg_Keeper_Look, function Trig_Keeper_Look_Actions)
 endfunction
 function Trig_Coliseum_Spawn_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303643) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303643
 endfunction
 function Trig_Coliseum_Spawn_Actions
     UnitRemoveAbilityBJ(0x41303644, GetTriggerUnit())
@@ -5268,10 +4391,7 @@ function InitTrig_Coliseum_Spawn
     TriggerAddAction(gg_trg_Coliseum_Spawn, function Trig_Coliseum_Spawn_Actions)
 endfunction
 function Trig_Coliseum_Target_Kill_Conditions returns boolean
-    if not (GetTriggerUnit() == udg_CS_TargetUnit) then
-        return false
-    endif
-    return true
+    return GetTriggerUnit() == udg_CS_TargetUnit
 endfunction
 function Trig_Coliseum_Target_Kill_Actions
     udg_CS_Bool = false
@@ -5296,10 +4416,7 @@ function InitTrig_Coliseum_Target_Kill
     TriggerAddAction(gg_trg_Coliseum_Target_Kill, function Trig_Coliseum_Target_Kill_Actions)
 endfunction
 function Trig_Coliseum_Exit_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303644) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303644
 endfunction
 function Trig_Coliseum_Exit_Func013002
     RemoveItem(GetEnumItem())
@@ -5325,68 +4442,17 @@ function InitTrig_Coliseum_Exit
     TriggerAddCondition(gg_trg_Coliseum_Exit, Condition(function Trig_Coliseum_Exit_Conditions))
     TriggerAddAction(gg_trg_Coliseum_Exit, function Trig_Coliseum_Exit_Actions)
 endfunction
-function Trig_Gen_Start_Func006Func002Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 10.00) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 15.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Start_Func006Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 5.00) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 10.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Start_Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 0.00) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 5.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Start_Func011Func001C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303131) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Start_Func011A
-    if Trig_Gen_Start_Func011Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303131 then
         udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
         CreateNUnitsAtLocFacingLocBJ(1, 0x6830304C, Player(0), udg_D_Point1, GetUnitLoc(GetTriggerUnit()))
         RemoveLocation(udg_D_Point1)
     endif
 endfunction
-function Trig_Gen_Start_Func023C returns boolean
-    if not udg_Tutorial[5] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Start_Func024C returns boolean
-    if not (udg_D_CreepsTotal > 75) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Start_Func025C returns boolean
-    if not (udg_D_Rooms > 64) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Start_Actions
     DisableTrigger(gg_trg_Camera_Fix)
     udg_D_Point1 = GetRectCenter(gg_rct_Dungeon_Center)
-    if Trig_Gen_Start_Func006C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 0.00 and GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 5.00 then
         SetTerrainFogExBJ(0, 500.00, 8000.00, 0.50, 0.00, 50.00, 25.00)
         udg_D_DungeonTier = 1
         udg_D_WallTierType[1] = 0x42303232
@@ -5411,7 +4477,7 @@ function Trig_Gen_Start_Actions
         udg_D_RoomDecorType[7] = 0x42303157
         udg_D_RoomDecorScale[7] = 1.30
     else
-        if Trig_Gen_Start_Func006Func002C() then
+        if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 5.00 and GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 10.00 then
             SetTerrainFogExBJ(0, 500.00, 8000.00, 0.50, 75.00, 50.00, 25.00)
             udg_D_DungeonTier = 2
             udg_D_WallTierType[1] = 0x42303243
@@ -5436,7 +4502,7 @@ function Trig_Gen_Start_Actions
             udg_D_RoomDecorType[7] = 0x42303334
             udg_D_RoomDecorScale[7] = 1.40
         else
-            if Trig_Gen_Start_Func006Func002Func002C() then
+            if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) > 10.00 and GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) <= 15.00 then
                 SetTerrainFogExBJ(0, 500.00, 8000.00, 0.50, 50.00, 0.00, 0.00)
                 udg_D_DungeonTier = 3
                 udg_D_WallTierType[1] = 0x42303255
@@ -5478,7 +4544,7 @@ function Trig_Gen_Start_Actions
     RemoveLocation(udg_D_Point1)
     udg_D_Torches = 0
     udg_D_Chests = 0
-    if Trig_Gen_Start_Func023C() then
+    if udg_Tutorial[5] then
         udg_D_CreepsTotal = 42
         udg_D_Rooms = 42
         udg_D_ChestsMax = 4
@@ -5487,10 +4553,10 @@ function Trig_Gen_Start_Actions
         udg_D_CreepsTotal = 20 + R2I(GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target)) * 2
         udg_D_ChestsMax = GetRandomInt(2, 4)
     endif
-    if Trig_Gen_Start_Func024C() then
+    if udg_D_CreepsTotal > 75 then
         udg_D_CreepsTotal = 75
     endif
-    if Trig_Gen_Start_Func025C() then
+    if udg_D_Rooms > 64 then
         udg_D_Rooms = 64
     endif
     udg_D_Portals = 0
@@ -5501,15 +4567,9 @@ function InitTrig_Gen_Start
     gg_trg_Gen_Start = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Start, function Trig_Gen_Start_Actions)
 endfunction
-function Trig_Gen_Cells_Func001Func006Func003Func002C returns boolean
-    if not (not udg_D_PortalLogic[2]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Cells_Func001Func006Func003A
     udg_D_Cell = GetEnumUnit()
-    if Trig_Gen_Cells_Func001Func006Func003Func002C() then
+    if not udg_D_PortalLogic[2] then
         udg_D_Point1 = GetUnitLoc(udg_D_CellPrevious)
         CreateDestructableLoc(0x42303134, udg_D_Point1, GetRandomDirectionDeg(), 1, 0)
         RemoveLocation(udg_D_Point1)
@@ -5524,18 +4584,6 @@ function Trig_Gen_Cells_Func001Func006Func003A
     GroupRemoveGroup(udg_D_Pick2, udg_D_Pick)
     GroupRemoveUnitSimple(udg_D_Cell, udg_D_Pick)
 endfunction
-function Trig_Gen_Cells_Func001Func006C returns boolean
-    if not (CountUnitsInGroup(udg_D_Pick) == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Cells_Func001Func007Func008C returns boolean
-    if not udg_D_PortalLogic[1] then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Cells_Func001Func007A
     udg_D_Cell = GetEnumUnit()
     udg_D_Point1 = GetUnitLoc(udg_D_Cell)
@@ -5544,39 +4592,12 @@ function Trig_Gen_Cells_Func001Func007A
     udg_D_CellNumber[GetForLoopIndexA()] = GetLastCreatedUnit()
     SetTerrainTypeBJ(udg_D_Point1, 0x58626C6D, -1, 4, 1)
     SetTerrainTypeBJ(udg_D_Point1, udg_D_TextureType, -1, 3, 1)
-    if Trig_Gen_Cells_Func001Func007Func008C() then
+    if udg_D_PortalLogic[1] then
         udg_D_PortalLogic[1] = false
         CreateDestructableLoc(0x42303134, udg_D_Point1, GetRandomDirectionDeg(), 1, 0)
         udg_D_Portals = udg_D_Portals + 1
         RemoveLocation(udg_D_Point1)
     endif
-endfunction
-function Trig_Gen_Cells_Func001Func008Func002Func001C returns boolean
-    if not (not udg_EM_BossCreate[1]) then
-        return false
-    endif
-    if not (not udg_EM_BossCreate[2]) then
-        return false
-    endif
-    if not (not udg_EM_BossCreate[3]) then
-        return false
-    endif
-    if not (not udg_EM_BossCreate[4]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Cells_Func001Func008Func002C returns boolean
-    if not Trig_Gen_Cells_Func001Func008Func002Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Cells_Func001Func008C returns boolean
-    if not (GetForLoopIndexA() == udg_D_Rooms) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Cells_Actions
     bj_forLoopAIndex = 1
@@ -5588,15 +4609,15 @@ function Trig_Gen_Cells_Actions
         GroupRemoveGroup(udg_D_Pick2, udg_D_Pick)
         GroupRemoveUnitSimple(udg_D_Cell, udg_D_Pick)
         RemoveUnit(udg_D_Cell)
-        if Trig_Gen_Cells_Func001Func006C() then
+        if CountUnitsInGroup(udg_D_Pick) == 0 then
             DestroyGroup(udg_D_Pick)
             udg_D_Pick = GetUnitsOfTypeIdAll(0x6830304C)
             ForGroupBJ(GetRandomSubGroup(1, udg_D_Pick), function Trig_Gen_Cells_Func001Func006Func003A)
         endif
         ForGroupBJ(GetRandomSubGroup(1, udg_D_Pick), function Trig_Gen_Cells_Func001Func007A)
-        if Trig_Gen_Cells_Func001Func008C() then
+        if GetForLoopIndexA() == udg_D_Rooms then
             udg_D_Point1 = GetUnitLoc(udg_D_Cell)
-            if Trig_Gen_Cells_Func001Func008Func002C() then
+            if not udg_EM_BossCreate[1] and not udg_EM_BossCreate[2] and not udg_EM_BossCreate[3] and not udg_EM_BossCreate[4] then
                 SetUnitPositionLoc(udg_D_Exit, udg_D_Point1)
             endif
             RemoveLocation(udg_D_Point1)
@@ -5627,25 +4648,13 @@ function InitTrig_Gen_Rooms_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Gen_Rooms_Timer, udg_D_Timer3)
     TriggerAddAction(gg_trg_Gen_Rooms_Timer, function Trig_Gen_Rooms_Timer_Actions)
 endfunction
-function Trig_Gen_Rooms_Func002Func001Func005C returns boolean
-    if not (CountUnitsInGroup(udg_D_Pick2) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Rooms_Func002Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Func002A
-    if Trig_Gen_Rooms_Func002Func001C() then
+    if GetRandomInt(1, 2) == 1 then
         udg_D_Pick2 = GetUnitsInRangeOfLocAll(800.00, GetUnitLoc(GetEnumUnit()))
         udg_D_Pick3 = GetUnitsOfTypeIdAll(0x6830304D)
         GroupRemoveGroup(udg_D_Pick3, udg_D_Pick2)
         DestroyGroup(udg_D_Pick3)
-        if Trig_Gen_Rooms_Func002Func001Func005C() then
+        if CountUnitsInGroup(udg_D_Pick2) == 3 then
             udg_D_Point1 = GetUnitLoc(GetEnumUnit())
             RemoveUnit(GetEnumUnit())
             CreateNUnitsAtLoc(1, 0x68303054, Player(0), udg_D_Point1, bj_UNIT_FACING)
@@ -5669,45 +4678,21 @@ endfunction
 function Trig_Gen_Rooms_Walls_Func002Func004A
     udg_RandomNumber = udg_RandomNumber + 1
 endfunction
-function Trig_Gen_Rooms_Walls_Func002Func005C returns boolean
-    if not (udg_RandomNumber == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Walls_Func002Func009A
     udg_RandomNumber = udg_RandomNumber + 1
-endfunction
-function Trig_Gen_Rooms_Walls_Func002Func010C returns boolean
-    if not (udg_RandomNumber == 0) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Rooms_Walls_Func002Func014A
     udg_RandomNumber = udg_RandomNumber + 1
 endfunction
-function Trig_Gen_Rooms_Walls_Func002Func015C returns boolean
-    if not (udg_RandomNumber == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Walls_Func002Func019A
     udg_RandomNumber = udg_RandomNumber + 1
-endfunction
-function Trig_Gen_Rooms_Walls_Func002Func020C returns boolean
-    if not (udg_RandomNumber == 0) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Rooms_Walls_Func002A
     udg_D_Point2 = GetUnitLoc(GetEnumUnit())
     udg_D_PointOffset = OffsetLocation(udg_D_Point2, 400.00, 0)
     udg_RandomNumber = 0
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func004A)
-    if Trig_Gen_Rooms_Walls_Func002Func005C() then
+    if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[3], udg_D_PointOffset, 0.00, 1.40, 0)
         SetDestructableOccluderHeight(GetLastCreatedDestructable(), 1.00)
     endif
@@ -5715,14 +4700,14 @@ function Trig_Gen_Rooms_Walls_Func002A
     RemoveLocation(udg_D_PointOffset)
     udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, -400.00)
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func009A)
-    if Trig_Gen_Rooms_Walls_Func002Func010C() then
+    if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[1], udg_D_PointOffset, 0.00, 1.40, 0)
     endif
     udg_RandomNumber = 0
     RemoveLocation(udg_D_PointOffset)
     udg_D_PointOffset = OffsetLocation(udg_D_Point2, -350.00, 0.00)
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func014A)
-    if Trig_Gen_Rooms_Walls_Func002Func015C() then
+    if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[4], udg_D_PointOffset, 0.00, 1.40, 0)
         SetDestructableOccluderHeight(GetLastCreatedDestructable(), 1.00)
     endif
@@ -5730,85 +4715,19 @@ function Trig_Gen_Rooms_Walls_Func002A
     RemoveLocation(udg_D_PointOffset)
     udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, 350.00)
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func019A)
-    if Trig_Gen_Rooms_Walls_Func002Func020C() then
+    if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[2], udg_D_PointOffset, 0.00, 1.40, 0)
     endif
     RemoveLocation(udg_D_PointOffset)
     RemoveLocation(udg_D_Point2)
 endfunction
-function Trig_Gen_Rooms_Walls_Func004Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Rooms_Walls_Func004Func001C returns boolean
-    if not Trig_Gen_Rooms_Walls_Func004Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Walls_Func004A
-    if Trig_Gen_Rooms_Walls_Func004Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A or GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 then
         RemoveDestructable(GetEnumDestructable())
     endif
 endfunction
-function Trig_Gen_Rooms_Walls_Func005Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Rooms_Walls_Func005Func001C returns boolean
-    if not Trig_Gen_Rooms_Walls_Func005Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Walls_Func005A
-    if Trig_Gen_Rooms_Walls_Func005Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A or GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 then
         RemoveDestructable(GetEnumDestructable())
     endif
 endfunction
@@ -5827,69 +4746,21 @@ endfunction
 function Trig_Gen_Rooms_Doors_Func002Func009Func002Func002A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func002Func003C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func002C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 180.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Doors_Func002Func009Func003Func002A
     RemoveDestructable(GetEnumDestructable())
-endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func003Func003C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func003C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 90.00) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Rooms_Doors_Func002Func009Func004Func002A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func004Func003C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func004C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Doors_Func002Func009Func005Func002A
     RemoveDestructable(GetEnumDestructable())
 endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func005Func003C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Rooms_Doors_Func002Func009Func005C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == -90.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Rooms_Doors_Func002Func009A
     udg_D_Point2 = GetUnitLoc(GetEnumUnit())
-    if Trig_Gen_Rooms_Doors_Func002Func009Func002C() then
+    if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 180.00 then
         udg_D_PointOffset = OffsetLocation(udg_D_Point2, 400.00, 0)
         EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Doors_Func002Func009Func002Func002A)
-        if Trig_Gen_Rooms_Doors_Func002Func009Func002Func003C() then
+        if GetRandomInt(1, 20) == 1 then
             CreateDestructableLoc(0x42303159, udg_D_PointOffset, 0.00, 1.60, 0)
         else
             CreateDestructableLoc(0x4230314C, udg_D_PointOffset, 0.00, 1.60, 0)
@@ -5902,10 +4773,10 @@ function Trig_Gen_Rooms_Doors_Func002Func009A
         RemoveLocation(udg_D_PointOffsetDoors)
         RemoveLocation(udg_D_PointOffset)
     endif
-    if Trig_Gen_Rooms_Doors_Func002Func009Func003C() then
+    if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 90.00 then
         udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, -400.00)
         EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Doors_Func002Func009Func003Func002A)
-        if Trig_Gen_Rooms_Doors_Func002Func009Func003Func003C() then
+        if GetRandomInt(1, 20) == 1 then
             CreateDestructableLoc(0x4230315A, udg_D_PointOffset, 0.00, 1.60, 0)
         else
             CreateDestructableLoc(0x4230314B, udg_D_PointOffset, 0.00, 1.60, 0)
@@ -5918,10 +4789,10 @@ function Trig_Gen_Rooms_Doors_Func002Func009A
         RemoveLocation(udg_D_PointOffsetDoors)
         RemoveLocation(udg_D_PointOffset)
     endif
-    if Trig_Gen_Rooms_Doors_Func002Func009Func004C() then
+    if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 0.00 then
         udg_D_PointOffset = OffsetLocation(udg_D_Point2, -350.00, 0.00)
         EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Doors_Func002Func009Func004Func002A)
-        if Trig_Gen_Rooms_Doors_Func002Func009Func004Func003C() then
+        if GetRandomInt(1, 20) == 1 then
             CreateDestructableLoc(0x42303159, udg_D_PointOffset, 0.00, 1.60, 0)
         else
             CreateDestructableLoc(0x4230314C, udg_D_PointOffset, 0.00, 1.60, 0)
@@ -5934,10 +4805,10 @@ function Trig_Gen_Rooms_Doors_Func002Func009A
         RemoveLocation(udg_D_PointOffsetDoors)
         RemoveLocation(udg_D_PointOffset)
     endif
-    if Trig_Gen_Rooms_Doors_Func002Func009Func005C() then
+    if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == -90.00 then
         udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, 350.00)
         EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Doors_Func002Func009Func005Func002A)
-        if Trig_Gen_Rooms_Doors_Func002Func009Func005Func003C() then
+        if GetRandomInt(1, 20) == 1 then
             CreateDestructableLoc(0x4230315A, udg_D_PointOffset, 0.00, 1.60, 0)
         else
             CreateDestructableLoc(0x4230314B, udg_D_PointOffset, 0.00, 1.60, 0)
@@ -5975,55 +4846,25 @@ function InitTrig_Gen_Rooms_Doors
     gg_trg_Gen_Rooms_Doors = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Rooms_Doors, function Trig_Gen_Rooms_Doors_Actions)
 endfunction
-function Trig_Gen_Walls_Func005Func009Func001Func002C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 180.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Walls_Func005Func009Func001Func003C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 90.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Walls_Func005Func009Func001Func004C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Walls_Func005Func009Func001Func005C returns boolean
-    if not (AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == -90.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Walls_Func005Func009Func001C returns boolean
-    if not (CountUnitsInGroup(udg_D_Pick) == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Walls_Func005Func009A
-    if not Trig_Gen_Walls_Func005Func009Func001C() then
+    if not (CountUnitsInGroup(udg_D_Pick) == 0) then
         udg_D_Point2 = GetUnitLoc(GetEnumUnit())
-        if Trig_Gen_Walls_Func005Func009Func001Func002C() then
+        if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 180.00 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point2, 400.00, 0)
             CreateDestructableLoc(udg_D_WallTierType[2], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
         endif
-        if Trig_Gen_Walls_Func005Func009Func001Func003C() then
+        if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 90.00 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, -400.00)
             CreateDestructableLoc(udg_D_WallTierType[4], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
         endif
-        if Trig_Gen_Walls_Func005Func009Func001Func004C() then
+        if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == 0.00 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point2, -350.00, 0.00)
             CreateDestructableLoc(udg_D_WallTierType[1], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
         endif
-        if Trig_Gen_Walls_Func005Func009Func001Func005C() then
+        if AngleBetweenPoints(udg_D_Point1, udg_D_Point2) == -90.00 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point2, 0.00, 350.00)
             CreateDestructableLoc(udg_D_WallTierType[3], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
@@ -6033,12 +4874,6 @@ function Trig_Gen_Walls_Func005Func009A
 endfunction
 function Trig_Gen_Walls_Func005Func011Func002A
     RemoveUnit(GetEnumUnit())
-endfunction
-function Trig_Gen_Walls_Func005Func011C returns boolean
-    if not (GetForLoopIndexB() == udg_D_Rooms) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Walls_Actions
     udg_D_Pick = GetUnitsOfTypeIdAll(0x6830304D)
@@ -6059,7 +4894,7 @@ function Trig_Gen_Walls_Actions
         DestroyGroup(udg_D_Pick2)
         ForGroupBJ(udg_D_Pick, function Trig_Gen_Walls_Func005Func009A)
         RemoveUnit(GetEnumUnit())
-        if Trig_Gen_Walls_Func005Func011C() then
+        if GetForLoopIndexB() == udg_D_Rooms then
             udg_D_Pick = GetUnitsOfTypeIdAll(0x6830304C)
             ForGroupBJ(udg_D_Pick, function Trig_Gen_Walls_Func005Func011Func002A)
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Количество порталов: " + I2S(udg_D_Portals))
@@ -6076,38 +4911,20 @@ function InitTrig_Gen_Walls
     TriggerRegisterTimerExpireEventBJ(gg_trg_Gen_Walls, udg_D_Timer)
     TriggerAddAction(gg_trg_Gen_Walls, function Trig_Gen_Walls_Actions)
 endfunction
-function Trig_Gen_Hall_Walls_Func002Func006Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Hall_Walls_Func002Func006Func003C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Hall_Walls_Func002Func006C returns boolean
-    if not (CountUnitsInGroup(udg_D_Pick2) == 9) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Hall_Walls_Func002A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
     udg_D_Pick2 = GetUnitsInRangeOfLocAll(1200.00, udg_D_Point1)
     udg_D_Pick3 = GetUnitsOfTypeIdAll(0x68303054)
     GroupRemoveGroup(udg_D_Pick3, udg_D_Pick2)
     DestroyGroup(udg_D_Pick3)
-    if Trig_Gen_Hall_Walls_Func002Func006C() then
+    if CountUnitsInGroup(udg_D_Pick2) == 9 then
         udg_RandomNumber = GetRandomInt(1, 2)
-        if Trig_Gen_Hall_Walls_Func002Func006Func002C() then
+        if udg_RandomNumber == 1 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point1, 400.00, 0)
             CreateDestructableLoc(udg_D_WallTierType[2], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
         endif
-        if Trig_Gen_Hall_Walls_Func002Func006Func003C() then
+        if udg_RandomNumber == 2 then
             udg_D_PointOffset = OffsetLocation(udg_D_Point1, 0.00, -400.00)
             CreateDestructableLoc(udg_D_WallTierType[4], udg_D_PointOffset, 0.00, 1.40, 0)
             RemoveLocation(udg_D_PointOffset)
@@ -6126,83 +4943,14 @@ function InitTrig_Gen_Hall_Walls
     gg_trg_Gen_Hall_Walls = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Hall_Walls, function Trig_Gen_Hall_Walls_Actions)
 endfunction
-function Trig_Gen_Tiles_Func003Func002Func001Func004C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func002Func001C returns boolean
-    if not (GetTerrainTypeBJ(udg_D_Point1) != 0x4F616279) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func002C returns boolean
-    if not (GetRandomInt(0, 100) >= 95) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func004C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func005Func002C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func005C returns boolean
-    if not (udg_D_DungeonTier == 1) then
-        return false
-    endif
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func007C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func008Func001C returns boolean
-    if udg_D_DungeonTier == 2 then
-        return true
-    endif
-    if udg_D_DungeonTier == 3 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Tiles_Func003Func008Func003C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Tiles_Func003Func008C returns boolean
-    if not Trig_Gen_Tiles_Func003Func008Func001C() then
-        return false
-    endif
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Tiles_Func003A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
-    if Trig_Gen_Tiles_Func003Func002C() then
-        if Trig_Gen_Tiles_Func003Func002Func001C() then
+    if GetRandomInt(0, 100) >= 95 then
+        if GetTerrainTypeBJ(udg_D_Point1) != 0x4F616279 then
             udg_RandomNumber = GetRandomInt(1, 2)
             CreateNUnitsAtLoc(1, 0x68303057, Player(1), udg_D_Point1, bj_UNIT_FACING)
             SetUnitVertexColorBJ(GetLastCreatedUnit(), 100, 100, 100, 100.00)
-            if Trig_Gen_Tiles_Func003Func002Func001Func004C() then
+            if udg_RandomNumber == 1 then
                 UnitAddAbilityBJ(0x41303051, GetLastCreatedUnit())
             else
                 UnitAddAbilityBJ(0x41303052, GetLastCreatedUnit())
@@ -6210,14 +4958,14 @@ function Trig_Gen_Tiles_Func003A
             GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
         endif
     endif
-    if Trig_Gen_Tiles_Func003Func004C() then
+    if GetUnitUserData(udg_EM_Target) == 74 then
         udg_RandomNumber = GetRandomInt(1, 2)
     else
         udg_RandomNumber = GetRandomInt(1, 3)
     endif
-    if Trig_Gen_Tiles_Func003Func005C() then
+    if udg_D_DungeonTier == 1 and udg_RandomNumber == 1 then
         udg_Point = OffsetLocation(udg_D_Point1, GetRandomReal(0, 300.00), GetRandomReal(0, 300.00))
-        if Trig_Gen_Tiles_Func003Func005Func002C() then
+        if GetUnitUserData(udg_EM_Target) == 74 then
             udg_RandomNumber = GetRandomInt(3, 4)
         else
             udg_RandomNumber = GetRandomInt(1, 2)
@@ -6225,14 +4973,14 @@ function Trig_Gen_Tiles_Func003A
         SetTerrainTypeBJ(udg_Point, 0x43706F73, -1, udg_RandomNumber, 0)
         RemoveLocation(udg_Point)
     endif
-    if Trig_Gen_Tiles_Func003Func007C() then
+    if GetUnitUserData(udg_EM_Target) == 74 then
         udg_RandomNumber = GetRandomInt(1, 2)
     else
         udg_RandomNumber = GetRandomInt(1, 3)
     endif
-    if Trig_Gen_Tiles_Func003Func008C() then
+    if udg_D_DungeonTier == 2 or udg_D_DungeonTier == 3 and udg_RandomNumber == 1 then
         udg_Point = OffsetLocation(udg_D_Point1, GetRandomReal(0, 300.00), GetRandomReal(0, 300.00))
-        if Trig_Gen_Tiles_Func003Func008Func003C() then
+        if GetUnitUserData(udg_EM_Target) == 74 then
             udg_RandomNumber = GetRandomInt(3, 4)
         else
             udg_RandomNumber = GetRandomInt(1, 2)
@@ -6241,12 +4989,6 @@ function Trig_Gen_Tiles_Func003A
         RemoveLocation(udg_Point)
     endif
     RemoveLocation(udg_D_Point1)
-endfunction
-function Trig_Gen_Tiles_Func006Func003C returns boolean
-    if not (GetRandomInt(0, 100) >= 50) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Tiles_Func006A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
@@ -6259,7 +5001,7 @@ function Trig_Gen_Tiles_Func006A
         RemoveLocation(udg_Point)
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_Gen_Tiles_Func006Func003C() then
+    if GetRandomInt(0, 100) >= 50 then
         udg_Point = OffsetLocation(udg_D_Point1, GetRandomReal(0, 300.00), GetRandomReal(0, 300.00))
         SetTerrainTypeBJ(udg_Point, 0x43706F73, -1, 2, 0)
         RemoveLocation(udg_Point)
@@ -6280,80 +5022,32 @@ function InitTrig_Gen_Tiles
     gg_trg_Gen_Tiles = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Tiles, function Trig_Gen_Tiles_Actions)
 endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func002Func002Func004C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Decor_Tiles_Func002Func002A
     udg_D_Point2 = GetUnitLoc(GetEnumUnit())
     udg_D_Point1 = OffsetLocation(udg_D_Point2, GetRandomReal(-300.00, 300.00), GetRandomReal(-300.00, 300.00))
     GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
-    if Trig_Gen_Decor_Tiles_Func002Func002Func004C() then
+    if udg_RandomNumber == 1 then
         CreateDestructableLoc(0x42303056, udg_D_Point1, GetRandomReal(0, 360.00), 2.50, 0)
     else
-        if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001C() then
+        if udg_RandomNumber == 2 then
             CreateDestructableLoc(0x42303057, udg_D_Point1, GetRandomReal(0, 360.00), 2.50, 0)
         else
-            if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 CreateDestructableLoc(0x42303058, udg_D_Point1, GetRandomReal(0, 360.00), 2.30, 0)
             else
-                if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001C() then
+                if udg_RandomNumber == 4 then
                     CreateDestructableLoc(0x42303059, udg_D_Point1, GetRandomReal(0, 360.00), 2.20, 0)
                 else
-                    if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 5 then
                         CreateDestructableLoc(0x4230305A, udg_D_Point1, GetRandomReal(0, 360.00), 2.30, 0)
                     else
-                        if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 6 then
                             CreateDestructableLoc(0x4230304E, udg_D_Point1, GetRandomReal(0, 360.00), 1.00, 0)
                         else
-                            if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 CreateDestructableLoc(0x4230304F, udg_D_Point1, GetRandomReal(0, 360.00), 1.30, 0)
                             else
-                                if Trig_Gen_Decor_Tiles_Func002Func002Func004Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     CreateDestructableLoc(0x42303050, udg_D_Point1, GetRandomReal(0, 360.00), 1.30, 0)
                                 endif
                             endif
@@ -6365,225 +5059,57 @@ function Trig_Gen_Decor_Tiles_Func002Func002A
     endif
     RemoveLocation(udg_D_Point1)
 endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303235 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303244 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x44546737 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303256 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303232 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303243 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303133 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303255 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303233 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303241 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303132 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303251 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303245 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303253 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303248 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303258 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func002Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303246 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303254 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func002C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func002Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func007C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303247 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303257 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func007C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func001C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002Func007C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303234 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303242 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x44546735 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303252 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001Func002C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func002Func007C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Tiles_Func004Func001C returns boolean
-    if not Trig_Gen_Decor_Tiles_Func004Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Decor_Tiles_Func004A
-    if Trig_Gen_Decor_Tiles_Func004Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303235 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303244 or GetDestructableTypeId(GetEnumDestructable()) == 0x44546737 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303256 then
         udg_D_WallType = 1
         udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
         udg_D_PointOffset = OffsetLocation(udg_D_Point1, 60.00, udg_Offset[GetRandomInt(1, 5)])
         RemoveLocation(udg_D_Point1)
         ConditionalTriggerExecute(gg_trg_Gen_Decor_Walls)
     else
-        if Trig_Gen_Decor_Tiles_Func004Func001Func002C() then
+        if GetDestructableTypeId(GetEnumDestructable()) == 0x42303234 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303242 or GetDestructableTypeId(GetEnumDestructable()) == 0x44546735 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303252 then
             udg_D_WallType = 2
             udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
             udg_D_PointOffset = OffsetLocation(udg_D_Point1, udg_Offset[GetRandomInt(1, 5)], -60.00)
             RemoveLocation(udg_D_Point1)
             ConditionalTriggerExecute(gg_trg_Gen_Decor_Walls)
         else
-            if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001C() then
+            if GetDestructableTypeId(GetEnumDestructable()) == 0x42303232 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303243 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303133 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303255 then
                 udg_D_WallType = 3
                 udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                 udg_D_PointOffset = OffsetLocation(udg_D_Point1, -60.00, udg_Offset[GetRandomInt(1, 5)])
                 RemoveLocation(udg_D_Point1)
                 ConditionalTriggerExecute(gg_trg_Gen_Decor_Walls)
             else
-                if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002C() then
+                if GetDestructableTypeId(GetEnumDestructable()) == 0x42303233 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303241 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303132 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303251 then
                     udg_D_WallType = 4
                     udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                     udg_D_PointOffset = OffsetLocation(udg_D_Point1, udg_Offset[GetRandomInt(1, 5)], 60.00)
                     RemoveLocation(udg_D_Point1)
                     ConditionalTriggerExecute(gg_trg_Gen_Decor_Walls)
                 else
-                    if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002C() then
+                    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303238 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303247 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303149 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303257 then
                         udg_D_WallType = 5
                         udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                         udg_D_PointOffset = OffsetLocation(udg_D_Point1, -60.00, udg_Offset[GetRandomInt(2, 4)])
                         RemoveLocation(udg_D_Point1)
                         ConditionalTriggerExecute(gg_trg_Gen_Decor_Rooms)
                     else
-                        if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001C() then
+                        if GetDestructableTypeId(GetEnumDestructable()) == 0x42303236 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303245 or GetDestructableTypeId(GetEnumDestructable()) == 0x4230314A or GetDestructableTypeId(GetEnumDestructable()) == 0x42303253 then
                             udg_D_WallType = 6
                             udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                             udg_D_PointOffset = OffsetLocation(udg_D_Point1, udg_Offset[GetRandomInt(2, 4)], 60.00)
                             RemoveLocation(udg_D_Point1)
                             ConditionalTriggerExecute(gg_trg_Gen_Decor_Rooms)
                         else
-                            if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002C() then
+                            if GetDestructableTypeId(GetEnumDestructable()) == 0x42303239 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303248 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303152 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303258 then
                                 udg_D_WallType = 7
                                 udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                                 udg_D_PointOffset = OffsetLocation(udg_D_Point1, 60.00, udg_Offset[GetRandomInt(2, 4)])
                                 RemoveLocation(udg_D_Point1)
                                 ConditionalTriggerExecute(gg_trg_Gen_Decor_Rooms)
                             else
-                                if Trig_Gen_Decor_Tiles_Func004Func001Func002Func001Func002Func002Func001Func002Func002C() then
+                                if GetDestructableTypeId(GetEnumDestructable()) == 0x42303237 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303246 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303151 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303254 then
                                     udg_D_WallType = 8
                                     udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
                                     udg_D_PointOffset = OffsetLocation(udg_D_Point1, udg_Offset[GetRandomInt(2, 4)], -60.00)
@@ -6616,278 +5142,38 @@ function InitTrig_Gen_Decor_Tiles
     gg_trg_Gen_Decor_Tiles = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Decor_Tiles, function Trig_Gen_Decor_Tiles_Actions)
 endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func003C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001Func002C returns boolean
-    if not (udg_D_Torches == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func002C returns boolean
-    if not (udg_D_WallType == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func003C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002Func002C returns boolean
-    if not (udg_D_Torches == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func003C returns boolean
-    if not (udg_D_WallType == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func003C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001Func002C returns boolean
-    if not (udg_D_Torches == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func004C returns boolean
-    if not (udg_D_WallType == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func003C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001Func002C returns boolean
-    if not (udg_D_Torches == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Walls_Func005C returns boolean
-    if not (udg_D_WallType == 4) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Decor_Walls_Actions
     udg_RandomNumber = GetRandomInt(1, 9)
-    if Trig_Gen_Decor_Walls_Func002C() then
-        if Trig_Gen_Decor_Walls_Func002Func001C() then
-            if not Trig_Gen_Decor_Walls_Func002Func001Func002C() then
+    if udg_D_WallType == 1 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Torches == 5) then
                 udg_D_Torches = udg_D_Torches + 1
                 CreateDestructableLoc(0x42303051, udg_D_PointOffset, 0.00, 1.80, 0)
             endif
         else
-            if Trig_Gen_Decor_Walls_Func002Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 CreateDestructableLoc(0x4230304C, udg_D_PointOffset, 90.00, 2.30, 0)
             else
-                if Trig_Gen_Decor_Walls_Func002Func001Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     CreateDestructableLoc(0x4230304D, udg_D_PointOffset, 90.00, 2.70, 0)
-                    if Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func003C() then
+                    if GetRandomInt(1, 2) == 1 then
                         CreateDestructableLoc(0x4230304F, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.30, 0)
                     else
                         CreateDestructableLoc(0x4230304E, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.00, 0)
                     endif
                 else
-                    if Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(0x4230304B, udg_D_PointOffset, 0.00, 2.40, 0)
                     else
-                        if Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 5 then
                             CreateDestructableLoc(0x42303052, udg_D_PointOffset, 90.00, 2.40, 0)
                         else
-                            if Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001Func001C() then
+                            if GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 30.00, 0.00)
                                 CreateDestructableLoc(0x42303053, udg_Point, 0.00, 0.90, 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Walls_Func002Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     CreateDestructableLoc(0x42303135, udg_D_PointOffset, 90.00, 1.50, 0)
                                 endif
                             endif
@@ -6897,36 +5183,36 @@ function Trig_Gen_Decor_Walls_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Walls_Func003C() then
-        if Trig_Gen_Decor_Walls_Func003Func002C() then
-            if not Trig_Gen_Decor_Walls_Func003Func002Func002C() then
+    if udg_D_WallType == 2 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Torches == 5) then
                 udg_D_Torches = udg_D_Torches + 1
                 CreateDestructableLoc(0x42303051, udg_D_PointOffset, 270.00, 1.80, 0)
             endif
         else
-            if Trig_Gen_Decor_Walls_Func003Func002Func001C() then
+            if udg_RandomNumber == 2 then
                 CreateDestructableLoc(0x4230304C, udg_D_PointOffset, 0.00, 2.30, 0)
             else
-                if Trig_Gen_Decor_Walls_Func003Func002Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     CreateDestructableLoc(0x4230304D, udg_D_PointOffset, 0.00, 2.70, 0)
-                    if Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func003C() then
+                    if GetRandomInt(1, 2) == 1 then
                         CreateDestructableLoc(0x4230304F, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.30, 0)
                     else
                         CreateDestructableLoc(0x4230304E, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.00, 0)
                     endif
                 else
-                    if Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(0x4230304B, udg_D_PointOffset, 270.00, 2.40, 0)
                     else
-                        if Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 5 then
                             CreateDestructableLoc(0x42303052, udg_D_PointOffset, 180.00, 2.40, 0)
                         else
-                            if Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001Func001C() then
+                            if GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -30.00)
                                 CreateDestructableLoc(0x42303053, udg_Point, 270.00, 0.90, 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Walls_Func003Func002Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     CreateDestructableLoc(0x42303135, udg_D_PointOffset, 0.00, 1.50, 0)
                                 endif
                             endif
@@ -6936,36 +5222,36 @@ function Trig_Gen_Decor_Walls_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Walls_Func004C() then
-        if Trig_Gen_Decor_Walls_Func004Func001C() then
-            if not Trig_Gen_Decor_Walls_Func004Func001Func002C() then
+    if udg_D_WallType == 3 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Torches == 5) then
                 udg_D_Torches = udg_D_Torches + 1
                 CreateDestructableLoc(0x42303051, udg_D_PointOffset, 180.00, 1.80, 0)
             endif
         else
-            if Trig_Gen_Decor_Walls_Func004Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 CreateDestructableLoc(0x4230304C, udg_D_PointOffset, 270.00, 2.30, 0)
             else
-                if Trig_Gen_Decor_Walls_Func004Func001Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     CreateDestructableLoc(0x4230304D, udg_D_PointOffset, 270.00, 2.70, 0)
-                    if Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func003C() then
+                    if GetRandomInt(1, 2) == 1 then
                         CreateDestructableLoc(0x4230304F, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.30, 0)
                     else
                         CreateDestructableLoc(0x4230304E, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.00, 0)
                     endif
                 else
-                    if Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(0x4230304B, udg_D_PointOffset, 180.00, 2.40, 0)
                     else
-                        if Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 5 then
                             CreateDestructableLoc(0x42303052, udg_D_PointOffset, 270.00, 2.40, 0)
                         else
-                            if Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001Func001C() then
+                            if GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, -30.00, 0.00)
                                 CreateDestructableLoc(0x42303053, udg_Point, 180.00, 0.90, 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Walls_Func004Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     CreateDestructableLoc(0x42303135, udg_D_PointOffset, 270.00, 1.50, 0)
                                 endif
                             endif
@@ -6975,36 +5261,36 @@ function Trig_Gen_Decor_Walls_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Walls_Func005C() then
-        if Trig_Gen_Decor_Walls_Func005Func001C() then
-            if not Trig_Gen_Decor_Walls_Func005Func001Func002C() then
+    if udg_D_WallType == 4 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Torches == 5) then
                 udg_D_Torches = udg_D_Torches + 1
                 CreateDestructableLoc(0x42303051, udg_D_PointOffset, 90.00, 1.80, 0)
             endif
         else
-            if Trig_Gen_Decor_Walls_Func005Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 CreateDestructableLoc(0x4230304C, udg_D_PointOffset, 190.00, 2.30, 0)
             else
-                if Trig_Gen_Decor_Walls_Func005Func001Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     CreateDestructableLoc(0x4230304D, udg_D_PointOffset, 180.00, 2.70, 0)
-                    if Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func003C() then
+                    if GetRandomInt(1, 2) == 1 then
                         CreateDestructableLoc(0x4230304F, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.30, 0)
                     else
                         CreateDestructableLoc(0x4230304E, udg_D_PointOffset, GetRandomReal(0, 360.00), 1.00, 0)
                     endif
                 else
-                    if Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(0x4230304B, udg_D_PointOffset, 90.00, 2.40, 0)
                     else
-                        if Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 5 then
                             CreateDestructableLoc(0x42303052, udg_D_PointOffset, 0.00, 2.40, 0)
                         else
-                            if Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001Func001C() then
+                            if GetBooleanOr(udg_RandomNumber == 6, udg_RandomNumber == 7) then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, 30.00)
                                 CreateDestructableLoc(0x42303053, udg_Point, 90.00, 0.90, 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Walls_Func005Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     CreateDestructableLoc(0x42303135, udg_D_PointOffset, 180.00, 1.50, 0)
                                 endif
                             endif
@@ -7020,303 +5306,15 @@ function InitTrig_Gen_Decor_Walls
     gg_trg_Gen_Decor_Walls = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Decor_Walls, function Trig_Gen_Decor_Walls_Actions)
 endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001Func002C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func002Func001Func002C returns boolean
-    if not (GetRandomInt(1, 100) >= 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) >= 97) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func002Func006C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001Func002C returns boolean
-    if not (udg_D_Chests == udg_D_ChestsMax) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func002C returns boolean
-    if not (udg_D_WallType == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001Func002C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func002Func001Func002C returns boolean
-    if not (GetRandomInt(1, 100) >= 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) >= 97) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func002Func006C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001Func002C returns boolean
-    if not (udg_D_Chests == udg_D_ChestsMax) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func003C returns boolean
-    if not (udg_D_WallType == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func002Func001Func002C returns boolean
-    if not (GetRandomInt(1, 100) >= 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) >= 97) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func002Func006C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001Func002C returns boolean
-    if not (udg_D_Chests == udg_D_ChestsMax) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func004C returns boolean
-    if not (udg_D_WallType == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001C returns boolean
-    if not GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001Func002C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func002Func001Func002C returns boolean
-    if not (GetRandomInt(1, 100) >= 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) >= 97) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func002Func006C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001Func002C returns boolean
-    if not (udg_D_Chests == udg_D_ChestsMax) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Decor_Rooms_Func005C returns boolean
-    if not (udg_D_WallType == 8) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Decor_Rooms_Actions
     udg_RandomNumber = GetRandomInt(1, 8)
-    if Trig_Gen_Decor_Rooms_Func002C() then
-        if Trig_Gen_Decor_Rooms_Func002Func001C() then
-            if not Trig_Gen_Decor_Rooms_Func002Func001Func002C() then
-                if Trig_Gen_Decor_Rooms_Func002Func001Func002Func001C() then
+    if udg_D_WallType == 5 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Chests == udg_D_ChestsMax) then
+                if GetRandomInt(1, 100) >= 97 then
                     udg_D_ChestType = 0x6E303046
                 else
-                    if Trig_Gen_Decor_Rooms_Func002Func001Func002Func001Func002C() then
+                    if GetRandomInt(1, 100) >= 91 then
                         udg_D_ChestType = 0x6E303045
                     else
                         udg_D_ChestType = 0x6E303044
@@ -7326,35 +5324,35 @@ function Trig_Gen_Decor_Rooms_Actions
                 udg_D_PointChest = OffsetLocation(udg_D_PointOffset, -60.00, 0.00)
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 180.00)
                 RemoveLocation(udg_D_PointChest)
-                if Trig_Gen_Decor_Rooms_Func002Func001Func002Func006C() then
+                if GetRandomInt(1, 20) == 1 then
                     SetUnitUserData(GetLastCreatedUnit(), 10)
                 endif
             endif
         else
-            if Trig_Gen_Decor_Rooms_Func002Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 udg_Point = OffsetLocation(udg_D_PointOffset, -60.00, 0.00)
                 CreateDestructableLoc(udg_D_RoomDecorType[2], udg_Point, 180.00, udg_D_RoomDecorScale[2], 0)
                 RemoveLocation(udg_Point)
             else
-                if Trig_Gen_Decor_Rooms_Func002Func001Func001Func002C() then
+                if udg_RandomNumber == 3 then
                     udg_Point = OffsetLocation(udg_D_PointOffset, -60.00, 0.00)
                     CreateDestructableLoc(udg_D_RoomDecorType[3], udg_Point, 180.00, udg_D_RoomDecorScale[3], 0)
                     RemoveLocation(udg_Point)
                 else
-                    if Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(udg_D_RoomDecorType[4], udg_D_PointOffset, 180.00, udg_D_RoomDecorScale[4], 0)
                     else
-                        if Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001C() then
+                        if GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
                             udg_Point = OffsetLocation(udg_D_PointOffset, -30.00, 0.00)
                             CreateDestructableLoc(0x42303156, udg_Point, GetRandomReal(0, 360.00), 1.30, 0)
                             RemoveLocation(udg_Point)
                         else
-                            if Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, -60.00, 0.00)
                                 CreateDestructableLoc(udg_D_RoomDecorType[7], udg_Point, GetRandomReal(0, 360.00), udg_D_RoomDecorScale[7], 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Rooms_Func002Func001Func001Func002Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     udg_Point = OffsetLocation(udg_D_PointOffset, -25.00, 0.00)
                                     CreateDestructableLoc(0x42303231, udg_Point, 90.00, 2.30, 0)
                                     RemoveLocation(udg_Point)
@@ -7366,13 +5364,13 @@ function Trig_Gen_Decor_Rooms_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Rooms_Func003C() then
-        if Trig_Gen_Decor_Rooms_Func003Func001C() then
-            if not Trig_Gen_Decor_Rooms_Func003Func001Func002C() then
-                if Trig_Gen_Decor_Rooms_Func003Func001Func002Func001C() then
+    if udg_D_WallType == 6 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Chests == udg_D_ChestsMax) then
+                if GetRandomInt(1, 100) >= 97 then
                     udg_D_ChestType = 0x6E303046
                 else
-                    if Trig_Gen_Decor_Rooms_Func003Func001Func002Func001Func002C() then
+                    if GetRandomInt(1, 100) >= 91 then
                         udg_D_ChestType = 0x6E303045
                     else
                         udg_D_ChestType = 0x6E303044
@@ -7382,35 +5380,35 @@ function Trig_Gen_Decor_Rooms_Actions
                 udg_D_PointChest = OffsetLocation(udg_D_PointOffset, 0.00, 60.00)
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 90.00)
                 RemoveLocation(udg_D_PointChest)
-                if Trig_Gen_Decor_Rooms_Func003Func001Func002Func006C() then
+                if GetRandomInt(1, 20) == 1 then
                     SetUnitUserData(GetLastCreatedUnit(), 10)
                 endif
             endif
         else
-            if Trig_Gen_Decor_Rooms_Func003Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 udg_Point = OffsetLocation(udg_D_PointOffset, udg_Offset[GetRandomInt(1, 5)], 60.00)
                 CreateDestructableLoc(udg_D_RoomDecorType[2], udg_Point, 90.00, udg_D_RoomDecorScale[2], 0)
                 RemoveLocation(udg_Point)
             else
-                if Trig_Gen_Decor_Rooms_Func003Func001Func001Func002C() then
+                if udg_RandomNumber == 3 then
                     udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, 60.00)
                     CreateDestructableLoc(udg_D_RoomDecorType[3], udg_Point, 90.00, udg_D_RoomDecorScale[3], 0)
                     RemoveLocation(udg_Point)
                 else
-                    if Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(udg_D_RoomDecorType[4], udg_D_PointOffset, 90.00, udg_D_RoomDecorScale[4], 0)
                     else
-                        if Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001C() then
+                        if GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
                             udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, 30.00)
                             CreateDestructableLoc(0x42303156, udg_Point, GetRandomReal(0, 360.00), 1.30, 0)
                             RemoveLocation(udg_Point)
                         else
-                            if Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, 60.00)
                                 CreateDestructableLoc(udg_D_RoomDecorType[7], udg_Point, GetRandomReal(0, 360.00), udg_D_RoomDecorScale[7], 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Rooms_Func003Func001Func001Func002Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, 25.00)
                                     CreateDestructableLoc(0x42303231, udg_Point, 180.00, 2.30, 0)
                                     RemoveLocation(udg_Point)
@@ -7422,13 +5420,13 @@ function Trig_Gen_Decor_Rooms_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Rooms_Func004C() then
-        if Trig_Gen_Decor_Rooms_Func004Func001C() then
-            if not Trig_Gen_Decor_Rooms_Func004Func001Func002C() then
-                if Trig_Gen_Decor_Rooms_Func004Func001Func002Func001C() then
+    if udg_D_WallType == 7 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Chests == udg_D_ChestsMax) then
+                if GetRandomInt(1, 100) >= 97 then
                     udg_D_ChestType = 0x6E303046
                 else
-                    if Trig_Gen_Decor_Rooms_Func004Func001Func002Func001Func002C() then
+                    if GetRandomInt(1, 100) >= 91 then
                         udg_D_ChestType = 0x6E303045
                     else
                         udg_D_ChestType = 0x6E303044
@@ -7438,35 +5436,35 @@ function Trig_Gen_Decor_Rooms_Actions
                 udg_D_PointChest = OffsetLocation(udg_D_PointOffset, 60.00, 0.00)
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 0.00)
                 RemoveLocation(udg_D_PointChest)
-                if Trig_Gen_Decor_Rooms_Func004Func001Func002Func006C() then
+                if GetRandomInt(1, 20) == 1 then
                     SetUnitUserData(GetLastCreatedUnit(), 10)
                 endif
             endif
         else
-            if Trig_Gen_Decor_Rooms_Func004Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 udg_Point = OffsetLocation(udg_D_PointOffset, 60.00, 0.00)
                 CreateDestructableLoc(udg_D_RoomDecorType[2], udg_Point, 0.00, udg_D_RoomDecorScale[2], 0)
                 RemoveLocation(udg_Point)
             else
-                if Trig_Gen_Decor_Rooms_Func004Func001Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     udg_Point = OffsetLocation(udg_D_PointOffset, 60.00, 0.00)
                     CreateDestructableLoc(udg_D_RoomDecorType[3], udg_Point, 0.00, udg_D_RoomDecorScale[3], 0)
                     RemoveLocation(udg_Point)
                 else
-                    if Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(udg_D_RoomDecorType[4], udg_D_PointOffset, 0.00, udg_D_RoomDecorScale[4], 0)
                     else
-                        if Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001C() then
+                        if GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
                             udg_Point = OffsetLocation(udg_D_PointOffset, 30.00, 0.00)
                             CreateDestructableLoc(0x42303156, udg_Point, GetRandomReal(0, 360.00), 1.30, 0)
                             RemoveLocation(udg_Point)
                         else
-                            if Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 60.00, 0.00)
                                 CreateDestructableLoc(udg_D_RoomDecorType[7], udg_Point, GetRandomReal(0, 360.00), udg_D_RoomDecorScale[7], 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Rooms_Func004Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     udg_Point = OffsetLocation(udg_D_PointOffset, 25.00, 0.00)
                                     CreateDestructableLoc(0x42303231, udg_Point, 90.00, 2.30, 0)
                                     RemoveLocation(udg_Point)
@@ -7478,13 +5476,13 @@ function Trig_Gen_Decor_Rooms_Actions
             endif
         endif
     endif
-    if Trig_Gen_Decor_Rooms_Func005C() then
-        if Trig_Gen_Decor_Rooms_Func005Func001C() then
-            if not Trig_Gen_Decor_Rooms_Func005Func001Func002C() then
-                if Trig_Gen_Decor_Rooms_Func005Func001Func002Func001C() then
+    if udg_D_WallType == 8 then
+        if udg_RandomNumber == 1 then
+            if not (udg_D_Chests == udg_D_ChestsMax) then
+                if GetRandomInt(1, 100) >= 97 then
                     udg_D_ChestType = 0x6E303046
                 else
-                    if Trig_Gen_Decor_Rooms_Func005Func001Func002Func001Func002C() then
+                    if GetRandomInt(1, 100) >= 91 then
                         udg_D_ChestType = 0x6E303045
                     else
                         udg_D_ChestType = 0x6E303044
@@ -7494,35 +5492,35 @@ function Trig_Gen_Decor_Rooms_Actions
                 udg_D_PointChest = OffsetLocation(udg_D_PointOffset, 0.00, -60.00)
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 270.00)
                 RemoveLocation(udg_D_PointChest)
-                if Trig_Gen_Decor_Rooms_Func005Func001Func002Func006C() then
+                if GetRandomInt(1, 20) == 1 then
                     SetUnitUserData(GetLastCreatedUnit(), 10)
                 endif
             endif
         else
-            if Trig_Gen_Decor_Rooms_Func005Func001Func001C() then
+            if udg_RandomNumber == 2 then
                 udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -60.00)
                 CreateDestructableLoc(udg_D_RoomDecorType[2], udg_Point, 270.00, udg_D_RoomDecorScale[2], 0)
                 RemoveLocation(udg_Point)
             else
-                if Trig_Gen_Decor_Rooms_Func005Func001Func001Func002C() then
+                if udg_RandomNumber == 3 then
                     udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -60.00)
                     CreateDestructableLoc(udg_D_RoomDecorType[3], udg_Point, 270.00, udg_D_RoomDecorScale[3], 0)
                     RemoveLocation(udg_Point)
                 else
-                    if Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001C() then
+                    if udg_RandomNumber == 4 then
                         CreateDestructableLoc(udg_D_RoomDecorType[4], udg_D_PointOffset, 270.00, udg_D_RoomDecorScale[4], 0)
                     else
-                        if Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001C() then
+                        if GetBooleanOr(udg_RandomNumber == 5, udg_RandomNumber == 6) then
                             udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -30.00)
                             CreateDestructableLoc(0x42303156, udg_Point, GetRandomReal(0, 360.00), 1.30, 0)
                             RemoveLocation(udg_Point)
                         else
-                            if Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -60.00)
                                 CreateDestructableLoc(udg_D_RoomDecorType[7], udg_Point, GetRandomReal(0, 360.00), udg_D_RoomDecorScale[7], 0)
                                 RemoveLocation(udg_Point)
                             else
-                                if Trig_Gen_Decor_Rooms_Func005Func001Func001Func002Func001Func001Func001Func001C() then
+                                if udg_RandomNumber == 8 then
                                     udg_Point = OffsetLocation(udg_D_PointOffset, 0.00, -25.00)
                                     CreateDestructableLoc(0x42303231, udg_Point, 180.00, 2.30, 0)
                                     RemoveLocation(udg_Point)
@@ -7540,104 +5538,8 @@ function InitTrig_Gen_Decor_Rooms
     gg_trg_Gen_Decor_Rooms = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Decor_Rooms, function Trig_Gen_Decor_Rooms_Actions)
 endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006Func006Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 17.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 16.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 15.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 14.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 13.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 12.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 11.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 10.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 9.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 8.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 7.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 6.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 5.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 4.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 3.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_List_Func006C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 2.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Creeps_List_Actions
-    if Trig_Gen_Creeps_List_Func006C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 2.00 then
         udg_D_CreepType[1] = 0x6E303032
         udg_D_CreepType[2] = 0x6E303030
         udg_D_CreepType[3] = 0x6E303033
@@ -7646,7 +5548,7 @@ function Trig_Gen_Creeps_List_Actions
         udg_CC_IngredientDrop = 2
         udg_IG_ItemLVL_Max = 4
     else
-        if Trig_Gen_Creeps_List_Func006Func001C() then
+        if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 3.00 then
             udg_D_CreepType[1] = 0x6E303030
             udg_D_CreepType[2] = 0x6E303031
             udg_D_CreepType[3] = 0x6E303035
@@ -7655,7 +5557,7 @@ function Trig_Gen_Creeps_List_Actions
             udg_CC_IngredientDrop = 3
             udg_IG_ItemLVL_Max = 4
         else
-            if Trig_Gen_Creeps_List_Func006Func001Func001C() then
+            if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 4.00 then
                 udg_D_CreepType[1] = 0x6E303030
                 udg_D_CreepType[2] = 0x6E303031
                 udg_D_CreepType[3] = 0x6E303035
@@ -7664,7 +5566,7 @@ function Trig_Gen_Creeps_List_Actions
                 udg_CC_IngredientDrop = 3
                 udg_IG_ItemLVL_Max = 4
             else
-                if Trig_Gen_Creeps_List_Func006Func001Func001Func001C() then
+                if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 5.00 then
                     udg_D_CreepType[1] = 0x6E303034
                     udg_D_CreepType[2] = 0x6E303031
                     udg_D_CreepType[3] = 0x6E303035
@@ -7673,7 +5575,7 @@ function Trig_Gen_Creeps_List_Actions
                     udg_CC_IngredientDrop = 3
                     udg_IG_ItemLVL_Max = 5
                 else
-                    if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001C() then
+                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 6.00 then
                         udg_D_CreepType[1] = 0x6E303043
                         udg_D_CreepType[2] = 0x6E303043
                         udg_D_CreepType[3] = 0x6E30304E
@@ -7682,7 +5584,7 @@ function Trig_Gen_Creeps_List_Actions
                         udg_CC_IngredientDrop = 4
                         udg_IG_ItemLVL_Max = 5
                     else
-                        if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001C() then
+                        if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 7.00 then
                             udg_D_CreepType[1] = 0x6E303043
                             udg_D_CreepType[2] = 0x6E303059
                             udg_D_CreepType[3] = 0x6E30304E
@@ -7691,7 +5593,7 @@ function Trig_Gen_Creeps_List_Actions
                             udg_CC_IngredientDrop = 4
                             udg_IG_ItemLVL_Max = 6
                         else
-                            if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006C() then
+                            if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 8.00 then
                                 udg_D_CreepType[1] = 0x6E303043
                                 udg_D_CreepType[2] = 0x6E303059
                                 udg_D_CreepType[3] = 0x6E30304E
@@ -7700,7 +5602,7 @@ function Trig_Gen_Creeps_List_Actions
                                 udg_CC_IngredientDrop = 4
                                 udg_IG_ItemLVL_Max = 6
                             else
-                                if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006C() then
+                                if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 9.00 then
                                     udg_D_CreepType[1] = 0x6E303043
                                     udg_D_CreepType[2] = 0x6E303059
                                     udg_D_CreepType[3] = 0x6E30304E
@@ -7709,7 +5611,7 @@ function Trig_Gen_Creeps_List_Actions
                                     udg_CC_IngredientDrop = 5
                                     udg_IG_ItemLVL_Max = 7
                                 else
-                                    if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006C() then
+                                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 10.00 then
                                         udg_D_CreepType[1] = 0x6E303043
                                         udg_D_CreepType[2] = 0x6E303059
                                         udg_D_CreepType[3] = 0x6E30304E
@@ -7718,7 +5620,7 @@ function Trig_Gen_Creeps_List_Actions
                                         udg_CC_IngredientDrop = 5
                                         udg_IG_ItemLVL_Max = 7
                                     else
-                                        if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006C() then
+                                        if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 11.00 then
                                             udg_D_CreepType[1] = 0x6E303041
                                             udg_D_CreepType[2] = 0x6E303051
                                             udg_D_CreepType[3] = 0x6E303051
@@ -7727,7 +5629,7 @@ function Trig_Gen_Creeps_List_Actions
                                             udg_CC_IngredientDrop = 6
                                             udg_IG_ItemLVL_Max = 7
                                         else
-                                            if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001C() then
+                                            if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 12.00 then
                                                 udg_D_CreepType[1] = 0x6E303041
                                                 udg_D_CreepType[2] = 0x6E303051
                                                 udg_D_CreepType[3] = 0x6E303051
@@ -7736,7 +5638,7 @@ function Trig_Gen_Creeps_List_Actions
                                                 udg_CC_IngredientDrop = 6
                                                 udg_IG_ItemLVL_Max = 8
                                             else
-                                                if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006C() then
+                                                if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 13.00 then
                                                     udg_D_CreepType[1] = 0x6E303041
                                                     udg_D_CreepType[2] = 0x6E303051
                                                     udg_D_CreepType[3] = 0x6E303130
@@ -7745,7 +5647,7 @@ function Trig_Gen_Creeps_List_Actions
                                                     udg_CC_IngredientDrop = 6
                                                     udg_IG_ItemLVL_Max = 8
                                                 else
-                                                    if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006C() then
+                                                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 14.00 then
                                                         udg_D_CreepType[1] = 0x6E303041
                                                         udg_D_CreepType[2] = 0x6E303051
                                                         udg_D_CreepType[3] = 0x6E303130
@@ -7754,7 +5656,7 @@ function Trig_Gen_Creeps_List_Actions
                                                         udg_CC_IngredientDrop = 7
                                                         udg_IG_ItemLVL_Max = 8
                                                     else
-                                                        if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006C() then
+                                                        if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 15.00 then
                                                             udg_D_CreepType[1] = 0x6E303041
                                                             udg_D_CreepType[2] = 0x6E303051
                                                             udg_D_CreepType[3] = 0x6E303130
@@ -7763,7 +5665,7 @@ function Trig_Gen_Creeps_List_Actions
                                                             udg_CC_IngredientDrop = 7
                                                             udg_IG_ItemLVL_Max = 9
                                                         else
-                                                            if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006Func006C() then
+                                                            if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 16.00 then
                                                                 udg_D_CreepType[1] = 0x6E303041
                                                                 udg_D_CreepType[2] = 0x6E303056
                                                                 udg_D_CreepType[3] = 0x6E303130
@@ -7772,7 +5674,7 @@ function Trig_Gen_Creeps_List_Actions
                                                                 udg_CC_IngredientDrop = 9
                                                                 udg_IG_ItemLVL_Max = 9
                                                             else
-                                                                if Trig_Gen_Creeps_List_Func006Func001Func001Func001Func001Func001Func006Func006Func006Func006Func001Func006Func006Func006Func006Func001C() then
+                                                                if GetUnitStateSwap(UNIT_STATE_MANA, udg_EM_Target) == 17.00 then
                                                                     udg_D_CreepType[1] = 0x6E303041
                                                                     udg_D_CreepType[2] = 0x6E303056
                                                                     udg_D_CreepType[3] = 0x6E303130
@@ -7805,47 +5707,23 @@ endfunction
 function Trig_Gen_Creeps_Func003002
     SetUnitUserData(GetEnumUnit(), 0)
 endfunction
-function Trig_Gen_Creeps_Func005Func002Func004C returns boolean
-    if not (udg_RandomNumber <= 50) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Func005Func002Func005C returns boolean
-    if not GetBooleanAnd(udg_RandomNumber > 50, udg_RandomNumber <= 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Func005Func002Func006C returns boolean
-    if not (udg_RandomNumber > 91) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Func005Func002Func007C returns boolean
-    if not (GetUnitUserData(GetEnumUnit()) == 2) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Creeps_Func005Func002A
     udg_CO_CustomValue = udg_CO_CustomValue + 1
     udg_D_Point2 = GetUnitLoc(GetEnumUnit())
     udg_D_Point1 = OffsetLocation(udg_D_Point2, GetRandomReal(-300.00, 300.00), GetRandomReal(-300.00, 300.00))
-    if Trig_Gen_Creeps_Func005Func002Func004C() then
+    if udg_RandomNumber <= 50 then
         CreateNUnitsAtLoc(1, udg_D_CreepType[1], Player(11), udg_D_Point1, GetRandomReal(0, 360.00))
         SetUnitUserData(GetEnumUnit(), GetUnitUserData(GetEnumUnit()) + 1)
     endif
-    if Trig_Gen_Creeps_Func005Func002Func005C() then
+    if GetBooleanAnd(udg_RandomNumber > 50, udg_RandomNumber <= 91) then
         CreateNUnitsAtLoc(1, udg_D_CreepType[2], Player(11), udg_D_Point1, GetRandomReal(0, 360.00))
         SetUnitUserData(GetEnumUnit(), GetUnitUserData(GetEnumUnit()) + 1)
     endif
-    if Trig_Gen_Creeps_Func005Func002Func006C() then
+    if udg_RandomNumber > 91 then
         CreateNUnitsAtLoc(1, udg_D_CreepType[3], Player(11), udg_D_Point1, GetRandomReal(0, 360.00))
         SetUnitUserData(GetEnumUnit(), GetUnitUserData(GetEnumUnit()) + 1)
     endif
-    if Trig_Gen_Creeps_Func005Func002Func007C() then
+    if GetUnitUserData(GetEnumUnit()) == 2 then
         GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
     endif
     SetUnitManaPercentBJ(GetLastCreatedUnit(), 100)
@@ -7853,30 +5731,12 @@ function Trig_Gen_Creeps_Func005Func002A
     UnitAddAbilityBJ(0x41303345, GetLastCreatedUnit())
     RemoveLocation(udg_D_Point1)
 endfunction
-function Trig_Gen_Creeps_Func007Func002C returns boolean
-    if not (udg_D_Rooms < 45) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Func007C returns boolean
-    if not (not udg_EM_Encounter) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Func008Func005C returns boolean
-    if not (udg_D_CreepType[udg_RandomNumber] == 0x6E30304F) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Creeps_Func008A
     udg_RandomNumber = GetRandomInt(4, 5)
     ReplaceUnitBJ(GetEnumUnit(), udg_D_CreepType[udg_RandomNumber], bj_UNIT_STATE_METHOD_RELATIVE)
     SetUnitOwner(GetLastReplacedUnitBJ(), Player(11), false)
     SetUnitManaPercentBJ(GetLastReplacedUnitBJ(), 100)
-    if Trig_Gen_Creeps_Func008Func005C() then
+    if udg_D_CreepType[udg_RandomNumber] == 0x6E30304F then
         udg_Point = GetUnitLoc(GetLastReplacedUnitBJ())
         CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
         RemoveLocation(udg_Point)
@@ -7905,8 +5765,8 @@ function Trig_Gen_Creeps_Actions
         ForGroupBJ(GetRandomSubGroup(1, udg_D_Pick), function Trig_Gen_Creeps_Func005Func002A)
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_Gen_Creeps_Func007C() then
-        if Trig_Gen_Creeps_Func007Func002C() then
+    if not udg_EM_Encounter then
+        if udg_D_Rooms < 45 then
             udg_RandomNumber = GetRandomInt(2, 4)
         else
             udg_RandomNumber = GetRandomInt(4, 6)
@@ -7929,129 +5789,36 @@ function InitTrig_Gen_Creeps
     gg_trg_Gen_Creeps = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Creeps, function Trig_Gen_Creeps_Actions)
 endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303055) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303054) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303052) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303051) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303050) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E30304F) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x6E303043) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func003C returns boolean
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303033 then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303035 then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E30304A then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E30304E then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303041 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func001C returns boolean
-    if not Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func003C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001Func003C returns boolean
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303032 then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303030 then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E303034 then
-        return true
-    endif
-    if GetUnitTypeId(GetEnumUnit()) == 0x6E30304B then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002Func001C returns boolean
-    if not Trig_Gen_Creeps_Skills_Func002Func002Func001Func003C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Creeps_Skills_Func002Func002C returns boolean
-    if not (udg_Difficulty != 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Creeps_Skills_Func002A
     UnitAddAbilityBJ(0x4177616E, GetEnumUnit())
-    if Trig_Gen_Creeps_Skills_Func002Func002C() then
-        if Trig_Gen_Creeps_Skills_Func002Func002Func001C() then
+    if udg_Difficulty != 1 then
+        if GetUnitTypeId(GetEnumUnit()) == 0x6E303032 or GetUnitTypeId(GetEnumUnit()) == 0x6E303030 or GetUnitTypeId(GetEnumUnit()) == 0x6E303034 or GetUnitTypeId(GetEnumUnit()) == 0x6E30304B then
             UnitAddAbilityBJ(0x41303232, GetEnumUnit())
         else
-            if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001C() then
+            if GetUnitTypeId(GetEnumUnit()) == 0x6E303033 or GetUnitTypeId(GetEnumUnit()) == 0x6E303035 or GetUnitTypeId(GetEnumUnit()) == 0x6E30304A or GetUnitTypeId(GetEnumUnit()) == 0x6E30304E or GetUnitTypeId(GetEnumUnit()) == 0x6E303041 then
                 UnitAddAbilityBJ(0x41303139, GetEnumUnit())
             else
-                if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001C() then
+                if GetUnitTypeId(GetEnumUnit()) == 0x6E303043 then
                     UnitAddAbilityBJ(0x41303456, GetEnumUnit())
                 else
-                    if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001C() then
+                    if GetUnitTypeId(GetEnumUnit()) == 0x6E30304F then
                         UnitAddAbilityBJ(0x41303541, GetEnumUnit())
                     else
-                        if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001C() then
+                        if GetUnitTypeId(GetEnumUnit()) == 0x6E303050 then
                             UnitAddAbilityBJ(0x41303544, GetEnumUnit())
                         else
-                            if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001C() then
+                            if GetUnitTypeId(GetEnumUnit()) == 0x6E303051 then
                                 UnitAddAbilityBJ(0x4130354C, GetEnumUnit())
                             else
-                                if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001C() then
+                                if GetUnitTypeId(GetEnumUnit()) == 0x6E303052 then
                                     UnitAddAbilityBJ(0x41303232, GetEnumUnit())
                                     UnitAddAbilityBJ(0x4130354A, GetEnumUnit())
                                 else
-                                    if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                    if GetUnitTypeId(GetEnumUnit()) == 0x6E303054 then
                                         UnitAddAbilityBJ(0x41303546, GetEnumUnit())
                                         UnitAddAbilityBJ(0x41303551, GetEnumUnit())
                                     else
-                                        if Trig_Gen_Creeps_Skills_Func002Func002Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                        if GetUnitTypeId(GetEnumUnit()) == 0x6E303055 then
                                             UnitAddAbilityBJ(0x4130354A, GetEnumUnit())
                                         endif
                                     endif
@@ -8088,46 +5855,10 @@ function Trig_Gen_Final_Func007Func001A
     RemoveLocation(udg_D_Point2)
     GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
 endfunction
-function Trig_Gen_Final_Func011Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303156 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303053 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x4230314B then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x4230314C then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x4230315A then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303159 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303231 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Final_Func011Func001Func003C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) == 0x42303134) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Final_Func011Func001C returns boolean
-    if not Trig_Gen_Final_Func011Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Final_Func011A
-    if Trig_Gen_Final_Func011Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303156 or GetDestructableTypeId(GetEnumDestructable()) != 0x42303053 or GetDestructableTypeId(GetEnumDestructable()) != 0x4230314B or GetDestructableTypeId(GetEnumDestructable()) != 0x4230314C or GetDestructableTypeId(GetEnumDestructable()) != 0x4230315A or GetDestructableTypeId(GetEnumDestructable()) != 0x42303159 or GetDestructableTypeId(GetEnumDestructable()) != 0x42303231 then
         SetDestructableInvulnerableBJ(GetEnumDestructable(), true)
-        if Trig_Gen_Final_Func011Func001Func003C() then
+        if GetDestructableTypeId(GetEnumDestructable()) == 0x42303134 then
             udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
             RemoveDestructable(GetEnumDestructable())
             CreateNUnitsAtLoc(1, 0x6E303049, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_Point1, bj_UNIT_FACING)
@@ -8135,38 +5866,8 @@ function Trig_Gen_Final_Func011A
         endif
     endif
 endfunction
-function Trig_Gen_Final_Func012Func001Func001C returns boolean
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303156 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303053 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314B then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230314C then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230315A then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303159 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303231 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Final_Func012Func001C returns boolean
-    if not Trig_Gen_Final_Func012Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Final_Func012A
-    if Trig_Gen_Final_Func012Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303156 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303053 or GetDestructableTypeId(GetEnumDestructable()) == 0x4230314B or GetDestructableTypeId(GetEnumDestructable()) == 0x4230314C or GetDestructableTypeId(GetEnumDestructable()) == 0x4230315A or GetDestructableTypeId(GetEnumDestructable()) == 0x42303159 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303231 then
         SetDestructableInvulnerableBJ(GetEnumDestructable(), false)
     endif
 endfunction
@@ -8277,58 +5978,19 @@ function InitTrig_Gen_Final
     gg_trg_Gen_Final = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Final, function Trig_Gen_Final_Actions)
 endfunction
-function Trig_Gen_Events_Func002Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 74) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Events_Func002Func001Func001Func005A
     udg_Point = GetUnitLoc(GetEnumUnit())
     CreateNUnitsAtLoc(1, 0x6E303048, Player(PLAYER_NEUTRAL_PASSIVE), udg_Point, bj_UNIT_FACING)
     SetUnitUserData(GetLastCreatedUnit(), 100)
     RemoveLocation(udg_Point)
 endfunction
-function Trig_Gen_Events_Func002Func001Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 73) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Events_Func002Func001Func005A
     udg_Point = GetUnitLoc(GetEnumUnit())
     CreateNUnitsAtLoc(1, 0x6E303134, Player(PLAYER_NEUTRAL_PASSIVE), udg_Point, bj_UNIT_FACING)
     RemoveLocation(udg_Point)
 endfunction
-function Trig_Gen_Events_Func002Func001C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 72) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Events_Func002C returns boolean
-    if not (GetUnitUserData(udg_EM_Target) == 71) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Events_Func003C returns boolean
-    if not (GetHeroLevel(udg_Arct) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Events_Func004C returns boolean
-    if not (not udg_EdemEventBool[udg_EdemEventType]) then
-        return false
-    endif
-    if not (udg_EdemEventType != 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Events_Actions
-    if Trig_Gen_Events_Func002C() then
+    if GetUnitUserData(udg_EM_Target) == 71 then
         SetDayNightModels("", "")
         SetTerrainFogExBJ(0, 0.00, 4000.00, 0.50, 0.00, 0.00, 0.00)
         StartTimerBJ(udg_DungeonDarkTimer, false, 120.00 + I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true)))
@@ -8336,7 +5998,7 @@ function Trig_Gen_Events_Actions
         udg_DungeonDarkTimerWindow = GetLastCreatedTimerDialogBJ()
         EnableTrigger(gg_trg_Dungeon_Dark)
     else
-        if Trig_Gen_Events_Func002Func001C() then
+        if GetUnitUserData(udg_EM_Target) == 72 then
             SetTerrainFogExBJ(0, 500.00, 8000.00, 0.50, 0.00, 100.00, 100.00)
             udg_UnitGroup = GetUnitsInRectOfPlayer(gg_rct_Dungeon_Camera, Player(11))
             ForGroupBJ(GetRandomSubGroup(GetRandomInt(5, 7), udg_UnitGroup), function Trig_Gen_Events_Func002Func001Func005A)
@@ -8347,12 +6009,12 @@ function Trig_Gen_Events_Actions
             EnableTrigger(gg_trg_Dungeon_Cold_Text)
             EnableTrigger(gg_trg_Dungeon_Cold_Hearth)
         else
-            if Trig_Gen_Events_Func002Func001Func001C() then
+            if GetUnitUserData(udg_EM_Target) == 73 then
                 udg_UnitGroup = GetUnitsInRectOfPlayer(gg_rct_Dungeon_Camera, Player(11))
                 ForGroupBJ(GetRandomSubGroup(GetRandomInt(4, 5), udg_UnitGroup), function Trig_Gen_Events_Func002Func001Func001Func005A)
                 EnableTrigger(gg_trg_Dungeon_Battle_Portal)
             else
-                if Trig_Gen_Events_Func002Func001Func001Func001C() then
+                if GetUnitUserData(udg_EM_Target) == 74 then
                     udg_DungeonDeadlyCleansing = 3
                     UnitAddAbilityBJ(0x41303348, udg_Arct)
                     EnableTrigger(gg_trg_Dungeon_Deadly)
@@ -8360,12 +6022,12 @@ function Trig_Gen_Events_Actions
             endif
         endif
     endif
-    if Trig_Gen_Events_Func003C() then
+    if GetHeroLevel(udg_Arct) == 3 then
         udg_EdemEventType = 1
     else
         udg_EdemEventType = 0
     endif
-    if Trig_Gen_Events_Func004C() then
+    if not udg_EdemEventBool[udg_EdemEventType] and udg_EdemEventType != 0 then
         EnableTrigger(gg_trg_Events_Elapsed)
     endif
 endfunction
@@ -8391,10 +6053,7 @@ function InitTrig_Gen_Unpause
     TriggerAddAction(gg_trg_Gen_Unpause, function Trig_Gen_Unpause_Actions)
 endfunction
 function Trig_Gen_Exit_Conditions returns boolean
-    if not (GetClickedButtonBJ() == udg_LeaveButton) then
-        return false
-    endif
-    return true
+    return GetClickedButtonBJ() == udg_LeaveButton
 endfunction
 function Trig_Gen_Exit_Func010002
     RemoveUnit(GetEnumUnit())
@@ -8441,145 +6100,13 @@ endfunction
 function Trig_Gen_Exit_Func049002
     RemoveItem(GetEnumItem())
 endfunction
-function Trig_Gen_Exit_Func050Func001Func001C returns boolean
-    if not (GetDestructableTypeId(GetEnumDestructable()) != 0x42303131) then
-        return false
-    endif
-    if not (GetDestructableTypeId(GetEnumDestructable()) != 0x4230304A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func050Func001C returns boolean
-    if not Trig_Gen_Exit_Func050Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Exit_Func050A
-    if Trig_Gen_Exit_Func050Func001C() then
+    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303131 and GetDestructableTypeId(GetEnumDestructable()) != 0x4230304A then
         RemoveDestructable(GetEnumDestructable())
     endif
 endfunction
-function Trig_Gen_Exit_Func068C returns boolean
-    if not udg_AS_Effect2 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func069C returns boolean
-    if not udg_AS_Effect11 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func070Func002Func003Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func070Func002Func003C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func070Func002C returns boolean
-    if not (udg_ARTInteger[3] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func070C returns boolean
-    if not (udg_ART[13] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func001Func001Func001Func002Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func001Func001Func001Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func001Func001C returns boolean
-    if not (udg_EX_LevelUp > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func001Func002Func007C returns boolean
-    if GetUnitUserData(udg_EM_Target) == 7 then
-        return true
-    endif
-    if GetUnitUserData(udg_EM_Target) == 71 then
-        return true
-    endif
-    if GetUnitUserData(udg_EM_Target) == 72 then
-        return true
-    endif
-    if GetUnitUserData(udg_EM_Target) == 73 then
-        return true
-    endif
-    if GetUnitUserData(udg_EM_Target) == 74 then
-        return true
-    endif
-    if GetUnitUserData(udg_EM_Target) == 5 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Gen_Exit_Func071Func001Func002C returns boolean
-    if not Trig_Gen_Exit_Func071Func001Func002Func007C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func001C returns boolean
-    if not (not udg_EM_Encounter) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071Func007C returns boolean
-    if not (not udg_EM_BossRoom) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func071C returns boolean
-    if not udg_Dead then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func075C returns boolean
-    if not (R2I(udg_RewardDustReal) > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Exit_Func108002
     RemoveUnit(GetEnumUnit())
-endfunction
-function Trig_Gen_Exit_Func115C returns boolean
-    if not udg_MeditationLogic then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Exit_Func116C returns boolean
-    if not udg_SprintLogic then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Gen_Exit_Actions
     udg_D_Point1 = GetRectCenter(gg_rct_Edemium_Leave)
@@ -8659,25 +6186,25 @@ function Trig_Gen_Exit_Actions
     DestroyEffectBJ(udg_CO_Effect6Sweep[1])
     DestroyEffectBJ(udg_CO_Effect6Sweep[2])
     udg_CO_Effect6Power = 0
-    if Trig_Gen_Exit_Func068C() then
+    if udg_AS_Effect2 then
         udg_AS_Effect2 = false
         udg_ChanceCrit = udg_ChanceCrit - 10.00
     endif
-    if Trig_Gen_Exit_Func069C() then
+    if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
         DestroyEffectBJ(udg_AS_Effect11SE)
         SetUnitVertexColorBJ(udg_Arct, 100.00, 100.00, 100, 0)
     endif
-    if Trig_Gen_Exit_Func070C() then
+    if udg_ART[13] > 0 then
         udg_ARTInteger[3] = udg_ARTInteger[3] + 1
-        if Trig_Gen_Exit_Func070Func002C() then
+        if udg_ARTInteger[3] == 3 then
             udg_ARTInteger[3] = 0
             udg_RandomNumber = GetRandomInt(1, 3)
-            if Trig_Gen_Exit_Func070Func002Func003C() then
+            if udg_RandomNumber == 1 then
                 ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1 * udg_ART[13])
             else
-                if Trig_Gen_Exit_Func070Func002Func003Func001C() then
+                if udg_RandomNumber == 2 then
                     ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1 * udg_ART[13])
                 else
                     ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 1 * udg_ART[13])
@@ -8685,13 +6212,13 @@ function Trig_Gen_Exit_Actions
             endif
         endif
     endif
-    if Trig_Gen_Exit_Func071C() then
+    if udg_Dead then
         udg_Dead = false
         udg_Point = GetUnitLoc(GetTriggerUnit())
         ReviveHeroLoc(udg_Arct, udg_Point, false)
         RemoveLocation(udg_Point)
         udg_EX_LevelUp = 0
-        if Trig_Gen_Exit_Func071Func007C() then
+        if not udg_EM_BossRoom then
             bj_forLoopAIndex = 1
             bj_forLoopAIndexEnd = 4
             loop
@@ -8715,18 +6242,18 @@ function Trig_Gen_Exit_Actions
             endloop
         endif
     else
-        if Trig_Gen_Exit_Func071Func001C() then
-            if Trig_Gen_Exit_Func071Func001Func001C() then
+        if not udg_EM_Encounter then
+            if udg_EX_LevelUp > 0 then
                 bj_forLoopAIndex = 1
                 bj_forLoopAIndexEnd = udg_EX_LevelUp
                 loop
                     exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
                     udg_RandomNumber = GetRandomInt(1, 3)
-                    if Trig_Gen_Exit_Func071Func001Func001Func001Func002C() then
+                    if udg_RandomNumber == 1 then
                         udg_Target = gg_unit_h012_0011
                         ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                     else
-                        if Trig_Gen_Exit_Func071Func001Func001Func001Func002Func002C() then
+                        if udg_RandomNumber == 2 then
                             udg_Target = gg_unit_h012_0012
                             ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                         else
@@ -8747,7 +6274,7 @@ function Trig_Gen_Exit_Actions
                 endloop
                 udg_EX_LevelUp = 0
             endif
-            if Trig_Gen_Exit_Func071Func001Func002C() then
+            if GetUnitUserData(udg_EM_Target) == 7 or GetUnitUserData(udg_EM_Target) == 71 or GetUnitUserData(udg_EM_Target) == 72 or GetUnitUserData(udg_EM_Target) == 73 or GetUnitUserData(udg_EM_Target) == 74 or GetUnitUserData(udg_EM_Target) == 5 then
                 udg_QG_Count[2] = udg_QG_Count[2] + 1
                 ConditionalTriggerExecute(gg_trg_QG_Change_Text)
                 SetUnitUserData(udg_EM_Target, 8)
@@ -8760,7 +6287,7 @@ function Trig_Gen_Exit_Actions
     udg_EM_BossRoom = false
     SetUnitLifePercentBJ(udg_Arct, 100)
     SetUnitManaPercentBJ(udg_Arct, 100)
-    if Trig_Gen_Exit_Func075C() then
+    if R2I(udg_RewardDustReal) > 0 then
         udg_RewardDustReal = udg_RewardDustReal * udg_DifficultyRate
         udg_RewardDustReal = udg_RewardDustReal * udg_EX_Rate
         AdjustPlayerStateBJ(R2I(udg_RewardDustReal), Player(0), PLAYER_STATE_RESOURCE_GOLD)
@@ -8802,7 +6329,7 @@ function Trig_Gen_Exit_Actions
     ShowTextTagForceBJ(false, udg_DungeonColdText, bj_FORCE_PLAYER[0])
     UnitRemoveAbilityBJ(0x41303348, udg_Arct)
     RemoveUnit(udg_AS_Effect10Unit)
-    if Trig_Gen_Exit_Func115C() then
+    if udg_MeditationLogic then
         udg_MeditationLogic = false
         AddUnitAnimationPropertiesBJ(false, "gold", udg_Arct)
         SetUnitMoveSpeed(udg_Arct, GetUnitDefaultMoveSpeed(udg_Arct))
@@ -8812,7 +6339,7 @@ function Trig_Gen_Exit_Actions
         DisableTrigger(gg_trg_Meditation_Cast)
         DisableTrigger(gg_trg_Meditation_Turn_Off)
     endif
-    if Trig_Gen_Exit_Func116C() then
+    if udg_SprintLogic then
         udg_SprintLogic = false
         IssueImmediateOrderBJ(udg_Arct, "manashieldoff")
         DisableTrigger(gg_trg_Sprint_Energy)
@@ -8870,24 +6397,6 @@ function InitTrig_Gen_Exit
     TriggerAddCondition(gg_trg_Gen_Exit, Condition(function Trig_Gen_Exit_Conditions))
     TriggerAddAction(gg_trg_Gen_Exit, function Trig_Gen_Exit_Actions)
 endfunction
-function Trig_Gen_Boss_Func042Func001Func001C returns boolean
-    if not udg_EM_BossCreate[3] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Boss_Func042Func001C returns boolean
-    if not udg_EM_BossCreate[2] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Gen_Boss_Func042C returns boolean
-    if not udg_EM_BossCreate[1] then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Gen_Boss_Actions
     udg_Training = false
     SetPlayerHandicapBJ(Player(11), 100.00 * I2R(udg_Difficulty))
@@ -8933,14 +6442,14 @@ function Trig_Gen_Boss_Actions
     udg_AS_AbilityCountLVL_Base = udg_AS_AbilityCountLVL
     udg_AS_Points_Base = udg_AS_Points
     udg_D_Point1 = GetRectCenter(gg_rct_Boss_Spawn)
-    if Trig_Gen_Boss_Func042C() then
+    if udg_EM_BossCreate[1] then
         udg_EM_BossCreate[1] = false
         CreateNUnitsAtLoc(1, 0x6E30304C, Player(11), udg_D_Point1, bj_UNIT_FACING)
         SetUnitUserData(GetLastCreatedUnit(), 111)
         PlayMusic("/Edemium/MusicBoss1.mp3")
         EnableTrigger(gg_trg_Boss_Creep_Spawn)
     else
-        if Trig_Gen_Boss_Func042Func001C() then
+        if udg_EM_BossCreate[2] then
             udg_EM_BossCreate[2] = false
             RemoveLocation(udg_D_Point1)
             udg_D_Point1 = GetRectCenter(gg_rct_Boss_2_Spawn)
@@ -8951,7 +6460,7 @@ function Trig_Gen_Boss_Actions
             DisableTrigger(gg_trg_Boss_II_Channel_Periodic)
             DisableTrigger(gg_trg_Boss_II_Channel_Init)
         else
-            if Trig_Gen_Boss_Func042Func001Func001C() then
+            if udg_EM_BossCreate[3] then
                 udg_EM_BossCreate[3] = false
                 RemoveLocation(udg_D_Point1)
                 udg_D_Point1 = GetRectCenter(gg_rct_Boss_3_Spawn)
@@ -8975,39 +6484,12 @@ function InitTrig_Gen_Boss
     gg_trg_Gen_Boss = CreateTrigger()
     TriggerAddAction(gg_trg_Gen_Boss, function Trig_Gen_Boss_Actions)
 endfunction
-function Trig_Pause_Off_Func005Func001C returns boolean
-    if not (not udg_TutorialHint[4]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Pause_Off_Func005C returns boolean
-    if not udg_TutorialHintsOn then
-        return false
-    endif
-    if not (not udg_TutorialHint[3]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Pause_Off_Func006Func001C returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Pause_Off_Func006C returns boolean
-    if not udg_EM_BossRoom then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Pause_Off_Actions
     PauseAllUnitsBJ(false)
     SuspendHeroXPBJ(true, udg_Arct)
     EnableTrigger(gg_trg_Trap_Periodic)
     EnableTrigger(gg_trg_Tile_Damage)
-    if Trig_Pause_Off_Func005C() then
+    if udg_TutorialHintsOn and not udg_TutorialHint[3] then
         udg_TutorialHint[3] = true
         DialogClearBJ(udg_TeleportDialog)
         DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_5106")
@@ -9018,13 +6500,13 @@ function Trig_Pause_Off_Actions
         udg_TutorialHint[4] = true
         ConditionalTriggerExecute(gg_trg_QG_Generate)
     else
-        if Trig_Pause_Off_Func005Func001C() then
+        if not udg_TutorialHint[4] then
             udg_TutorialHint[4] = true
             ConditionalTriggerExecute(gg_trg_QG_Generate)
         endif
     endif
-    if Trig_Pause_Off_Func006C() then
-        if Trig_Pause_Off_Func006Func001C() then
+    if udg_EM_BossRoom then
+        if GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038 then
             udg_Boss3PortalCounter = 0
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6245", gg_snd_AbominationYesAttack3, "TRIGSTR_6246", bj_TIMETYPE_ADD, 0, false)
             EnableTrigger(gg_trg_Boss_III_Creep_Spawn)
@@ -9038,14 +6520,8 @@ function InitTrig_Pause_Off
     TriggerRegisterTimerExpireEventBJ(gg_trg_Pause_Off, udg_PauseTimer)
     TriggerAddAction(gg_trg_Pause_Off, function Trig_Pause_Off_Actions)
 endfunction
-function Trig_Events_Elapsed_Func002C returns boolean
-    if not (udg_EdemEventType == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Events_Elapsed_Actions
-    if Trig_Events_Elapsed_Func002C() then
+    if udg_EdemEventType == 1 then
         udg_EventAttribute = 10 + GetHeroLevel(udg_Arct)
         DialogClearBJ(udg_EdemEventDialog)
         DialogSetMessageBJ(udg_EdemEventDialog, "TRIGSTR_5580")
@@ -9065,52 +6541,10 @@ function InitTrig_Events_Elapsed
     TriggerRegisterTimerEventPeriodic(gg_trg_Events_Elapsed, 120.00)
     TriggerAddAction(gg_trg_Events_Elapsed, function Trig_Events_Elapsed_Actions)
 endfunction
-function Trig_Events_Buttons_Func002Func001Func001Func001Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 50) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002Func001Func001Func001C returns boolean
-    if not (GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) >= udg_EventAttribute) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002Func001Func001Func002Func013C returns boolean
-    if not (GetRandomInt(1, 20) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002Func001Func001Func002C returns boolean
-    if not udg_EventSucces then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_EdemEventButton[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_EdemEventButton[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Events_Buttons_Func002C returns boolean
-    if not (udg_EdemEventType == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Events_Buttons_Actions
     udg_EdemEventBool[udg_EdemEventType] = true
-    if Trig_Events_Buttons_Func002C() then
-        if Trig_Events_Buttons_Func002Func001C() then
+    if udg_EdemEventType == 1 then
+        if GetClickedButtonBJ() == udg_EdemEventButton[1] then
             DialogClearBJ(udg_EdemEventDialog)
             DialogSetMessageBJ(udg_EdemEventDialog, "TRIGSTR_5584")
             DialogAddButtonBJ(udg_EdemEventDialog, "TRIGSTR_5585")
@@ -9123,17 +6557,17 @@ function Trig_Events_Buttons_Actions
             UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
             IssueTargetOrderBJ(GetLastCreatedUnit(), "acidbomb", udg_Arct)
         else
-            if Trig_Events_Buttons_Func002Func001Func001C() then
-                if Trig_Events_Buttons_Func002Func001Func001Func001C() then
+            if GetClickedButtonBJ() == udg_EdemEventButton[2] then
+                if GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) >= udg_EventAttribute then
                     udg_EventSucces = true
                 else
-                    if Trig_Events_Buttons_Func002Func001Func001Func001Func001C() then
+                    if GetRandomInt(1, 100) <= 50 then
                         udg_EventSucces = true
                     else
                         udg_EventSucces = false
                     endif
                 endif
-                if Trig_Events_Buttons_Func002Func001Func001Func002C() then
+                if udg_EventSucces then
                     DialogClearBJ(udg_EdemEventDialog)
                     DialogSetMessageBJ(udg_EdemEventDialog, "TRIGSTR_6704")
                     DialogAddButtonBJ(udg_EdemEventDialog, "TRIGSTR_6705")
@@ -9141,7 +6575,7 @@ function Trig_Events_Buttons_Actions
                     DialogDisplayBJ(true, udg_EdemEventDialog, Player(0))
                     udg_Point = GetUnitLoc(udg_Arct)
                     CreateNUnitsAtLoc(1, 0x6E303046, Player(PLAYER_NEUTRAL_PASSIVE), udg_Point, 180.00)
-                    if Trig_Events_Buttons_Func002Func001Func001Func002Func013C() then
+                    if GetRandomInt(1, 20) == 1 then
                         SetUnitUserData(GetLastCreatedUnit(), 10)
                     endif
                 else
@@ -9162,46 +6596,22 @@ function InitTrig_Events_Buttons
     TriggerRegisterDialogEventBJ(gg_trg_Events_Buttons, udg_EdemEventDialog)
     TriggerAddAction(gg_trg_Events_Buttons, function Trig_Events_Buttons_Actions)
 endfunction
-function Trig_Dungeon_Cold_Func001Func006Func001Func001C returns boolean
-    if not (udg_DungeonColdLevel == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Func001Func006Func001C returns boolean
-    if not (udg_DungeonColdLevel == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Func001Func006C returns boolean
-    if not (udg_DungeonColdLevel == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Func001C returns boolean
-    if not (udg_DungeonColdLevel < 3) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Dungeon_Cold_Actions
-    if Trig_Dungeon_Cold_Func001C() then
+    if udg_DungeonColdLevel < 3 then
         udg_DungeonColdLevel = udg_DungeonColdLevel + 1
         udg_Point = GetUnitLoc(udg_Arct)
         CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
         UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
         RemoveLocation(udg_Point)
-        if Trig_Dungeon_Cold_Func001Func006C() then
+        if udg_DungeonColdLevel == 1 then
             UnitAddAbilityBJ(0x41303146, GetLastCreatedUnit())
             IssueTargetOrderBJ(GetLastCreatedUnit(), "faeriefire", udg_Arct)
         else
-            if Trig_Dungeon_Cold_Func001Func006Func001C() then
+            if udg_DungeonColdLevel == 2 then
                 UnitAddAbilityBJ(0x41303337, GetLastCreatedUnit())
                 IssueTargetOrderBJ(GetLastCreatedUnit(), "slow", udg_Arct)
             else
-                if Trig_Dungeon_Cold_Func001Func006Func001Func001C() then
+                if udg_DungeonColdLevel == 3 then
                     UnitAddAbilityBJ(0x41303339, GetLastCreatedUnit())
                     IssueTargetOrderBJ(GetLastCreatedUnit(), "acidbomb", udg_Arct)
                 endif
@@ -9217,62 +6627,23 @@ function InitTrig_Dungeon_Cold
     TriggerAddAction(gg_trg_Dungeon_Cold, function Trig_Dungeon_Cold_Actions)
 endfunction
 function Trig_Dungeon_Cold_Hearth_Conditions returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303134) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003Func004C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003Func009Func002Func001Func001C returns boolean
-    if not (udg_DungeonColdLevel == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003Func009Func002Func001C returns boolean
-    if not (udg_DungeonColdLevel == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003Func009Func002C returns boolean
-    if not (udg_DungeonColdLevel == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003Func009C returns boolean
-    if not (udg_DungeonColdLevel > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Hearth_Func003C returns boolean
-    if not (DistanceBetweenPoints(udg_Point, udg_Point2) < 300.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303134
 endfunction
 function Trig_Dungeon_Cold_Hearth_Actions
     udg_Point = GetUnitLoc(GetOrderTargetUnit())
     udg_Point2 = GetUnitLoc(udg_Arct)
-    if Trig_Dungeon_Cold_Hearth_Func003C() then
+    if DistanceBetweenPoints(udg_Point, udg_Point2) < 300.00 then
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\BlinkCaster.mdx")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
-        if Trig_Dungeon_Cold_Hearth_Func003Func009C() then
+        if udg_DungeonColdLevel > 0 then
             udg_DungeonColdLevel = udg_DungeonColdLevel - 1
-            if Trig_Dungeon_Cold_Hearth_Func003Func009Func002C() then
+            if udg_DungeonColdLevel == 2 then
                 UnitRemoveBuffBJ(0x4230304C, udg_Arct)
             else
-                if Trig_Dungeon_Cold_Hearth_Func003Func009Func002Func001C() then
+                if udg_DungeonColdLevel == 1 then
                     UnitRemoveBuffBJ(0x4230304B, udg_Arct)
                 else
-                    if Trig_Dungeon_Cold_Hearth_Func003Func009Func002Func001Func001C() then
+                    if udg_DungeonColdLevel == 0 then
                         UnitRemoveBuffBJ(0x42303047, udg_Arct)
                     endif
                 endif
@@ -9282,7 +6653,7 @@ function Trig_Dungeon_Cold_Hearth_Actions
         RemoveUnit(GetOrderTargetUnit())
     else
         IssuePointOrderLocBJ(udg_Arct, "move", udg_Point)
-        if Trig_Dungeon_Cold_Hearth_Func003Func004C() then
+        if GetRandomInt(1, 2) == 1 then
             CreateTextTagUnitBJ("TRIGSTR_6644", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
         else
             CreateTextTagUnitBJ("TRIGSTR_6643", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
@@ -9302,32 +6673,14 @@ function InitTrig_Dungeon_Cold_Hearth
     TriggerAddCondition(gg_trg_Dungeon_Cold_Hearth, Condition(function Trig_Dungeon_Cold_Hearth_Conditions))
     TriggerAddAction(gg_trg_Dungeon_Cold_Hearth, function Trig_Dungeon_Cold_Hearth_Actions)
 endfunction
-function Trig_Dungeon_Cold_Text_Func001Func001Func001C returns boolean
-    if not (udg_DungeonColdLevel == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Text_Func001Func001C returns boolean
-    if not (udg_DungeonColdLevel == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Cold_Text_Func001C returns boolean
-    if not (udg_DungeonColdLevel == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Dungeon_Cold_Text_Actions
-    if Trig_Dungeon_Cold_Text_Func001C() then
+    if udg_DungeonColdLevel == 1 then
         SetTextTagTextBJ(udg_DungeonColdText, "TRIGSTR_6662", 11.00)
     else
-        if Trig_Dungeon_Cold_Text_Func001Func001C() then
+        if udg_DungeonColdLevel == 2 then
             SetTextTagTextBJ(udg_DungeonColdText, "TRIGSTR_6663", 11.00)
         else
-            if Trig_Dungeon_Cold_Text_Func001Func001Func001C() then
+            if udg_DungeonColdLevel == 3 then
                 SetTextTagTextBJ(udg_DungeonColdText, "TRIGSTR_6664", 11.00)
             else
                 SetTextTagTextBJ(udg_DungeonColdText, "TRIGSTR_6665", 11.00)
@@ -9372,63 +6725,12 @@ function InitTrig_Dungeon_Dark_Periodic
     TriggerAddAction(gg_trg_Dungeon_Dark_Periodic, function Trig_Dungeon_Dark_Periodic_Actions)
 endfunction
 function Trig_Dungeon_Battle_Portal_Conditions returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303048) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func004C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003Func017C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Battle_Portal_Func003C returns boolean
-    if not (DistanceBetweenPoints(udg_Point, udg_Point2) < 300.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303048
 endfunction
 function Trig_Dungeon_Battle_Portal_Actions
     udg_Point = GetUnitLoc(GetOrderTargetUnit())
     udg_Point2 = GetUnitLoc(udg_Arct)
-    if Trig_Dungeon_Battle_Portal_Func003C() then
+    if DistanceBetweenPoints(udg_Point, udg_Point2) < 300.00 then
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\BlinkCaster.mdx")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
         RemoveUnit(GetOrderTargetUnit())
@@ -9438,22 +6740,22 @@ function Trig_Dungeon_Battle_Portal_Actions
         SuspendHeroXPBJ(false, GetLastCreatedUnit())
         EnableTrigger(gg_trg_Follower_Movement)
         udg_RandomNumber = GetRandomInt(1, 9)
-        if Trig_Dungeon_Battle_Portal_Func003Func017C() then
+        if udg_RandomNumber == 1 then
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_HeroPaladinYesAttack1, "TRIGSTR_6696", bj_TIMETYPE_ADD, 0, false)
         else
-            if Trig_Dungeon_Battle_Portal_Func003Func017Func001C() then
+            if udg_RandomNumber == 2 then
                 TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_HeroPaladinYesAttack2, "TRIGSTR_6695", bj_TIMETYPE_ADD, 0, false)
             else
-                if Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_HeroPaladinYesAttack3, "TRIGSTR_6694", bj_TIMETYPE_ADD, 0, false)
                 else
-                    if Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_ArthasWhat1, "TRIGSTR_6693", bj_TIMETYPE_ADD, 0, false)
                     else
-                        if Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 5 then
                             TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_PriestYesAttack3, "TRIGSTR_6692", bj_TIMETYPE_ADD, 0, false)
                         else
-                            if Trig_Dungeon_Battle_Portal_Func003Func017Func001Func001Func001Func001Func001C() then
+                            if udg_RandomNumber == 6 then
                                 TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_FootmanYesAttack3, "TRIGSTR_6691", bj_TIMETYPE_ADD, 0, false)
                             endif
                         endif
@@ -9463,7 +6765,7 @@ function Trig_Dungeon_Battle_Portal_Actions
         endif
     else
         IssuePointOrderLocBJ(udg_Arct, "move", udg_Point)
-        if Trig_Dungeon_Battle_Portal_Func003Func004C() then
+        if GetRandomInt(1, 2) == 1 then
             CreateTextTagUnitBJ("TRIGSTR_6685", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
         else
             CreateTextTagUnitBJ("TRIGSTR_6684", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
@@ -9484,40 +6786,19 @@ function InitTrig_Dungeon_Battle_Portal
     TriggerAddAction(gg_trg_Dungeon_Battle_Portal, function Trig_Dungeon_Battle_Portal_Actions)
 endfunction
 function Trig_Dungeon_Deadly_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303348) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Deadly_Func002C returns boolean
-    if not (udg_DungeonDeadlyCleansing == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Deadly_Func005Func001C returns boolean
-    if not (udg_D_DungeonTier == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Deadly_Func005C returns boolean
-    if not (udg_D_DungeonTier == 1) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303348
 endfunction
 function Trig_Dungeon_Deadly_Actions
     udg_DungeonDeadlyCleansing = udg_DungeonDeadlyCleansing - 1
-    if Trig_Dungeon_Deadly_Func002C() then
+    if udg_DungeonDeadlyCleansing == 0 then
         UnitRemoveAbilityBJ(0x41303348, GetTriggerUnit())
     endif
     udg_PointCleansing = GetSpellTargetLoc()
     TriggerSleepAction(0.70)
-    if Trig_Dungeon_Deadly_Func005C() then
+    if udg_D_DungeonTier == 1 then
         udg_D_TextureType = 0x51647272
     else
-        if Trig_Dungeon_Deadly_Func005Func001C() then
+        if udg_D_DungeonTier == 2 then
             udg_D_TextureType = 0x416C7664
         else
             udg_D_TextureType = 0x4762726B
@@ -9533,131 +6814,11 @@ function InitTrig_Dungeon_Deadly
     TriggerAddCondition(gg_trg_Dungeon_Deadly, Condition(function Trig_Dungeon_Deadly_Conditions))
     TriggerAddAction(gg_trg_Dungeon_Deadly, function Trig_Dungeon_Deadly_Actions)
 endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003Func004Func001C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003Func004Func003Func001C returns boolean
-    if not (GetHeroLevel(udg_Arct) >= 15) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003Func004Func003C returns boolean
-    if not (GetRandomInt(1, 10) <= 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003Func004C returns boolean
-    if not (udg_IG_ItemRandom != 12) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003Func010C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001Func003C returns boolean
-    if not (udg_IG_ItemRandom != 11) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func001C returns boolean
-    if not (udg_IG_ItemQuality == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004Func004C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004Func008Func001C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004Func008Func002Func001C returns boolean
-    if not (GetHeroLevel(udg_Arct) >= 25) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004Func008Func002C returns boolean
-    if not (GetRandomInt(1, 10) <= 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004Func008C returns boolean
-    if not (udg_IG_ItemRandom != 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001Func004C returns boolean
-    if not (udg_IG_ItemRandom != 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func001C returns boolean
-    if not (udg_IG_ItemQuality == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func004Func003C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func004Func008Func001C returns boolean
-    if not (GetRandomInt(1, 10) <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func004Func008Func003C returns boolean
-    if not (GetRandomInt(1, 10) <= 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func004Func008C returns boolean
-    if not (udg_IG_ItemRandom != 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005Func004C returns boolean
-    if not (udg_IG_ItemRandom == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Generate_Func005C returns boolean
-    if not (udg_IG_ItemQuality == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_IG_Generate_Actions
-    if Trig_IG_Generate_Func005C() then
+    if udg_IG_ItemQuality == 1 then
         udg_IG_ItemRandom = GetRandomInt(1, 4)
         CreateItemLoc(udg_IG_ItemType[udg_IG_ItemRandom], udg_IG_Point)
-        if Trig_IG_Generate_Func005Func004C() then
+        if udg_IG_ItemRandom == 3 then
             bj_forLoopBIndex = 1
             bj_forLoopBIndexEnd = 9
             loop
@@ -9666,7 +6827,7 @@ function Trig_IG_Generate_Actions
                 bj_forLoopBIndex = bj_forLoopBIndex + 1
             endloop
             udg_IG_ItemAtt[GetRandomInt(1, 8)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
-            if Trig_IG_Generate_Func005Func004Func003C() then
+            if GetRandomInt(1, 10) <= 4 then
                 udg_IG_ItemAtt[9] = I2S(GetRandomInt(2, 9))
             endif
         else
@@ -9680,14 +6841,14 @@ function Trig_IG_Generate_Actions
             udg_IG_RandomNumber = GetRandomInt(2, udg_IG_ItemLVL_Max)
             udg_IG_ItemAtt[1] = I2S(udg_IG_RandomNumber)
             udg_IG_ItemAtt[5] = I2S(udg_IG_RandomNumber)
-            if Trig_IG_Generate_Func005Func004Func008C() then
-                if Trig_IG_Generate_Func005Func004Func008Func003C() then
+            if udg_IG_ItemRandom != 4 then
+                if GetRandomInt(1, 10) <= 3 then
                     udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 4))
                 else
                     udg_IG_ItemAtt[6] = "1"
                 endif
             else
-                if Trig_IG_Generate_Func005Func004Func008Func001C() then
+                if GetRandomInt(1, 10) <= 4 then
                     udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 5))
                 else
                     udg_IG_ItemAtt[6] = "1"
@@ -9695,16 +6856,16 @@ function Trig_IG_Generate_Actions
             endif
         endif
     else
-        if Trig_IG_Generate_Func005Func001C() then
+        if udg_IG_ItemQuality == 2 then
             udg_IG_ItemRandom = GetRandomInt(5, 8)
             CreateItemLoc(udg_IG_ItemType[udg_IG_ItemRandom], udg_IG_Point)
-            if Trig_IG_Generate_Func005Func001Func004C() then
+            if udg_IG_ItemRandom != 7 then
                 udg_IG_RandomNumber = GetRandomInt(2, udg_IG_ItemLVL_Max)
                 udg_IG_ItemAtt[1] = I2S(udg_IG_RandomNumber)
                 udg_IG_ItemAtt[5] = I2S(udg_IG_RandomNumber)
-                if Trig_IG_Generate_Func005Func001Func004Func008C() then
-                    if Trig_IG_Generate_Func005Func001Func004Func008Func002C() then
-                        if Trig_IG_Generate_Func005Func001Func004Func008Func002Func001C() then
+                if udg_IG_ItemRandom != 8 then
+                    if GetRandomInt(1, 10) <= 3 then
+                        if GetHeroLevel(udg_Arct) >= 25 then
                             udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 6))
                         else
                             udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 4))
@@ -9713,7 +6874,7 @@ function Trig_IG_Generate_Actions
                         udg_IG_ItemAtt[6] = "1"
                     endif
                 else
-                    if Trig_IG_Generate_Func005Func001Func004Func008Func001C() then
+                    if GetRandomInt(1, 10) <= 4 then
                         udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 5))
                     else
                         udg_IG_ItemAtt[6] = "1"
@@ -9737,21 +6898,21 @@ function Trig_IG_Generate_Actions
                 endloop
                 udg_IG_ItemAtt[GetRandomInt(1, 4)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
                 udg_IG_ItemAtt[GetRandomInt(5, 8)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
-                if Trig_IG_Generate_Func005Func001Func004Func004C() then
+                if GetRandomInt(1, 10) <= 4 then
                     udg_IG_ItemAtt[9] = I2S(GetRandomInt(2, 9))
                 endif
             endif
         else
-            if Trig_IG_Generate_Func005Func001Func001C() then
+            if udg_IG_ItemQuality == 3 then
                 udg_IG_ItemRandom = GetRandomInt(9, 12)
                 CreateItemLoc(udg_IG_ItemType[udg_IG_ItemRandom], udg_IG_Point)
-                if Trig_IG_Generate_Func005Func001Func001Func003C() then
+                if udg_IG_ItemRandom != 11 then
                     udg_IG_RandomNumber = GetRandomInt(2, udg_IG_ItemLVL_Max)
                     udg_IG_ItemAtt[1] = I2S(udg_IG_RandomNumber)
                     udg_IG_ItemAtt[5] = I2S(udg_IG_RandomNumber)
-                    if Trig_IG_Generate_Func005Func001Func001Func003Func004C() then
-                        if Trig_IG_Generate_Func005Func001Func001Func003Func004Func003C() then
-                            if Trig_IG_Generate_Func005Func001Func001Func003Func004Func003Func001C() then
+                    if udg_IG_ItemRandom != 12 then
+                        if GetRandomInt(1, 10) <= 3 then
+                            if GetHeroLevel(udg_Arct) >= 15 then
                                 udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 6))
                             else
                                 udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 4))
@@ -9760,7 +6921,7 @@ function Trig_IG_Generate_Actions
                             udg_IG_ItemAtt[6] = "1"
                         endif
                     else
-                        if Trig_IG_Generate_Func005Func001Func001Func003Func004Func001C() then
+                        if GetRandomInt(1, 10) <= 4 then
                             udg_IG_ItemAtt[6] = I2S(GetRandomInt(2, 5))
                         else
                             udg_IG_ItemAtt[6] = "1"
@@ -9786,7 +6947,7 @@ function Trig_IG_Generate_Actions
                     udg_IG_ItemAtt[GetRandomInt(3, 4)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
                     udg_IG_ItemAtt[GetRandomInt(5, 6)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
                     udg_IG_ItemAtt[GetRandomInt(7, 8)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
-                    if Trig_IG_Generate_Func005Func001Func001Func003Func010C() then
+                    if GetRandomInt(1, 10) <= 4 then
                         udg_IG_ItemAtt[9] = I2S(GetRandomInt(2, 9))
                     endif
                 endif
@@ -9802,232 +6963,7 @@ function InitTrig_IG_Generate
     TriggerAddAction(gg_trg_IG_Generate, function Trig_IG_Generate_Actions)
 endfunction
 function Trig_IG_Take_Conditions returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func002C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func003C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func004C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func005C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func006Func002C returns boolean
-    if not (udg_IG_ItemValue[5] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func006Func003C returns boolean
-    if not (udg_IG_ItemValue[5] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func006Func004C returns boolean
-    if not (udg_IG_ItemValue[5] == 9) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func006C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002Func007C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func002C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func003C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func004C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func005C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func006C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func007C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002Func008C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func002C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func003C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func004C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func005C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func006C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func007C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002Func008C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func002C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func006C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func007C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func008C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func009C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func010C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func011C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func012C returns boolean
-    if not (udg_IG_ItemValue[7] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func013C returns boolean
-    if not (udg_IG_ItemValue[8] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func014Func002Func002C returns boolean
-    if udg_IG_ItemValue[9] == 2 then
-        return true
-    endif
-    if udg_IG_ItemValue[9] == 3 then
-        return true
-    endif
-    if udg_IG_ItemValue[9] == 8 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_IG_Take_Func009Func014Func002C returns boolean
-    if not Trig_IG_Take_Func009Func014Func002Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009Func014C returns boolean
-    if not (udg_IG_ItemValue[9] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Take_Func009C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 4) then
-        return false
-    endif
-    return true
+    return GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED
 endfunction
 function Trig_IG_Take_Actions
     ClearTextMessagesBJ(GetPlayersAll())
@@ -10037,131 +6973,131 @@ function Trig_IG_Take_Actions
     udg_IG_ItemValue[4] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 4, 4))
     udg_IG_ItemValue[5] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 5, 5))
     udg_IG_ItemValue[6] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 6, 6))
-    if Trig_IG_Take_Func009C() then
+    if GetItemLevel(GetManipulatedItem()) == 4 then
         udg_IG_ItemValue[7] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 7, 7))
         udg_IG_ItemValue[8] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 8, 8))
         udg_IG_ItemValue[9] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 9, 9))
-        if Trig_IG_Take_Func009Func006C() then
+        if udg_IG_ItemValue[1] > 1 then
             ModifyHeroStat(bj_HEROSTAT_STR, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[1])
         endif
-        if Trig_IG_Take_Func009Func007C() then
+        if udg_IG_ItemValue[2] > 1 then
             ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[2])
         endif
-        if Trig_IG_Take_Func009Func008C() then
+        if udg_IG_ItemValue[3] > 1 then
             ModifyHeroStat(bj_HEROSTAT_INT, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[3])
         endif
-        if Trig_IG_Take_Func009Func009C() then
+        if udg_IG_ItemValue[4] > 1 then
             udg_ChanceBlock = udg_ChanceBlock + I2R(udg_IG_ItemValue[4])
             udg_ChanceBlockBase = udg_ChanceBlockBase + I2R(udg_IG_ItemValue[4])
             MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
         endif
-        if Trig_IG_Take_Func009Func010C() then
+        if udg_IG_ItemValue[5] > 1 then
             udg_ChanceCrit = udg_ChanceCrit + I2R(udg_IG_ItemValue[5])
             udg_ChanceCritBase = udg_ChanceCritBase + I2R(udg_IG_ItemValue[5])
             MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
         endif
-        if Trig_IG_Take_Func009Func011C() then
+        if udg_IG_ItemValue[6] > 1 then
             UnitAddAbilityBJ(udg_IG_ItemAT_HP_T[udg_IG_ItemValue[6]], GetManipulatingUnit())
         endif
-        if Trig_IG_Take_Func009Func012C() then
+        if udg_IG_ItemValue[7] > 1 then
             UnitAddAbilityBJ(udg_IG_ItemAT_MP[udg_IG_ItemValue[7]], GetManipulatingUnit())
         endif
-        if Trig_IG_Take_Func009Func013C() then
+        if udg_IG_ItemValue[8] > 1 then
             UnitAddAbilityBJ(udg_IG_ItemAT_REG[udg_IG_ItemValue[8]], GetManipulatingUnit())
         endif
-        if Trig_IG_Take_Func009Func014C() then
+        if udg_IG_ItemValue[9] > 1 then
             udg_IG_ItemEnchant[2] = udg_IG_ItemValue[9]
-            if Trig_IG_Take_Func009Func014Func002C() then
+            if udg_IG_ItemValue[9] == 2 or udg_IG_ItemValue[9] == 3 or udg_IG_ItemValue[9] == 8 then
                 UnitAddAbilityBJ(0x41303532, udg_Arct)
             else
                 UnitAddAbilityBJ(0x41303347, udg_Arct)
             endif
         endif
     else
-        if Trig_IG_Take_Func009Func002C() then
-            if Trig_IG_Take_Func009Func002Func003C() then
+        if GetItemLevel(GetManipulatedItem()) == 2 then
+            if udg_IG_ItemValue[1] > 1 then
                 UnitAddAbilityBJ(udg_IG_ItemAT_ATK_L[udg_IG_ItemValue[1]], GetManipulatingUnit())
             endif
-            if Trig_IG_Take_Func009Func002Func004C() then
+            if udg_IG_ItemValue[2] > 1 then
                 udg_ChanceCrit = udg_ChanceCrit + I2R(udg_IG_ItemValue[2])
                 udg_ChanceCritBase = udg_ChanceCritBase + I2R(udg_IG_ItemValue[2])
                 MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
             endif
-            if Trig_IG_Take_Func009Func002Func005C() then
+            if udg_IG_ItemValue[3] > 1 then
                 UnitAddAbilityBJ(udg_IG_ItemAT_SPD[udg_IG_ItemValue[3]], GetManipulatingUnit())
             endif
-            if Trig_IG_Take_Func009Func002Func006C() then
+            if udg_IG_ItemValue[4] > 1 then
                 ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[4])
             endif
-            if Trig_IG_Take_Func009Func002Func007C() then
+            if udg_IG_ItemValue[5] > 1 then
                 UnitAddAbilityBJ(udg_IG_ItemModelW_L[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 udg_CO_LeftWeapon = true
             endif
-            if Trig_IG_Take_Func009Func002Func008C() then
+            if udg_IG_ItemValue[6] > 1 then
                 DestroyEffectBJ(udg_IG_ItemEnchantEffect[2])
                 AddSpecialEffectTargetUnitBJ("foot,left", GetManipulatingUnit(), udg_IG_ItemEnchantName[udg_IG_ItemValue[6]])
                 udg_IG_ItemEnchantEffect[2] = GetLastCreatedEffectBJ()
                 udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] + 1
             endif
         else
-            if Trig_IG_Take_Func009Func002Func002C() then
-                if Trig_IG_Take_Func009Func002Func002Func003C() then
+            if GetItemLevel(GetManipulatedItem()) == 1 then
+                if udg_IG_ItemValue[1] > 1 then
                     UnitAddAbilityBJ(udg_IG_ItemAT_ATK_R[udg_IG_ItemValue[1]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Take_Func009Func002Func002Func004C() then
+                if udg_IG_ItemValue[2] > 1 then
                     udg_ChanceCrit = udg_ChanceCrit + I2R(udg_IG_ItemValue[2])
                     udg_ChanceCritBase = udg_ChanceCritBase + I2R(udg_IG_ItemValue[2])
                     MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
                 endif
-                if Trig_IG_Take_Func009Func002Func002Func005C() then
+                if udg_IG_ItemValue[3] > 1 then
                     UnitAddAbilityBJ(udg_IG_ItemAT_SPD[udg_IG_ItemValue[3]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Take_Func009Func002Func002Func006C() then
+                if udg_IG_ItemValue[4] > 1 then
                     ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[4])
                 endif
-                if Trig_IG_Take_Func009Func002Func002Func007C() then
+                if udg_IG_ItemValue[5] > 1 then
                     UnitAddAbilityBJ(udg_IG_ItemModelW_R[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Take_Func009Func002Func002Func008C() then
+                if udg_IG_ItemValue[6] > 1 then
                     DestroyEffectBJ(udg_IG_ItemEnchantEffect[1])
                     AddSpecialEffectTargetUnitBJ("weapon", GetManipulatingUnit(), udg_IG_ItemEnchantName[udg_IG_ItemValue[6]])
                     udg_IG_ItemEnchantEffect[1] = GetLastCreatedEffectBJ()
                     udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] + 1
                 endif
             else
-                if Trig_IG_Take_Func009Func002Func002Func002C() then
-                    if Trig_IG_Take_Func009Func002Func002Func002Func002C() then
+                if GetItemLevel(GetManipulatedItem()) == 3 then
+                    if udg_IG_ItemValue[1] > 1 then
                         UnitAddAbilityBJ(udg_IG_ItemAT_DEF[udg_IG_ItemValue[1]], GetManipulatingUnit())
                     endif
-                    if Trig_IG_Take_Func009Func002Func002Func002Func003C() then
+                    if udg_IG_ItemValue[2] > 1 then
                         udg_ChanceBlock = udg_ChanceBlock + I2R(udg_IG_ItemValue[2])
                         udg_ChanceBlockBase = udg_ChanceBlockBase + I2R(udg_IG_ItemValue[2])
                         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
                     endif
-                    if Trig_IG_Take_Func009Func002Func002Func002Func004C() then
+                    if udg_IG_ItemValue[3] > 1 then
                         UnitAddAbilityBJ(udg_IG_ItemAT_HP_A[udg_IG_ItemValue[3]], GetManipulatingUnit())
                     endif
-                    if Trig_IG_Take_Func009Func002Func002Func002Func005C() then
+                    if udg_IG_ItemValue[4] > 1 then
                         ModifyHeroStat(bj_HEROSTAT_STR, GetManipulatingUnit(), bj_MODIFYMETHOD_ADD, udg_IG_ItemValue[4])
                     endif
-                    if Trig_IG_Take_Func009Func002Func002Func002Func006C() then
+                    if udg_IG_ItemValue[5] > 1 then
                         UnitAddAbilityBJ(udg_IG_ItemModelA[udg_IG_ItemValue[5]], GetManipulatingUnit())
-                        if Trig_IG_Take_Func009Func002Func002Func002Func006Func002C() then
+                        if udg_IG_ItemValue[5] == 5 then
                             UnitAddAbilityBJ(0x41303354, udg_Arct)
                             udg_IG_ItemEffect_Helmet = 0x41303354
                         endif
-                        if Trig_IG_Take_Func009Func002Func002Func002Func006Func003C() then
+                        if udg_IG_ItemValue[5] == 6 then
                             UnitAddAbilityBJ(0x4130334F, udg_Arct)
                             udg_IG_ItemEffect_Helmet = 0x4130334F
                         endif
-                        if Trig_IG_Take_Func009Func002Func002Func002Func006Func004C() then
+                        if udg_IG_ItemValue[5] == 9 then
                             UnitAddAbilityBJ(0x41303351, udg_Arct)
                             udg_IG_ItemEffect_Helmet = 0x41303351
                             UnitAddAbilityBJ(0x41303353, udg_Arct)
                             udg_IG_ItemEffect_Pauldrons = 0x41303353
                         endif
                     endif
-                    if Trig_IG_Take_Func009Func002Func002Func002Func007C() then
+                    if udg_IG_ItemValue[6] > 1 then
                         udg_IG_ItemEnchant[1] = udg_IG_ItemValue[6]
                         UnitAddAbilityBJ(0x4130334D, udg_Arct)
                     endif
@@ -10180,196 +7116,7 @@ function InitTrig_IG_Take
     TriggerAddAction(gg_trg_IG_Take, function Trig_IG_Take_Actions)
 endfunction
 function Trig_IG_Drop_Conditions returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func002C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func003C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func004C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func005C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func006C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001Func007C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func001C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func003C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func004C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func005C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func006C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func007C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001Func008C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func001C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func003C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func004C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func005C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func006C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func007C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001Func008C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func001C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func005C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func006C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func007C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func008C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func009C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func010C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func011C returns boolean
-    if not (udg_IG_ItemValue[7] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func012C returns boolean
-    if not (udg_IG_ItemValue[8] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008Func013C returns boolean
-    if not (udg_IG_ItemValue[9] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Drop_Func008C returns boolean
-    if not (GetItemLevel(GetManipulatedItem()) == 4) then
-        return false
-    endif
-    return true
+    return GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED
 endfunction
 function Trig_IG_Drop_Actions
     ClearTextMessagesBJ(GetPlayersAll())
@@ -10379,112 +7126,112 @@ function Trig_IG_Drop_Actions
     udg_IG_ItemValue[4] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 4, 4))
     udg_IG_ItemValue[5] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 5, 5))
     udg_IG_ItemValue[6] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 6, 6))
-    if Trig_IG_Drop_Func008C() then
+    if GetItemLevel(GetManipulatedItem()) == 4 then
         udg_IG_ItemValue[7] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 7, 7))
         udg_IG_ItemValue[8] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 8, 8))
         udg_IG_ItemValue[9] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 9, 9))
-        if Trig_IG_Drop_Func008Func005C() then
+        if udg_IG_ItemValue[1] > 1 then
             ModifyHeroStat(bj_HEROSTAT_STR, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[1])
         endif
-        if Trig_IG_Drop_Func008Func006C() then
+        if udg_IG_ItemValue[2] > 1 then
             ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[2])
         endif
-        if Trig_IG_Drop_Func008Func007C() then
+        if udg_IG_ItemValue[3] > 1 then
             ModifyHeroStat(bj_HEROSTAT_INT, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[3])
         endif
-        if Trig_IG_Drop_Func008Func008C() then
+        if udg_IG_ItemValue[4] > 1 then
             udg_ChanceBlock = udg_ChanceBlock - I2R(udg_IG_ItemValue[4])
             udg_ChanceBlockBase = udg_ChanceBlockBase - I2R(udg_IG_ItemValue[4])
             MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
         endif
-        if Trig_IG_Drop_Func008Func009C() then
+        if udg_IG_ItemValue[5] > 1 then
             udg_ChanceCrit = udg_ChanceCrit - I2R(udg_IG_ItemValue[5])
             udg_ChanceCritBase = udg_ChanceCritBase - I2R(udg_IG_ItemValue[5])
             MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
         endif
-        if Trig_IG_Drop_Func008Func010C() then
+        if udg_IG_ItemValue[6] > 1 then
             UnitRemoveAbilityBJ(udg_IG_ItemAT_HP_T[udg_IG_ItemValue[6]], GetManipulatingUnit())
         endif
-        if Trig_IG_Drop_Func008Func011C() then
+        if udg_IG_ItemValue[7] > 1 then
             UnitRemoveAbilityBJ(udg_IG_ItemAT_MP[udg_IG_ItemValue[7]], GetManipulatingUnit())
         endif
-        if Trig_IG_Drop_Func008Func012C() then
+        if udg_IG_ItemValue[8] > 1 then
             UnitRemoveAbilityBJ(udg_IG_ItemAT_REG[udg_IG_ItemValue[8]], GetManipulatingUnit())
         endif
-        if Trig_IG_Drop_Func008Func013C() then
+        if udg_IG_ItemValue[9] > 1 then
             udg_IG_ItemEnchant[2] = 0
             UnitRemoveAbilityBJ(0x41303532, udg_Arct)
             UnitRemoveAbilityBJ(0x41303347, udg_Arct)
         endif
     else
-        if Trig_IG_Drop_Func008Func001C() then
-            if Trig_IG_Drop_Func008Func001Func003C() then
+        if GetItemLevel(GetManipulatedItem()) == 2 then
+            if udg_IG_ItemValue[1] > 1 then
                 UnitRemoveAbilityBJ(udg_IG_ItemAT_ATK_L[udg_IG_ItemValue[1]], GetManipulatingUnit())
             endif
-            if Trig_IG_Drop_Func008Func001Func004C() then
+            if udg_IG_ItemValue[2] > 1 then
                 udg_ChanceCrit = udg_ChanceCrit - I2R(udg_IG_ItemValue[2])
                 udg_ChanceCritBase = udg_ChanceCritBase - I2R(udg_IG_ItemValue[2])
                 MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
             endif
-            if Trig_IG_Drop_Func008Func001Func005C() then
+            if udg_IG_ItemValue[3] > 1 then
                 UnitRemoveAbilityBJ(udg_IG_ItemAT_SPD[udg_IG_ItemValue[3]], GetManipulatingUnit())
             endif
-            if Trig_IG_Drop_Func008Func001Func006C() then
+            if udg_IG_ItemValue[4] > 1 then
                 ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[4])
             endif
-            if Trig_IG_Drop_Func008Func001Func007C() then
+            if udg_IG_ItemValue[5] > 1 then
                 UnitRemoveAbilityBJ(udg_IG_ItemModelW_L[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 udg_CO_LeftWeapon = false
             endif
-            if Trig_IG_Drop_Func008Func001Func008C() then
+            if udg_IG_ItemValue[6] > 1 then
                 DestroyEffectBJ(udg_IG_ItemEnchantEffect[2])
                 udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] - 1
             endif
         else
-            if Trig_IG_Drop_Func008Func001Func001C() then
-                if Trig_IG_Drop_Func008Func001Func001Func003C() then
+            if GetItemLevel(GetManipulatedItem()) == 1 then
+                if udg_IG_ItemValue[1] > 1 then
                     UnitRemoveAbilityBJ(udg_IG_ItemAT_ATK_R[udg_IG_ItemValue[1]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Drop_Func008Func001Func001Func004C() then
+                if udg_IG_ItemValue[2] > 1 then
                     udg_ChanceCrit = udg_ChanceCrit - I2R(udg_IG_ItemValue[2])
                     udg_ChanceCritBase = udg_ChanceCritBase - I2R(udg_IG_ItemValue[2])
                     MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
                 endif
-                if Trig_IG_Drop_Func008Func001Func001Func005C() then
+                if udg_IG_ItemValue[3] > 1 then
                     UnitRemoveAbilityBJ(udg_IG_ItemAT_SPD[udg_IG_ItemValue[3]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Drop_Func008Func001Func001Func006C() then
+                if udg_IG_ItemValue[4] > 1 then
                     ModifyHeroStat(bj_HEROSTAT_AGI, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[4])
                 endif
-                if Trig_IG_Drop_Func008Func001Func001Func007C() then
+                if udg_IG_ItemValue[5] > 1 then
                     UnitRemoveAbilityBJ(udg_IG_ItemModelW_R[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 endif
-                if Trig_IG_Drop_Func008Func001Func001Func008C() then
+                if udg_IG_ItemValue[6] > 1 then
                     DestroyEffectBJ(udg_IG_ItemEnchantEffect[1])
                     udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] - 1
                 endif
             else
-                if Trig_IG_Drop_Func008Func001Func001Func001C() then
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func002C() then
+                if GetItemLevel(GetManipulatedItem()) == 3 then
+                    if udg_IG_ItemValue[1] > 1 then
                         UnitRemoveAbilityBJ(udg_IG_ItemAT_DEF[udg_IG_ItemValue[1]], GetManipulatingUnit())
                     endif
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func003C() then
+                    if udg_IG_ItemValue[2] > 1 then
                         udg_ChanceBlock = udg_ChanceBlock - I2R(udg_IG_ItemValue[2])
                         udg_ChanceBlockBase = udg_ChanceBlockBase - I2R(udg_IG_ItemValue[2])
                         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
                     endif
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func004C() then
+                    if udg_IG_ItemValue[3] > 1 then
                         UnitRemoveAbilityBJ(udg_IG_ItemAT_HP_A[udg_IG_ItemValue[3]], udg_Arct)
                     endif
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func005C() then
+                    if udg_IG_ItemValue[4] > 1 then
                         ModifyHeroStat(bj_HEROSTAT_STR, GetManipulatingUnit(), bj_MODIFYMETHOD_SUB, udg_IG_ItemValue[4])
                     endif
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func006C() then
+                    if udg_IG_ItemValue[5] > 1 then
                         UnitRemoveAbilityBJ(udg_IG_ItemModelA[udg_IG_ItemValue[5]], udg_Arct)
                         UnitRemoveAbilityBJ(udg_IG_ItemEffect_Helmet, udg_Arct)
                         UnitRemoveAbilityBJ(udg_IG_ItemEffect_Pauldrons, udg_Arct)
                     endif
-                    if Trig_IG_Drop_Func008Func001Func001Func001Func007C() then
+                    if udg_IG_ItemValue[6] > 1 then
                         udg_IG_ItemEnchant[1] = 0
                         UnitRemoveAbilityBJ(0x4130334D, udg_Arct)
                     endif
@@ -10500,256 +7247,10 @@ function InitTrig_IG_Drop
     TriggerAddAction(gg_trg_IG_Drop, function Trig_IG_Drop_Actions)
 endfunction
 function Trig_IG_Text_Conditions returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func001C returns boolean
-    if not (not udg_IG_InfoBool) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func002C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func003C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func004C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func005C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func006Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func006Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func006Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func006Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001Func006C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func001C returns boolean
-    if not (GetItemLevel(udg_IG_InfoItem) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func002C returns boolean
-    if GetItemLevel(udg_IG_InfoItem) == 1 then
-        return true
-    endif
-    if GetItemLevel(udg_IG_InfoItem) == 2 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_IG_Text_Func008Func001Func003C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func004C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func005C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func006C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func007Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func007Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func007Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func007Func001C returns boolean
-    if not (udg_IG_ItemValue[6] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001Func007C returns boolean
-    if not (udg_IG_ItemValue[6] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func001C returns boolean
-    if not Trig_IG_Text_Func008Func001Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func006C returns boolean
-    if not (udg_IG_ItemValue[1] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func007C returns boolean
-    if not (udg_IG_ItemValue[2] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func008C returns boolean
-    if not (udg_IG_ItemValue[3] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func009C returns boolean
-    if not (udg_IG_ItemValue[4] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func010C returns boolean
-    if not (udg_IG_ItemValue[5] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func011C returns boolean
-    if not (udg_IG_ItemValue[6] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func012C returns boolean
-    if not (udg_IG_ItemValue[7] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func013C returns boolean
-    if not (udg_IG_ItemValue[8] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 9) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014Func001C returns boolean
-    if not (udg_IG_ItemValue[9] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008Func014C returns boolean
-    if not (udg_IG_ItemValue[9] > 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_IG_Text_Func008C returns boolean
-    if not (GetItemLevel(udg_IG_InfoItem) == 4) then
-        return false
-    endif
-    return true
+    return GetItemType(GetManipulatedItem()) == ITEM_TYPE_CHARGED
 endfunction
 function Trig_IG_Text_Actions
-    if Trig_IG_Text_Func001C() then
+    if not udg_IG_InfoBool then
         udg_IG_InfoItem = GetManipulatedItem()
     else
         udg_IG_InfoBool = false
@@ -10760,58 +7261,58 @@ function Trig_IG_Text_Actions
     udg_IG_ItemValue[3] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 3, 3))
     udg_IG_ItemValue[4] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 4, 4))
     udg_IG_ItemValue[6] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 6, 6))
-    if Trig_IG_Text_Func008C() then
+    if GetItemLevel(udg_IG_InfoItem) == 4 then
         udg_IG_ItemValue[5] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 5, 5))
         udg_IG_ItemValue[7] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 7, 7))
         udg_IG_ItemValue[8] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 8, 8))
         udg_IG_ItemValue[9] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 9, 9))
-        if Trig_IG_Text_Func008Func006C() then
+        if udg_IG_ItemValue[1] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[1]))
         endif
-        if Trig_IG_Text_Func008Func007C() then
+        if udg_IG_ItemValue[2] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[2]))
         endif
-        if Trig_IG_Text_Func008Func008C() then
+        if udg_IG_ItemValue[3] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Мудрость +" + I2S(udg_IG_ItemValue[3]))
         endif
-        if Trig_IG_Text_Func008Func009C() then
+        if udg_IG_ItemValue[4] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[4]) + "%"))
         endif
-        if Trig_IG_Text_Func008Func010C() then
+        if udg_IG_ItemValue[5] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[5]) + "%"))
         endif
-        if Trig_IG_Text_Func008Func011C() then
+        if udg_IG_ItemValue[6] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[6] * 30))
         endif
-        if Trig_IG_Text_Func008Func012C() then
+        if udg_IG_ItemValue[7] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Энергия +" + I2S(udg_IG_ItemValue[7] * 10))
         endif
-        if Trig_IG_Text_Func008Func013C() then
+        if udg_IG_ItemValue[8] > 1 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Регенерация здоровья +" + I2S(udg_IG_ItemValue[8]))
         endif
-        if Trig_IG_Text_Func008Func014C() then
-            if Trig_IG_Text_Func008Func014Func001C() then
+        if udg_IG_ItemValue[9] > 1 then
+            if udg_IG_ItemValue[9] == 2 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6758")
             else
-                if Trig_IG_Text_Func008Func014Func001Func001C() then
+                if udg_IG_ItemValue[9] == 3 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6765")
                 else
-                    if Trig_IG_Text_Func008Func014Func001Func001Func001C() then
+                    if udg_IG_ItemValue[9] == 4 then
                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6783")
                     else
-                        if Trig_IG_Text_Func008Func014Func001Func001Func001Func001C() then
+                        if udg_IG_ItemValue[9] == 5 then
                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6784")
                         else
-                            if Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001C() then
+                            if udg_IG_ItemValue[9] == 6 then
                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6785")
                             else
-                                if Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001C() then
+                                if udg_IG_ItemValue[9] == 7 then
                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6786")
                                 else
-                                    if Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001Func001C() then
+                                    if udg_IG_ItemValue[9] == 8 then
                                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6787")
                                     else
-                                        if Trig_IG_Text_Func008Func014Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                        if udg_IG_ItemValue[9] == 9 then
                                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6788")
                                         endif
                                     endif
@@ -10823,32 +7324,32 @@ function Trig_IG_Text_Actions
             endif
         endif
     else
-        if Trig_IG_Text_Func008Func001C() then
-            if Trig_IG_Text_Func008Func001Func003C() then
+        if GetItemLevel(udg_IG_InfoItem) == 1 or GetItemLevel(udg_IG_InfoItem) == 2 then
+            if udg_IG_ItemValue[1] > 1 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Атака +" + I2S(udg_IG_ItemValue[1] * 2))
             endif
-            if Trig_IG_Text_Func008Func001Func004C() then
+            if udg_IG_ItemValue[2] > 1 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[2]) + "%"))
             endif
-            if Trig_IG_Text_Func008Func001Func005C() then
+            if udg_IG_ItemValue[3] > 1 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Скорость атаки +" + (I2S(udg_IG_ItemValue[3] * 3) + "%"))
             endif
-            if Trig_IG_Text_Func008Func001Func006C() then
+            if udg_IG_ItemValue[4] > 1 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[4]))
             endif
-            if Trig_IG_Text_Func008Func001Func007C() then
+            if udg_IG_ItemValue[6] == 2 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5180")
             else
-                if Trig_IG_Text_Func008Func001Func007Func001C() then
+                if udg_IG_ItemValue[6] == 3 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5181")
                 else
-                    if Trig_IG_Text_Func008Func001Func007Func001Func001C() then
+                    if udg_IG_ItemValue[6] == 4 then
                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5185")
                     else
-                        if Trig_IG_Text_Func008Func001Func007Func001Func001Func001C() then
+                        if udg_IG_ItemValue[6] == 5 then
                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5182")
                         else
-                            if Trig_IG_Text_Func008Func001Func007Func001Func001Func001Func001C() then
+                            if udg_IG_ItemValue[6] == 6 then
                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5184")
                             endif
                         endif
@@ -10856,30 +7357,30 @@ function Trig_IG_Text_Actions
                 endif
             endif
         else
-            if Trig_IG_Text_Func008Func001Func001C() then
-                if Trig_IG_Text_Func008Func001Func001Func002C() then
+            if GetItemLevel(udg_IG_InfoItem) == 3 then
+                if udg_IG_ItemValue[1] > 1 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Броня +" + I2S(udg_IG_ItemValue[1] * 2))
                 endif
-                if Trig_IG_Text_Func008Func001Func001Func003C() then
+                if udg_IG_ItemValue[2] > 1 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[2]) + "%"))
                 endif
-                if Trig_IG_Text_Func008Func001Func001Func004C() then
+                if udg_IG_ItemValue[3] > 1 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[3] * 30))
                 endif
-                if Trig_IG_Text_Func008Func001Func001Func005C() then
+                if udg_IG_ItemValue[4] > 1 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[4]))
                 endif
-                if Trig_IG_Text_Func008Func001Func001Func006C() then
-                    if Trig_IG_Text_Func008Func001Func001Func006Func001C() then
+                if udg_IG_ItemValue[6] > 1 then
+                    if udg_IG_ItemValue[6] == 2 then
                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6745")
                     else
-                        if Trig_IG_Text_Func008Func001Func001Func006Func001Func001C() then
+                        if udg_IG_ItemValue[6] == 3 then
                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6752")
                         else
-                            if Trig_IG_Text_Func008Func001Func001Func006Func001Func001Func001C() then
+                            if udg_IG_ItemValue[6] == 4 then
                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6753")
                             else
-                                if Trig_IG_Text_Func008Func001Func001Func006Func001Func001Func001Func001C() then
+                                if udg_IG_ItemValue[6] == 5 then
                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6764")
                                 endif
                             endif
@@ -10897,16 +7398,7 @@ function InitTrig_IG_Text
     TriggerAddAction(gg_trg_IG_Text, function Trig_IG_Text_Actions)
 endfunction
 function Trig_Core_Select_Conditions returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00F_0003) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Select_Func009Func001C returns boolean
-    if not (udg_CC_Ingredient[GetForLoopIndexA()] > 0) then
-        return false
-    endif
-    return true
+    return GetTriggerUnit() == gg_unit_h00F_0003
 endfunction
 function Trig_Core_Select_Actions
     UnitRemoveAbilityBJ(0x4130344A, GetTriggerUnit())
@@ -10933,7 +7425,7 @@ function Trig_Core_Select_Actions
     bj_forLoopAIndexEnd = 10
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_Core_Select_Func009Func001C() then
+        if udg_CC_Ingredient[GetForLoopIndexA()] > 0 then
             AddItemToStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003, udg_CC_Ingredient[GetForLoopIndexA()], udg_CC_Ingredient[GetForLoopIndexA()])
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -10946,191 +7438,68 @@ function InitTrig_Core_Select
     TriggerAddAction(gg_trg_Core_Select, function Trig_Core_Select_Actions)
 endfunction
 function Trig_Core_Secret_Select_Conditions returns boolean
-    if not IsUnitInGroup(GetTriggerUnit(), udg_SecretGroup) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01G_0027) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01F_0026) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01E_0025) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01D_0024) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01C_0023) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01B_0022) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h01A_0021) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h019_0020) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h018_0019) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h017_0018) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h016_0017) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h015_0016) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00U_0015) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h003_0014) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h002_0010) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h010_0008) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h011_0009) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00Z_0007) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00H_0002) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Secret_Select_Func003C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h00Y_0005) then
-        return false
-    endif
-    return true
+    return IsUnitInGroup(GetTriggerUnit(), udg_SecretGroup)
 endfunction
 function Trig_Core_Secret_Select_Actions
     ClearTextMessagesBJ(GetPlayersAll())
-    if Trig_Core_Secret_Select_Func003C() then
+    if GetTriggerUnit() == gg_unit_h00Y_0005 then
         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5910")
     else
-        if Trig_Core_Secret_Select_Func003Func001C() then
+        if GetTriggerUnit() == gg_unit_h00H_0002 then
             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5350")
         else
-            if Trig_Core_Secret_Select_Func003Func001Func001C() then
+            if GetTriggerUnit() == gg_unit_h00Z_0007 then
                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5911")
             else
-                if Trig_Core_Secret_Select_Func003Func001Func001Func001C() then
+                if GetTriggerUnit() == gg_unit_h011_0009 then
                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5912")
                 else
-                    if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001C() then
+                    if GetTriggerUnit() == gg_unit_h010_0008 then
                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5913")
                     else
-                        if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001C() then
+                        if GetTriggerUnit() == gg_unit_h002_0010 then
                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5914")
                         else
-                            if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001C() then
+                            if GetTriggerUnit() == gg_unit_h003_0014 then
                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5915")
                             else
-                                if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001C() then
+                                if GetTriggerUnit() == gg_unit_h00U_0015 then
                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5916")
                                 else
-                                    if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                    if GetTriggerUnit() == gg_unit_h015_0016 then
                                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5917")
                                     else
-                                        if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                        if GetTriggerUnit() == gg_unit_h016_0017 then
                                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5918")
                                         else
-                                            if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                            if GetTriggerUnit() == gg_unit_h017_0018 then
                                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5919")
                                             else
-                                                if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                if GetTriggerUnit() == gg_unit_h018_0019 then
                                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5920")
                                                 else
-                                                    if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                    if GetTriggerUnit() == gg_unit_h019_0020 then
                                                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5922")
                                                     else
-                                                        if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                        if GetTriggerUnit() == gg_unit_h01A_0021 then
                                                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5923")
                                                         else
-                                                            if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                            if GetTriggerUnit() == gg_unit_h01B_0022 then
                                                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5924")
                                                             else
-                                                                if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                if GetTriggerUnit() == gg_unit_h01C_0023 then
                                                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5925")
                                                                 else
-                                                                    if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                    if GetTriggerUnit() == gg_unit_h01D_0024 then
                                                                         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5926")
                                                                     else
-                                                                        if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                        if GetTriggerUnit() == gg_unit_h01E_0025 then
                                                                             DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5927")
                                                                         else
-                                                                            if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                            if GetTriggerUnit() == gg_unit_h01F_0026 then
                                                                                 DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5928")
                                                                             else
-                                                                                if Trig_Core_Secret_Select_Func003Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                                if GetTriggerUnit() == gg_unit_h01G_0027 then
                                                                                     DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5929")
                                                                                 endif
                                                                             endif
@@ -11160,22 +7529,7 @@ function InitTrig_Core_Secret_Select
     TriggerAddAction(gg_trg_Core_Secret_Select, function Trig_Core_Secret_Select_Actions)
 endfunction
 function Trig_Core_Put_Ingredient_Conditions returns boolean
-    if not (GetItemType(GetSoldItem()) == ITEM_TYPE_CAMPAIGN) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Put_Ingredient_Func005Func002C returns boolean
-    if not (udg_CC_Ingredient[GetForLoopIndexA()] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Put_Ingredient_Func007Func001C returns boolean
-    if not (udg_CC_IngredientAdded[GetForLoopIndexA()] > 0) then
-        return false
-    endif
-    return true
+    return GetItemType(GetSoldItem()) == ITEM_TYPE_CAMPAIGN
 endfunction
 function Trig_Core_Put_Ingredient_Actions
     udg_CC_ItemLevel = GetItemLevel(GetSoldItem())
@@ -11186,7 +7540,7 @@ function Trig_Core_Put_Ingredient_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         RemoveItemFromStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003)
-        if Trig_Core_Put_Ingredient_Func005Func002C() then
+        if udg_CC_Ingredient[GetForLoopIndexA()] > 0 then
             AddItemToStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003, udg_CC_Ingredient[GetForLoopIndexA()], udg_CC_Ingredient[GetForLoopIndexA()])
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -11196,7 +7550,7 @@ function Trig_Core_Put_Ingredient_Actions
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if Trig_Core_Put_Ingredient_Func007Func001C() then
+        if udg_CC_IngredientAdded[GetForLoopIndexA()] > 0 then
             DisplayTimedTextToForce(GetPlayersAll(), 999.00, udg_CC_IngredientName[GetForLoopIndexA()] + (": " + I2S(udg_CC_IngredientAdded[GetForLoopIndexA()])))
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -11210,16 +7564,7 @@ function InitTrig_Core_Put_Ingredient
     TriggerAddAction(gg_trg_Core_Put_Ingredient, function Trig_Core_Put_Ingredient_Actions)
 endfunction
 function Trig_Core_Recycle_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x4130344A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Recycle_Func003Func002C returns boolean
-    if not (udg_CC_Ingredient[GetForLoopIndexA()] > 0) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130344A
 endfunction
 function Trig_Core_Recycle_Actions
     ClearTextMessagesBJ(GetPlayersAll())
@@ -11236,7 +7581,7 @@ function Trig_Core_Recycle_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         RemoveItemFromStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003)
-        if Trig_Core_Recycle_Func003Func002C() then
+        if udg_CC_Ingredient[GetForLoopIndexA()] > 0 then
             AddItemToStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003, udg_CC_Ingredient[GetForLoopIndexA()], udg_CC_Ingredient[GetForLoopIndexA()])
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -11249,273 +7594,87 @@ function InitTrig_Core_Recycle
     TriggerAddAction(gg_trg_Core_Recycle, function Trig_Core_Recycle_Actions)
 endfunction
 function Trig_Core_Create_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303449) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 2) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[2] == 2) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[3] == 2) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[4] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[4] == 6) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[7] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[8] == 3) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[9] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[6] == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 5) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[5] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[6] == 6) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[7] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[5] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[4] == 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[7] == 3) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[8] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[3] == 2) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[7] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[4] == 8) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[6] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001C returns boolean
-    if not (udg_CC_IngredientAdded[8] == 4) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[9] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001C returns boolean
-    if not (udg_CC_IngredientAdded[2] == 5) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[3] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005C returns boolean
-    if not (udg_CC_IngredientAdded[4] == 10) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[5] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003Func003C returns boolean
-    if not (udg_CC_IngredientAdded[3] == 3) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[4] == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001Func003C returns boolean
-    if not (udg_CC_IngredientAdded[2] == 4) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[3] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003Func001C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 1) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[3] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003Func003C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 5) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[2] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002Func003C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 3) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[2] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func002C returns boolean
-    if not (udg_CC_IngredientAdded[1] == 3) then
-        return false
-    endif
-    if not (udg_CC_IngredientAdded[2] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Create_Func004C returns boolean
-    if not (not udg_CC_SecretUnlocked[udg_CC_SecretNumber]) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303449
 endfunction
 function Trig_Core_Create_Actions
     ClearTextMessagesBJ(GetPlayersAll())
-    if Trig_Core_Create_Func002C() then
+    if udg_CC_IngredientAdded[1] == 3 and udg_CC_IngredientAdded[2] == 3 then
         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h00Y_0005)
     else
-        if Trig_Core_Create_Func002Func003C() then
+        if udg_CC_IngredientAdded[1] == 3 and udg_CC_IngredientAdded[2] == 2 then
             ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
             udg_CC_SecretNumber = GetUnitUserData(gg_unit_h00H_0002)
         else
-            if Trig_Core_Create_Func002Func003Func003C() then
+            if udg_CC_IngredientAdded[1] == 5 and udg_CC_IngredientAdded[2] == 5 then
                 ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                 udg_CC_SecretNumber = GetUnitUserData(gg_unit_h00Z_0007)
             else
-                if Trig_Core_Create_Func002Func003Func003Func001C() then
+                if udg_CC_IngredientAdded[1] == 1 and udg_CC_IngredientAdded[3] == 3 then
                     ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h011_0009)
                 else
-                    if Trig_Core_Create_Func002Func003Func003Func001Func003C() then
+                    if udg_CC_IngredientAdded[2] == 4 and udg_CC_IngredientAdded[3] == 4 then
                         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h010_0008)
                     else
-                        if Trig_Core_Create_Func002Func003Func003Func001Func003Func003C() then
+                        if udg_CC_IngredientAdded[3] == 3 and udg_CC_IngredientAdded[4] == 8 then
                             ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                             udg_CC_SecretNumber = GetUnitUserData(gg_unit_h002_0010)
                         else
-                            if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005C() then
+                            if udg_CC_IngredientAdded[4] == 10 and udg_CC_IngredientAdded[5] == 3 then
                                 ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                 udg_CC_SecretNumber = GetUnitUserData(gg_unit_h003_0014)
                             else
-                                if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001C() then
+                                if udg_CC_IngredientAdded[2] == 5 and udg_CC_IngredientAdded[3] == 5 then
                                     ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h00U_0015)
                                 else
-                                    if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001C() then
+                                    if udg_CC_IngredientAdded[8] == 4 and udg_CC_IngredientAdded[9] == 3 then
                                         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h015_0016)
                                     else
-                                        if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001C() then
+                                        if udg_CC_IngredientAdded[4] == 8 and udg_CC_IngredientAdded[6] == 5 then
                                             ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                             udg_CC_SecretNumber = GetUnitUserData(gg_unit_h016_0017)
                                         else
-                                            if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001C() then
+                                            if udg_CC_IngredientAdded[3] == 2 and udg_CC_IngredientAdded[7] == 6 then
                                                 ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                 udg_CC_SecretNumber = GetUnitUserData(gg_unit_h017_0018)
                                             else
-                                                if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001C() then
+                                                if udg_CC_IngredientAdded[7] == 3 and udg_CC_IngredientAdded[8] == 3 then
                                                     ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h018_0019)
                                                 else
-                                                    if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001C() then
+                                                    if udg_CC_IngredientAdded[4] == 10 then
                                                         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h019_0020)
                                                     else
-                                                        if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001C() then
+                                                        if udg_CC_IngredientAdded[5] == 5 then
                                                             ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                             udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01A_0021)
                                                         else
-                                                            if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                            if udg_CC_IngredientAdded[6] == 6 and udg_CC_IngredientAdded[7] == 6 then
                                                                 ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                 udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01B_0022)
                                                             else
-                                                                if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                if udg_CC_IngredientAdded[1] == 5 and udg_CC_IngredientAdded[5] == 3 then
                                                                     ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01C_0023)
                                                                 else
-                                                                    if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                    if udg_CC_IngredientAdded[6] == 7 then
                                                                         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01D_0024)
                                                                     else
-                                                                        if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                        if udg_CC_IngredientAdded[8] == 3 and udg_CC_IngredientAdded[9] == 2 then
                                                                             ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                             udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01E_0025)
                                                                         else
-                                                                            if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                            if udg_CC_IngredientAdded[4] == 6 and udg_CC_IngredientAdded[7] == 2 then
                                                                                 ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                                 udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01F_0026)
                                                                             else
-                                                                                if Trig_Core_Create_Func002Func003Func003Func001Func003Func003Func005Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                                                if udg_CC_IngredientAdded[1] == 2 and udg_CC_IngredientAdded[2] == 2 and udg_CC_IngredientAdded[3] == 2 and udg_CC_IngredientAdded[4] == 2 then
                                                                                     ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
                                                                                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01G_0027)
                                                                                 else
@@ -11551,7 +7710,7 @@ function Trig_Core_Create_Actions
         udg_CC_IngredientAdded[GetForLoopIndexA()] = 0
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_Core_Create_Func004C() then
+    if not udg_CC_SecretUnlocked[udg_CC_SecretNumber] then
         udg_CC_SecretUnlocked[udg_CC_SecretNumber] = true
         ShowUnitShow(udg_CC_SecretUnit[udg_CC_SecretNumber])
     endif
@@ -11576,24 +7735,6 @@ function InitTrig_Core_Start_Timer
     gg_trg_Core_Start_Timer = CreateTrigger()
     TriggerAddAction(gg_trg_Core_Start_Timer, function Trig_Core_Start_Timer_Actions)
 endfunction
-function Trig_Core_Timer_Func010C returns boolean
-    if not (udg_CC_SecretNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Timer_Func011C returns boolean
-    if not (udg_CC_SecretNumber == 12) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Timer_Func012C returns boolean
-    if not (udg_CC_SecretNumber == 16) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Core_Timer_Actions
     udg_ART[udg_CC_SecretNumber] = udg_ART[udg_CC_SecretNumber] + 1
     udg_QG_Count[8] = udg_QG_Count[8] + 1
@@ -11603,15 +7744,15 @@ function Trig_Core_Timer_Actions
     CreateTextTagLocBJ(I2S(udg_ART[udg_CC_SecretNumber]), udg_Point, GetUnitFlyHeight(udg_CC_SecretUnit[udg_CC_SecretNumber]) + 40.00, 10, 100, 100, 100, 0)
     RemoveLocation(udg_Point)
     udg_CC_SecretLevel[udg_CC_SecretNumber] = GetLastCreatedTextTag()
-    if Trig_Core_Timer_Func010C() then
+    if udg_CC_SecretNumber == 7 then
         udg_ChanceCrit = udg_ChanceCrit + 1
         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
     endif
-    if Trig_Core_Timer_Func011C() then
+    if udg_CC_SecretNumber == 12 then
         udg_ChanceBlock = udg_ChanceBlock + 1
         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
     endif
-    if Trig_Core_Timer_Func012C() then
+    if udg_CC_SecretNumber == 16 then
         ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
         ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
         ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
@@ -11629,24 +7770,12 @@ function InitTrig_Core_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Core_Timer, udg_CC_Timer)
     TriggerAddAction(gg_trg_Core_Timer, function Trig_Core_Timer_Actions)
 endfunction
-function Trig_Core_Item_Pickup_Func001C returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_CAMPAIGN) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Core_Item_Pickup_Func002C returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_PURCHASABLE) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Core_Item_Pickup_Actions
-    if Trig_Core_Item_Pickup_Func001C() then
+    if GetItemType(GetManipulatedItem()) == ITEM_TYPE_CAMPAIGN then
         udg_CC_Ingredient[GetItemLevel(GetManipulatedItem())] = udg_CC_Ingredient[GetItemLevel(GetManipulatedItem())] + 1
         RemoveItem(GetManipulatedItem())
     endif
-    if Trig_Core_Item_Pickup_Func002C() then
+    if GetItemType(GetManipulatedItem()) == ITEM_TYPE_PURCHASABLE then
         ShowUnitShow(udg_CC_SecretUnit[GetItemLevel(GetManipulatedItem())])
         udg_CC_SecretUnlocked[GetItemLevel(GetManipulatedItem())] = true
         RemoveItem(GetManipulatedItem())
@@ -11667,64 +7796,19 @@ function InitTrig_Core_Item_Pickup
     TriggerRegisterUnitEvent(gg_trg_Core_Item_Pickup, gg_unit_H000_0004, EVENT_UNIT_PICKUP_ITEM)
     TriggerAddAction(gg_trg_Core_Item_Pickup, function Trig_Core_Item_Pickup_Actions)
 endfunction
-function Trig_Talent_Kill_Func001C returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(11)) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x68303039) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x68303133) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x68303134) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x7567686F) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x6F737031) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x6E303039) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Talent_Kill_Conditions returns boolean
-    if not Trig_Talent_Kill_Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Kill_Func002C returns boolean
-    if not (udg_ART[4] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Kill_Func003Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 3 * udg_ART[5]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Kill_Func003C returns boolean
-    if not (udg_ART[5] > 0) then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(11) and GetUnitTypeId(GetTriggerUnit()) != 0x68303039 and GetUnitTypeId(GetTriggerUnit()) != 0x68303133 and GetUnitTypeId(GetTriggerUnit()) != 0x68303134 and GetUnitTypeId(GetTriggerUnit()) != 0x7567686F and GetUnitTypeId(GetTriggerUnit()) != 0x6F737031 and GetUnitTypeId(GetTriggerUnit()) != 0x6E303039
 endfunction
 function Trig_Talent_Kill_Actions
-    if Trig_Talent_Kill_Func002C() then
+    if udg_ART[4] > 0 then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * (2.00 * I2R(udg_ART[4]))
         udg_AbilityPower = udg_AbilityPower / 100.00
         AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Undead\\VampiricAura\\VampiricAuraTarget.mdl")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
     endif
-    if Trig_Talent_Kill_Func003C() then
-        if Trig_Talent_Kill_Func003Func001C() then
+    if udg_ART[5] > 0 then
+        if GetRandomInt(1, 100) <= 3 * udg_ART[5] then
             udg_AS_SeriesNumber = GetRandomInt(1, 4)
             ConditionalTriggerExecute(gg_trg_Abilities_Effects)
         endif
@@ -11736,38 +7820,8 @@ function InitTrig_Talent_Kill
     TriggerAddCondition(gg_trg_Talent_Kill, Condition(function Trig_Talent_Kill_Conditions))
     TriggerAddAction(gg_trg_Talent_Kill, function Trig_Talent_Kill_Actions)
 endfunction
-function Trig_Talent_Periodic_Func001Func001Func002C returns boolean
-    if not (udg_ARTInteger[1] == 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func001Func001C returns boolean
-    if not udg_Combat then
-        return false
-    endif
-    if not (not udg_Artefactorium) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func001C returns boolean
-    if not (udg_ART[2] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func002Func001Func011Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    if not IsUnitAliveBJ(GetEnumUnit()) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Talent_Periodic_Func002Func001Func011A
-    if Trig_Talent_Periodic_Func002Func001Func011Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) and IsUnitAliveBJ(GetEnumUnit()) then
         udg_Point = GetUnitLoc(GetEnumUnit())
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Blue Lightning.mdx")
@@ -11775,59 +7829,11 @@ function Trig_Talent_Periodic_Func002Func001Func011A
         RemoveLocation(udg_Point)
     endif
 endfunction
-function Trig_Talent_Periodic_Func002Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func002C returns boolean
-    if not (udg_ART[8] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func003Func001Func002C returns boolean
-    if not (udg_ARTInteger[2] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func003Func001C returns boolean
-    if not udg_Combat then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func003C returns boolean
-    if not (udg_ART[9] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func004Func003Func001C returns boolean
-    if not (udg_ARTInteger[4] == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func004Func003C returns boolean
-    if not (udg_AbilityPower > GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talent_Periodic_Func004C returns boolean
-    if not (udg_ART[14] > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Talent_Periodic_Actions
-    if Trig_Talent_Periodic_Func001C() then
-        if Trig_Talent_Periodic_Func001Func001C() then
+    if udg_ART[2] > 0 then
+        if udg_Combat and not udg_Artefactorium then
             udg_ARTInteger[1] = udg_ARTInteger[1] + 1
-            if Trig_Talent_Periodic_Func001Func001Func002C() then
+            if udg_ARTInteger[1] == 10 then
                 udg_ARTInteger[1] = 0
                 udg_RandomNumber = udg_ART[GetUnitUserData(gg_unit_h00H_0002)] + 1
                 udg_LightOrbs[1] = udg_LightOrbs[1] + udg_RandomNumber
@@ -11836,8 +7842,8 @@ function Trig_Talent_Periodic_Actions
             endif
         endif
     endif
-    if Trig_Talent_Periodic_Func002C() then
-        if Trig_Talent_Periodic_Func002Func001C() then
+    if udg_ART[8] > 0 then
+        if GetRandomInt(1, 100) <= 5 then
             udg_AbilityPower = I2R(udg_ART[8]) * 50.00
             udg_Point = GetUnitLoc(udg_Arct)
             udg_UnitGroup = GetUnitsInRangeOfLocAll(500.00, udg_Point)
@@ -11852,21 +7858,21 @@ function Trig_Talent_Periodic_Actions
             DestroyGroup(udg_UnitGroup)
         endif
     endif
-    if Trig_Talent_Periodic_Func003C() then
-        if Trig_Talent_Periodic_Func003Func001C() then
+    if udg_ART[9] > 0 then
+        if udg_Combat then
             udg_ARTInteger[2] = udg_ARTInteger[2] + 1
-            if Trig_Talent_Periodic_Func003Func001Func002C() then
+            if udg_ARTInteger[2] == 5 then
                 udg_ARTInteger[2] = 0
                 udg_CO_Combo = udg_CO_Combo + 1 * udg_ART[9]
                 LeaderboardSetLabelBJ(udg_CO_ComboBoard, "Серия ударов: " + I2S(udg_CO_Combo))
             endif
         endif
     endif
-    if Trig_Talent_Periodic_Func004C() then
+    if udg_ART[14] > 0 then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * 20.00
         udg_AbilityPower = udg_AbilityPower / 100.00
-        if Trig_Talent_Periodic_Func004Func003C() then
-            if Trig_Talent_Periodic_Func004Func003Func001C() then
+        if udg_AbilityPower > GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) then
+            if udg_ARTInteger[4] == 0 then
                 udg_ARTInteger[4] = 1
                 SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + 100.00 * I2R(udg_ART[14]))
                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl")
@@ -11880,114 +7886,30 @@ function InitTrig_Talent_Periodic
     TriggerRegisterTimerEventPeriodic(gg_trg_Talent_Periodic, 1.00)
     TriggerAddAction(gg_trg_Talent_Periodic, function Trig_Talent_Periodic_Actions)
 endfunction
-function Trig_Combo_Ability_Use_Func001C returns boolean
-    if GetSpellAbilityId() == 0x41303138 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303537 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303530 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Combo_Ability_Use_Conditions returns boolean
-    if not Trig_Combo_Ability_Use_Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func005C returns boolean
-    if not (GetSpellAbilityId() == 0x41303138) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func006C returns boolean
-    if not (GetSpellAbilityId() == 0x41303537) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func007C returns boolean
-    if not (GetSpellAbilityId() == 0x41303530) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func005C returns boolean
-    if not udg_CO_LeftWeapon then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004Func004C returns boolean
-    if not (udg_CO_ComboSeries[1] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004Func005C returns boolean
-    if not (udg_CO_ComboSeries[2] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004Func006C returns boolean
-    if not (udg_CO_ComboSeries[3] == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004Func007C returns boolean
-    if not (udg_CO_ComboSeries[4] == 9) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004Func009C returns boolean
-    if udg_CO_ComboSeries[1] == 3 then
-        return true
-    endif
-    if udg_CO_ComboSeries[2] == 5 then
-        return true
-    endif
-    if udg_CO_ComboSeries[3] == 7 then
-        return true
-    endif
-    if udg_CO_ComboSeries[4] == 9 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Combo_Ability_Use_Func010Func018Func004C returns boolean
-    if not Trig_Combo_Ability_Use_Func010Func018Func004Func009C() then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303138 or GetSpellAbilityId() == 0x41303537 or GetSpellAbilityId() == 0x41303530
 endfunction
 function Trig_Combo_Ability_Use_Func010Func018A
     udg_AS_EnemyTarget = udg_CO_AttackingUnit[GetUnitUserData(GetEnumUnit())]
     UnitAddAbilityBJ(0x41303445, GetTriggerUnit())
     StartTimerBJ(udg_CO_CombatTimer2, false, 0.40)
-    if Trig_Combo_Ability_Use_Func010Func018Func004C() then
-        if Trig_Combo_Ability_Use_Func010Func018Func004Func004C() then
+    if udg_CO_ComboSeries[1] == 3 or udg_CO_ComboSeries[2] == 5 or udg_CO_ComboSeries[3] == 7 or udg_CO_ComboSeries[4] == 9 then
+        if udg_CO_ComboSeries[1] == 3 then
             udg_CO_ComboSeries[1] = 0
             udg_AS_SeriesNumber = 1
             ConditionalTriggerExecute(gg_trg_Abilities_Effects)
         endif
-        if Trig_Combo_Ability_Use_Func010Func018Func004Func005C() then
+        if udg_CO_ComboSeries[2] == 5 then
             udg_CO_ComboSeries[2] = 0
             udg_AS_SeriesNumber = 2
             ConditionalTriggerExecute(gg_trg_Abilities_Effects)
         endif
-        if Trig_Combo_Ability_Use_Func010Func018Func004Func006C() then
+        if udg_CO_ComboSeries[3] == 7 then
             udg_CO_ComboSeries[3] = 0
             udg_AS_SeriesNumber = 3
             ConditionalTriggerExecute(gg_trg_Abilities_Effects)
         endif
-        if Trig_Combo_Ability_Use_Func010Func018Func004Func007C() then
+        if udg_CO_ComboSeries[4] == 9 then
             udg_CO_ComboSeries[4] = 0
             udg_AS_SeriesNumber = 4
             ConditionalTriggerExecute(gg_trg_Abilities_Effects)
@@ -11999,46 +7921,28 @@ function Trig_Combo_Ability_Use_Func010Func018A
         RemoveUnit(GetEnumUnit())
     endif
 endfunction
-function Trig_Combo_Ability_Use_Func010Func019Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 5 * udg_ART[11]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010Func019C returns boolean
-    if not (udg_ART[11] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Ability_Use_Func010C returns boolean
-    if not (CountUnitsInGroup(udg_CO_UnitGroup2) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Combo_Ability_Use_Actions
     GroupClear(udg_CO_UnitGroup)
     DestroyGroup(udg_CO_UnitGroup)
-    if Trig_Combo_Ability_Use_Func005C() then
+    if GetSpellAbilityId() == 0x41303138 then
         udg_CO_UnitGroup = GetUnitsOfTypeIdAll(0x6830304F)
         udg_CO_Ability = 0x41303138
     endif
-    if Trig_Combo_Ability_Use_Func006C() then
+    if GetSpellAbilityId() == 0x41303537 then
         udg_CO_UnitGroup = GetUnitsOfTypeIdAll(0x68303050)
         udg_CO_Ability = 0x41303537
     endif
-    if Trig_Combo_Ability_Use_Func007C() then
+    if GetSpellAbilityId() == 0x41303530 then
         udg_CO_UnitGroup = GetUnitsOfTypeIdAll(0x68303051)
         udg_CO_Ability = 0x41303530
     endif
     udg_CO_UnitGroup2 = GetRandomSubGroup(1, udg_CO_UnitGroup)
-    if Trig_Combo_Ability_Use_Func010C() then
+    if CountUnitsInGroup(udg_CO_UnitGroup2) == 1 then
         DestroyEffectBJ(udg_CO_SweapEffect[1])
         DestroyEffectBJ(udg_CO_SweapEffect[2])
         AddSpecialEffectTargetUnitBJ("weapon", udg_Arct, "war3mapImported\\Sweep_Holy_Large.mdx")
         udg_CO_SweapEffect[1] = GetLastCreatedEffectBJ()
-        if Trig_Combo_Ability_Use_Func010Func005C() then
+        if udg_CO_LeftWeapon then
             AddSpecialEffectTargetUnitBJ("foot, left", udg_Arct, "war3mapImported\\Sweep_Holy_Large.mdx")
             udg_CO_SweapEffect[2] = GetLastCreatedEffectBJ()
         endif
@@ -12052,8 +7956,8 @@ function Trig_Combo_Ability_Use_Actions
         endloop
         udg_CO_ComboSeries[5] = 0
         ForGroupBJ(udg_CO_UnitGroup2, function Trig_Combo_Ability_Use_Func010Func018A)
-        if Trig_Combo_Ability_Use_Func010Func019C() then
-            if Trig_Combo_Ability_Use_Func010Func019Func001C() then
+        if udg_ART[11] > 0 then
+            if GetRandomInt(1, 100) <= 5 * udg_ART[11] then
                 udg_Point = GetUnitLoc(udg_Arct)
                 udg_Point2 = GetUnitLoc(udg_AS_EnemyTarget)
                 CreateNUnitsAtLoc(1, 0x68303149, Player(0), udg_Point, bj_UNIT_FACING)
@@ -12093,67 +7997,28 @@ function InitTrig_Combo_Ability_Use
     TriggerAddAction(gg_trg_Combo_Ability_Use, function Trig_Combo_Ability_Use_Actions)
 endfunction
 function Trig_Combo_Spawn_Creeps_Conditions returns boolean
-    if not (GetUnitTypeId(GetAttacker()) != 0x6F687764) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetAttacker()) != 0x6E303038) then
-        return false
-    endif
-    if not udg_ComboSpawnAllowed then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Creeps_Func006Func004C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303559, GetAttacker()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Creeps_Func006Func006C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Creeps_Func006Func007C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Creeps_Func006Func008C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Creeps_Func006C returns boolean
-    if not (DistanceBetweenPoints(udg_CO_Point, udg_CO_Point2) <= 300.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetAttacker()) != 0x6F687764 and GetUnitTypeId(GetAttacker()) != 0x6E303038 and udg_ComboSpawnAllowed
 endfunction
 function Trig_Combo_Spawn_Creeps_Actions
     udg_CO_Point = GetUnitLoc(GetAttacker())
     udg_CO_Point2 = GetUnitLoc(GetAttackedUnitBJ())
-    if Trig_Combo_Spawn_Creeps_Func006C() then
+    if DistanceBetweenPoints(udg_CO_Point, udg_CO_Point2) <= 300.00 then
         RemoveLocation(udg_CO_Point)
         RemoveLocation(udg_CO_Point2)
         udg_CO_Point = GetUnitLoc(GetAttacker())
-        if Trig_Combo_Spawn_Creeps_Func006Func004C() then
+        if GetUnitAbilityLevelSwapped(0x41303559, GetAttacker()) == 1 then
             udg_RandomNumber = GetRandomInt(2, 3)
         else
             udg_RandomNumber = GetRandomInt(1, 2)
         endif
         RemoveUnit(udg_CO_OpportunityUnit[GetUnitUserData(GetAttacker())])
-        if Trig_Combo_Spawn_Creeps_Func006Func006C() then
+        if udg_RandomNumber == 1 then
             CreateNUnitsAtLoc(1, 0x6830304F, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
-        if Trig_Combo_Spawn_Creeps_Func006Func007C() then
+        if udg_RandomNumber == 2 then
             CreateNUnitsAtLoc(1, 0x68303050, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
-        if Trig_Combo_Spawn_Creeps_Func006Func008C() then
+        if udg_RandomNumber == 3 then
             CreateNUnitsAtLoc(1, 0x68303051, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
         SetUnitUserData(GetLastCreatedUnit(), GetUnitUserData(GetAttacker()))
@@ -12170,67 +8035,28 @@ function InitTrig_Combo_Spawn_Creeps
     TriggerAddAction(gg_trg_Combo_Spawn_Creeps, function Trig_Combo_Spawn_Creeps_Actions)
 endfunction
 function Trig_Combo_Spawn_Hero_Conditions returns boolean
-    if not (udg_DamageEventSource == udg_Arct) then
-        return false
-    endif
-    if not (GetUnitAbilityLevelSwapped(0x41303559, udg_DamageEventTarget) == 1) then
-        return false
-    endif
-    if not udg_ComboSpawnAllowed then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Hero_Func006Func005C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303559, udg_DamageEventTarget) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Hero_Func006Func006C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Hero_Func006Func007C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Hero_Func006Func008C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Combo_Spawn_Hero_Func006C returns boolean
-    if not (DistanceBetweenPoints(udg_CO_Point, udg_CO_Point2) <= 250.00) then
-        return false
-    endif
-    return true
+    return udg_DamageEventSource == udg_Arct and GetUnitAbilityLevelSwapped(0x41303559, udg_DamageEventTarget) == 1 and udg_ComboSpawnAllowed
 endfunction
 function Trig_Combo_Spawn_Hero_Actions
     udg_CO_Point = GetUnitLoc(udg_DamageEventSource)
     udg_CO_Point2 = GetUnitLoc(udg_DamageEventTarget)
-    if Trig_Combo_Spawn_Hero_Func006C() then
+    if DistanceBetweenPoints(udg_CO_Point, udg_CO_Point2) <= 250.00 then
         RemoveLocation(udg_CO_Point)
         RemoveLocation(udg_CO_Point2)
         udg_CO_Point = GetUnitLoc(udg_DamageEventSource)
         RemoveUnit(udg_CO_OpportunityUnit[71])
-        if Trig_Combo_Spawn_Hero_Func006Func005C() then
+        if GetUnitAbilityLevelSwapped(0x41303559, udg_DamageEventTarget) == 1 then
             udg_RandomNumber = GetRandomInt(1, 3)
         else
             udg_RandomNumber = GetRandomInt(1, 2)
         endif
-        if Trig_Combo_Spawn_Hero_Func006Func006C() then
+        if udg_RandomNumber == 1 then
             CreateNUnitsAtLoc(1, 0x68303050, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
-        if Trig_Combo_Spawn_Hero_Func006Func007C() then
+        if udg_RandomNumber == 2 then
             CreateNUnitsAtLoc(1, 0x68303050, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
-        if Trig_Combo_Spawn_Hero_Func006Func008C() then
+        if udg_RandomNumber == 3 then
             CreateNUnitsAtLoc(1, 0x68303051, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
         SetUnitUserData(GetLastCreatedUnit(), 71)
@@ -12249,10 +8075,7 @@ function InitTrig_Combo_Spawn_Hero
     TriggerAddAction(gg_trg_Combo_Spawn_Hero, function Trig_Combo_Spawn_Hero_Actions)
 endfunction
 function Trig_Combo_Spawn_Timer_Conditions returns boolean
-    if not (GetAttacker() == udg_Arct) then
-        return false
-    endif
-    return true
+    return GetAttacker() == udg_Arct
 endfunction
 function Trig_Combo_Spawn_Timer_Actions
     udg_ComboSpawnAllowed = true
@@ -12281,10 +8104,7 @@ function InitTrig_Combo_Spawn_Hero_Timer
     TriggerAddAction(gg_trg_Combo_Spawn_Hero_Timer, function Trig_Combo_Spawn_Hero_Timer_Actions)
 endfunction
 function Trig_Combo_Disappear_Conditions returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(9)) then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(9)
 endfunction
 function Trig_Combo_Disappear_Actions
     RemoveUnit(GetTriggerUnit())
@@ -12295,17 +8115,8 @@ function InitTrig_Combo_Disappear
     TriggerAddCondition(gg_trg_Combo_Disappear, Condition(function Trig_Combo_Disappear_Conditions))
     TriggerAddAction(gg_trg_Combo_Disappear, function Trig_Combo_Disappear_Actions)
 endfunction
-function Trig_Combat_Start_Func001C returns boolean
-    if not (not udg_Combat) then
-        return false
-    endif
-    if not (udg_ART[20] > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Combat_Start_Actions
-    if Trig_Combat_Start_Func001C() then
+    if not udg_Combat and udg_ART[20] > 0 then
         udg_Point = GetUnitLoc(udg_Arct)
         udg_Point2 = PolarProjectionBJ(udg_Point, 200.00, GetRandomDirectionDeg())
         CreateNUnitsAtLoc(1, 0x48303053, Player(1), udg_Point2, bj_UNIT_FACING)
@@ -12327,14 +8138,8 @@ function InitTrig_Combat_Start
     TriggerRegisterUnitEvent(gg_trg_Combat_Start, gg_unit_H000_0004, EVENT_UNIT_ATTACKED)
     TriggerAddAction(gg_trg_Combat_Start, function Trig_Combat_Start_Actions)
 endfunction
-function Trig_Combat_Damage_Func001C returns boolean
-    if not udg_CO_Damage then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Combat_Damage_Actions
-    if Trig_Combat_Damage_Func001C() then
+    if udg_CO_Damage then
         udg_CO_Damage = false
         udg_CO_Power = GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)
         udg_CO_Power = udg_CO_Power / 3
@@ -12381,14 +8186,8 @@ function InitTrig_Combat_Timer_2
     TriggerRegisterTimerExpireEventBJ(gg_trg_Combat_Timer_2, udg_CO_CombatTimer2)
     TriggerAddAction(gg_trg_Combat_Timer_2, function Trig_Combat_Timer_2_Actions)
 endfunction
-function Trig_Secret_Search_Func001C returns boolean
-    if not UnitHasBuffBJ(udg_Arct, 0x42303039) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Secret_Search_Actions
-    if Trig_Secret_Search_Func001C() then
+    if UnitHasBuffBJ(udg_Arct, 0x42303039) then
         UnitAddAbilityBJ(0x4130335A, udg_Arct)
     else
         UnitRemoveAbilityBJ(0x4130335A, udg_Arct)
@@ -12401,51 +8200,24 @@ function InitTrig_Secret_Search
     TriggerAddAction(gg_trg_Secret_Search, function Trig_Secret_Search_Actions)
 endfunction
 function Trig_Secret_Found_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x4130335A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Secret_Found_Func003Func001Func002Func011Func005C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Secret_Found_Func003Func001Func002Func011C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Secret_Found_Func003Func001Func002C returns boolean
-    if not (DistanceBetweenPoints(udg_Point, udg_D_Point1) <= 200.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Secret_Found_Func003Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x68303044) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130335A
 endfunction
 function Trig_Secret_Found_Func003A
-    if Trig_Secret_Found_Func003Func001C() then
+    if GetUnitTypeId(GetEnumUnit()) == 0x68303044 then
         udg_Point = GetUnitLoc(GetEnumUnit())
-        if Trig_Secret_Found_Func003Func001Func002C() then
+        if DistanceBetweenPoints(udg_Point, udg_D_Point1) <= 200.00 then
             AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Holy_Heal.mdx")
             DestroyEffectBJ(GetLastCreatedEffectBJ())
             RemoveUnit(GetEnumUnit())
             UnitRemoveBuffBJ(0x42303039, udg_Arct)
             udg_RandomNumber = GetRandomInt(1, 2)
-            if Trig_Secret_Found_Func003Func001Func002Func011C() then
+            if udg_RandomNumber == 1 then
                 udg_RandomNumber = GetRandomInt(6, 10)
                 udg_LightOrbs[2] = udg_LightOrbs[2] + udg_RandomNumber
                 udg_LightIterations = udg_LightIterations + GetRandomInt(6, 10)
                 EnableTrigger(gg_trg_Orbs_Spawn)
             else
-                if Trig_Secret_Found_Func003Func001Func002Func011Func005C() then
+                if udg_RandomNumber == 2 then
                     udg_RandomNumber = GetRandomInt(1, 2)
                     bj_forLoopAIndex = 1
                     bj_forLoopAIndexEnd = udg_RandomNumber
@@ -12481,57 +8253,24 @@ function InitTrig_Secret_Found
     TriggerAddAction(gg_trg_Secret_Found, function Trig_Secret_Found_Actions)
 endfunction
 function Trig_Enter_Dialog_Conditions returns boolean
-    if not (GetEnteringUnit() == udg_Arct) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Dialog_Func001Func011Func001Func001Func001C returns boolean
-    if not (udg_Difficulty == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Dialog_Func001Func011Func001Func001C returns boolean
-    if not (udg_Difficulty == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Dialog_Func001Func011Func001C returns boolean
-    if not (udg_Difficulty == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Dialog_Func001Func011C returns boolean
-    if not (udg_Difficulty == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Dialog_Func001C returns boolean
-    if not (not udg_Tutorial[5]) then
-        return false
-    endif
-    return true
+    return GetEnteringUnit() == udg_Arct
 endfunction
 function Trig_Enter_Dialog_Actions
-    if Trig_Enter_Dialog_Func001C() then
+    if not udg_Tutorial[5] then
         DialogClearBJ(udg_TeleportDialog)
         DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_4885")
         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4886")
         udg_DialogButton[1] = GetLastCreatedButtonBJ()
-        if Trig_Enter_Dialog_Func001Func011C() then
+        if udg_Difficulty == 1 then
             DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4891")
         else
-            if Trig_Enter_Dialog_Func001Func011Func001C() then
+            if udg_Difficulty == 2 then
                 DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4890")
             else
-                if Trig_Enter_Dialog_Func001Func011Func001Func001C() then
+                if udg_Difficulty == 3 then
                     DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4889")
                 else
-                    if Trig_Enter_Dialog_Func001Func011Func001Func001Func001C() then
+                    if udg_Difficulty == 4 then
                         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4888")
                     else
                         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4887")
@@ -12560,10 +8299,7 @@ function InitTrig_Enter_Dialog
     TriggerAddAction(gg_trg_Enter_Dialog, function Trig_Enter_Dialog_Actions)
 endfunction
 function Trig_Escape_Initiate_Conditions returns boolean
-    if not (GetTriggerUnit() == udg_Arct) then
-        return false
-    endif
-    return true
+    return GetTriggerUnit() == udg_Arct
 endfunction
 function Trig_Escape_Initiate_Actions
     udg_D_Point1 = GetUnitLoc(udg_D_Exit)
@@ -12586,10 +8322,7 @@ function InitTrig_Escape_Initiate
     TriggerAddAction(gg_trg_Escape_Initiate, function Trig_Escape_Initiate_Actions)
 endfunction
 function Trig_Escape_Guardian_Kill_Conditions returns boolean
-    if not (GetTriggerUnit() == udg_D_Guardian) then
-        return false
-    endif
-    return true
+    return GetTriggerUnit() == udg_D_Guardian
 endfunction
 function Trig_Escape_Guardian_Kill_Actions
     CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 2.00, "ReplaceableTextures\\CameraMasks\\White_mask.blp", 100.00, 100.00, 100.00, 20.00)
@@ -12621,33 +8354,12 @@ function InitTrig_Escape_Dialog_Dummy
     TriggerRegisterPlayerEventEndCinematic(gg_trg_Escape_Dialog_Dummy, Player(0))
     TriggerAddAction(gg_trg_Escape_Dialog_Dummy, function Trig_Escape_Dialog_Dummy_Actions)
 endfunction
-function Trig_Escape_Dialog_Func005Func001C returns boolean
-    if not (not udg_EnchantingRoom) then
-        return false
-    endif
-    if not (not udg_ER_Logic) then
-        return false
-    endif
-    if not (not udg_OnkieRoom) then
-        return false
-    endif
-    if not (not udg_CS_Bool) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Escape_Dialog_Func005C returns boolean
-    if not Trig_Escape_Dialog_Func005Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Escape_Dialog_Actions
     DestroyGroup(udg_UnitGroup)
     DialogClearBJ(udg_LeaveDialog)
     DialogSetMessageBJ(udg_LeaveDialog, "TRIGSTR_3868")
     DialogAddButtonBJ(udg_LeaveDialog, "TRIGSTR_3869")
-    if Trig_Escape_Dialog_Func005C() then
+    if not udg_EnchantingRoom and not udg_ER_Logic and not udg_OnkieRoom and not udg_CS_Bool then
         udg_LeaveButton = GetLastCreatedButtonBJ()
     else
         udg_LeaveButton2 = GetLastCreatedButtonBJ()
@@ -12663,52 +8375,16 @@ function InitTrig_Escape_Dialog
     TriggerAddAction(gg_trg_Escape_Dialog, function Trig_Escape_Dialog_Actions)
 endfunction
 function Trig_Dungeon_Room_Leave_Conditions returns boolean
-    if not (GetClickedButtonBJ() == udg_LeaveButton2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Room_Leave_Func004Func001C returns boolean
-    if udg_ER_Logic then
-        return true
-    endif
-    if udg_CS_Bool then
-        return true
-    endif
-    return false
+    return GetClickedButtonBJ() == udg_LeaveButton2
 endfunction
 function Trig_Dungeon_Room_Leave_Func004Func006002
     RemoveUnit(GetEnumUnit())
-endfunction
-function Trig_Dungeon_Room_Leave_Func004C returns boolean
-    if not Trig_Dungeon_Room_Leave_Func004Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Room_Leave_Func007Func001Func002Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Room_Leave_Func007Func001Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Dungeon_Room_Leave_Func007C returns boolean
-    if not (udg_EX_LevelUp > 0) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Dungeon_Room_Leave_Actions
     udg_EM_EncounterChance = 0
     udg_EnchantingRoom = false
     udg_OnkieRoom = false
-    if Trig_Dungeon_Room_Leave_Func004C() then
+    if udg_ER_Logic or udg_CS_Bool then
         udg_ER_Logic = false
         udg_CS_Bool = false
         udg_D_Pick = GetUnitsInRectAll(gg_rct_Coliseum)
@@ -12721,17 +8397,17 @@ function Trig_Dungeon_Room_Leave_Actions
     endif
     ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
     DisableTrigger(gg_trg_Escape_Dialog_Dummy)
-    if Trig_Dungeon_Room_Leave_Func007C() then
+    if udg_EX_LevelUp > 0 then
         bj_forLoopAIndex = 1
         bj_forLoopAIndexEnd = udg_EX_LevelUp
         loop
             exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
             udg_RandomNumber = GetRandomInt(1, 3)
-            if Trig_Dungeon_Room_Leave_Func007Func001Func002C() then
+            if udg_RandomNumber == 1 then
                 udg_Target = gg_unit_h012_0011
                 ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
             else
-                if Trig_Dungeon_Room_Leave_Func007Func001Func002Func002C() then
+                if udg_RandomNumber == 2 then
                     udg_Target = gg_unit_h012_0012
                     ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                 else
@@ -12760,20 +8436,8 @@ function InitTrig_Dungeon_Room_Leave
     TriggerAddCondition(gg_trg_Dungeon_Room_Leave, Condition(function Trig_Dungeon_Room_Leave_Conditions))
     TriggerAddAction(gg_trg_Dungeon_Room_Leave, function Trig_Dungeon_Room_Leave_Actions)
 endfunction
-function Trig_Edemium_Portals_Func001C returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303049) then
-        return false
-    endif
-    if not (GetTriggerUnit() == udg_Arct) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemium_Portals_Conditions returns boolean
-    if not Trig_Edemium_Portals_Func001C() then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303049 and GetTriggerUnit() == udg_Arct
 endfunction
 function Trig_Edemium_Portals_Func006Func008Func004A
     SetUnitPositionLoc(GetEnumUnit(), udg_D_Point1)
@@ -12789,18 +8453,12 @@ function Trig_Edemium_Portals_Func006Func008A
     StartTimerBJ(udg_D_TimerPortals, false, 3.00)
     DisableTrigger(GetTriggeringTrigger())
 endfunction
-function Trig_Edemium_Portals_Func006C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemium_Portals_Actions
     udg_D_Pick = GetUnitsOfTypeIdAll(0x6E303049)
     GroupRemoveUnitSimple(GetOrderTargetUnit(), udg_D_Pick)
     udg_D_Point1 = GetUnitLoc(udg_Arct)
     udg_D_Point2 = GetUnitLoc(GetOrderTargetUnit())
-    if Trig_Edemium_Portals_Func006C() then
+    if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00 then
         RemoveLocation(udg_D_Point1)
         ForGroupBJ(GetRandomSubGroup(1, udg_D_Pick), function Trig_Edemium_Portals_Func006Func008A)
     else
@@ -12829,22 +8487,7 @@ function InitTrig_Edemium_Portals_Cooldown
     TriggerAddAction(gg_trg_Edemium_Portals_Cooldown, function Trig_Edemium_Portals_Cooldown_Actions)
 endfunction
 function Trig_Edemium_Difficulty_Dialog_Conditions returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Dialog_Func009C returns boolean
-    if not udg_Difficulty_Unlocked[1] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Dialog_Func010C returns boolean
-    if not udg_Difficulty_Unlocked[2] then
-        return false
-    endif
-    return true
+    return GetClickedButtonBJ() == udg_DialogButton[2]
 endfunction
 function Trig_Edemium_Difficulty_Dialog_Actions
     DialogClearBJ(udg_DifficultyDialog)
@@ -12855,11 +8498,11 @@ function Trig_Edemium_Difficulty_Dialog_Actions
     udg_DialogButton[4] = GetLastCreatedButtonBJ()
     DialogAddButtonBJ(udg_DifficultyDialog, "TRIGSTR_3176")
     udg_DialogButton[5] = GetLastCreatedButtonBJ()
-    if Trig_Edemium_Difficulty_Dialog_Func009C() then
+    if udg_Difficulty_Unlocked[1] then
         DialogAddButtonBJ(udg_DifficultyDialog, "TRIGSTR_3177")
         udg_DialogButton[6] = GetLastCreatedButtonBJ()
     endif
-    if Trig_Edemium_Difficulty_Dialog_Func010C() then
+    if udg_Difficulty_Unlocked[2] then
         DialogAddButtonBJ(udg_DifficultyDialog, "TRIGSTR_5120")
         udg_DialogButton[7] = GetLastCreatedButtonBJ()
     endif
@@ -12874,82 +8517,28 @@ function InitTrig_Edemium_Difficulty_Dialog
     TriggerAddCondition(gg_trg_Edemium_Difficulty_Dialog, Condition(function Trig_Edemium_Difficulty_Dialog_Conditions))
     TriggerAddAction(gg_trg_Edemium_Difficulty_Dialog, function Trig_Edemium_Difficulty_Dialog_Actions)
 endfunction
-function Trig_Edemium_Difficulty_Buttons_Func001Func001Func001Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[7]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func001Func001Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[6]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func001Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[5]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[4]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[3]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func006Func001Func001Func001C returns boolean
-    if not (udg_Difficulty == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func006Func001Func001C returns boolean
-    if not (udg_Difficulty == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func006Func001C returns boolean
-    if not (udg_Difficulty == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Difficulty_Buttons_Func006C returns boolean
-    if not (udg_Difficulty == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemium_Difficulty_Buttons_Actions
-    if Trig_Edemium_Difficulty_Buttons_Func001C() then
+    if GetClickedButtonBJ() == udg_DialogButton[3] then
         udg_Difficulty = 1
         udg_DifficultyRate = 1.00
         udg_CO_Time = 2.00
     else
-        if Trig_Edemium_Difficulty_Buttons_Func001Func001C() then
+        if GetClickedButtonBJ() == udg_DialogButton[4] then
             udg_Difficulty = 2
             udg_DifficultyRate = 1.50
             udg_CO_Time = 1.75
         else
-            if Trig_Edemium_Difficulty_Buttons_Func001Func001Func001C() then
+            if GetClickedButtonBJ() == udg_DialogButton[5] then
                 udg_Difficulty = 3
                 udg_DifficultyRate = 2.00
                 udg_CO_Time = 1.50
             else
-                if Trig_Edemium_Difficulty_Buttons_Func001Func001Func001Func001C() then
+                if GetClickedButtonBJ() == udg_DialogButton[6] then
                     udg_Difficulty = 4
                     udg_DifficultyRate = 2.50
                     udg_CO_Time = 1.25
                 else
-                    if Trig_Edemium_Difficulty_Buttons_Func001Func001Func001Func001Func001C() then
+                    if GetClickedButtonBJ() == udg_DialogButton[7] then
                         udg_Difficulty = 5
                         udg_DifficultyRate = 3.00
                         udg_CO_Time = 1.00
@@ -12962,16 +8551,16 @@ function Trig_Edemium_Difficulty_Buttons_Actions
     DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_3194")
     DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3195")
     udg_DialogButton[1] = GetLastCreatedButtonBJ()
-    if Trig_Edemium_Difficulty_Buttons_Func006C() then
+    if udg_Difficulty == 1 then
         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3202")
     else
-        if Trig_Edemium_Difficulty_Buttons_Func006Func001C() then
+        if udg_Difficulty == 2 then
             DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3203")
         else
-            if Trig_Edemium_Difficulty_Buttons_Func006Func001Func001C() then
+            if udg_Difficulty == 3 then
                 DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3204")
             else
-                if Trig_Edemium_Difficulty_Buttons_Func006Func001Func001Func001C() then
+                if udg_Difficulty == 4 then
                     DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3205")
                 else
                     DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_3206")
@@ -12989,36 +8578,6 @@ function InitTrig_Edemium_Difficulty_Buttons
     TriggerRegisterDialogEventBJ(gg_trg_Edemium_Difficulty_Buttons, udg_DifficultyDialog)
     TriggerAddAction(gg_trg_Edemium_Difficulty_Buttons, function Trig_Edemium_Difficulty_Buttons_Actions)
 endfunction
-function Trig_Edemium_Hero_Dies_Func013C returns boolean
-    if not udg_AS_Effect2 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Hero_Dies_Func014C returns boolean
-    if not udg_AS_Effect11 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Hero_Dies_Func029C returns boolean
-    if not udg_MeditationLogic then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Hero_Dies_Func030C returns boolean
-    if not udg_SprintLogic then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Edemium_Hero_Dies_Func035C returns boolean
-    if not udg_ER_Logic then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemium_Hero_Dies_Actions
     udg_Dead = true
     CinematicFadeBJ(bj_CINEFADETYPE_FADEOUT, 2.50, "ReplaceableTextures\\CameraMasks\\White_mask.blp", 100.00, 100.00, 100.00, 0)
@@ -13032,11 +8591,11 @@ function Trig_Edemium_Hero_Dies_Actions
     udg_AS_Effect10 = false
     AdjustPlayerStateBJ(1, Player(0), PLAYER_STATE_RESOURCE_FOOD_USED)
     SetUnitLifePercentBJ(udg_EM_BossUnit, 100)
-    if Trig_Edemium_Hero_Dies_Func013C() then
+    if udg_AS_Effect2 then
         udg_AS_Effect2 = false
         udg_ChanceCrit = udg_ChanceCrit - 10.00
     endif
-    if Trig_Edemium_Hero_Dies_Func014C() then
+    if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
         DestroyEffectBJ(udg_AS_Effect11SE)
@@ -13059,7 +8618,7 @@ function Trig_Edemium_Hero_Dies_Actions
     SetHeroLevelBJ(udg_Arct, udg_EX_Level_Base, false)
     SetHeroXP(udg_Arct, udg_EX_Exp_Base, false)
     udg_EX_LevelUp = 0
-    if Trig_Edemium_Hero_Dies_Func029C() then
+    if udg_MeditationLogic then
         udg_MeditationLogic = false
         AddUnitAnimationPropertiesBJ(false, "gold", gg_unit_H000_0004)
         SetUnitMoveSpeed(gg_unit_H000_0004, GetUnitDefaultMoveSpeed(gg_unit_H000_0004))
@@ -13069,7 +8628,7 @@ function Trig_Edemium_Hero_Dies_Actions
         DisableTrigger(gg_trg_Meditation_Cast)
         DisableTrigger(gg_trg_Meditation_Turn_Off)
     endif
-    if Trig_Edemium_Hero_Dies_Func030C() then
+    if udg_SprintLogic then
         udg_SprintLogic = false
         SetUnitMoveSpeed(udg_Arct, GetUnitDefaultMoveSpeed(udg_Arct))
         DisableTrigger(gg_trg_Sprint_Energy)
@@ -13078,7 +8637,7 @@ function Trig_Edemium_Hero_Dies_Actions
     udg_RewardDustReal = 0.00
     udg_EM_EncounterChance = -4
     udg_EM_Encounter = false
-    if Trig_Edemium_Hero_Dies_Func035C() then
+    if udg_ER_Logic then
         udg_ER_Logic = false
         TriggerExecute(gg_trg_Edemor_Exit)
     else
@@ -13103,51 +8662,24 @@ function InitTrig_Creep_Lead_Timer
     TriggerAddAction(gg_trg_Creep_Lead_Timer, function Trig_Creep_Lead_Timer_Actions)
 endfunction
 function Trig_Trap_Periodic_Explosion_Conditions returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303057) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trap_Periodic_Explosion_Func002Func001Func005Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(0)) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x68303057
 endfunction
 function Trig_Trap_Periodic_Explosion_Func002Func001Func005A
-    if Trig_Trap_Periodic_Explosion_Func002Func001Func005Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct)
         udg_AbilityPower = udg_AbilityPower / 3.00
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
     endif
 endfunction
-function Trig_Trap_Periodic_Explosion_Func002Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303051) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trap_Periodic_Explosion_Func002Func006Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(0)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Trap_Periodic_Explosion_Func002Func006A
-    if Trig_Trap_Periodic_Explosion_Func002Func006Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct)
         udg_AbilityPower = udg_AbilityPower / 3.00
         SetUnitManaBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_MANA, GetEnumUnit()) - udg_AbilityPower)
     endif
 endfunction
-function Trig_Trap_Periodic_Explosion_Func002C returns boolean
-    if not (GetSpellAbilityId() == 0x41303052) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Trap_Periodic_Explosion_Actions
-    if Trig_Trap_Periodic_Explosion_Func002C() then
+    if GetSpellAbilityId() == 0x41303052 then
         udg_Point = GetUnitLoc(GetTriggerUnit())
         udg_UnitGroup = GetUnitsInRangeOfLocAll(380.00, udg_Point)
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Ground Slam Blue.mdx")
@@ -13156,7 +8688,7 @@ function Trig_Trap_Periodic_Explosion_Actions
         DestroyGroup(udg_UnitGroup)
         RemoveLocation(udg_Point)
     else
-        if Trig_Trap_Periodic_Explosion_Func002Func001C() then
+        if GetSpellAbilityId() == 0x41303051 then
             udg_Point = GetUnitLoc(GetTriggerUnit())
             udg_UnitGroup = GetUnitsInRangeOfLocAll(380.00, udg_Point)
             AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Ground Slam Fire.mdx")
@@ -13173,14 +8705,8 @@ function InitTrig_Trap_Periodic_Explosion
     TriggerAddCondition(gg_trg_Trap_Periodic_Explosion, Condition(function Trig_Trap_Periodic_Explosion_Conditions))
     TriggerAddAction(gg_trg_Trap_Periodic_Explosion, function Trig_Trap_Periodic_Explosion_Actions)
 endfunction
-function Trig_Trap_Periodic_Func002Func001C returns boolean
-    if not (GetUnitTypeId(GetEnumUnit()) == 0x68303057) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Trap_Periodic_Func002A
-    if Trig_Trap_Periodic_Func002Func001C() then
+    if GetUnitTypeId(GetEnumUnit()) == 0x68303057 then
         IssueImmediateOrderBJ(GetEnumUnit(), "roar")
     endif
 endfunction
@@ -13195,137 +8721,26 @@ function InitTrig_Trap_Periodic
     TriggerRegisterTimerEventPeriodic(gg_trg_Trap_Periodic, 3.20)
     TriggerAddAction(gg_trg_Trap_Periodic, function Trig_Trap_Periodic_Actions)
 endfunction
-function Trig_Decorations_Click_Func001C returns boolean
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053 then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303156 then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230314B then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230314C then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230315A then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303159 then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303231 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Decorations_Click_Conditions returns boolean
-    if not Trig_Decorations_Click_Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001Func002C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001Func008Func001Func003Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001Func008Func001Func003C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001Func008Func001C returns boolean
-    if not (GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303231) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001Func008Func013C returns boolean
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230315A then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303159 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Decorations_Click_Func004Func001Func008C returns boolean
-    if not Trig_Decorations_Click_Func004Func001Func008Func013C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func001C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func002Func003Func005C returns boolean
-    if not (GetRandomInt(1, 10) <= 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func002Func003C returns boolean
-    if not (GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func002Func004C returns boolean
-    if not (GetRandomInt(1, 20) == 20) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func002C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Decorations_Click_Func004Func003C returns boolean
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053 then
-        return true
-    endif
-    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303156 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Decorations_Click_Func004C returns boolean
-    if not Trig_Decorations_Click_Func004Func003C() then
-        return false
-    endif
-    return true
+    return GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053 or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303156 or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230314B or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230314C or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230315A or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303159 or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303231
 endfunction
 function Trig_Decorations_Click_Actions
     udg_D_Point1 = GetUnitLoc(GetTriggerUnit())
     udg_D_Point2 = GetDestructableLoc(GetOrderTargetDestructable())
-    if Trig_Decorations_Click_Func004C() then
-        if Trig_Decorations_Click_Func004Func002C() then
+    if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053 or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303156 then
+        if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00 then
             KillDestructable(GetOrderTargetDestructable())
-            if Trig_Decorations_Click_Func004Func002Func003C() then
+            if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303053 then
                 udg_RandomNumber = GetRandomInt(2, 4)
                 udg_LightOrbs[1] = udg_LightOrbs[1] + udg_RandomNumber
                 udg_LightIterations = udg_LightIterations + udg_RandomNumber
                 EnableTrigger(gg_trg_Orbs_Spawn)
             else
-                if Trig_Decorations_Click_Func004Func002Func003Func005C() then
+                if GetRandomInt(1, 10) <= 8 then
                     CreateItemLoc(udg_CC_IngredientItem[GetRandomInt(1, udg_CC_IngredientDrop)], udg_D_Point2)
                 endif
             endif
-            if Trig_Decorations_Click_Func004Func002Func004C() then
+            if GetRandomInt(1, 20) == 20 then
                 CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 3)], Player(11), udg_D_Point2, GetRandomReal(0, 360.00))
             endif
         else
@@ -13337,9 +8752,9 @@ function Trig_Decorations_Click_Actions
             SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
         endif
     else
-        if Trig_Decorations_Click_Func004Func001C() then
+        if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00 then
             ModifyGateBJ(bj_GATEOPERATION_OPEN, GetOrderTargetDestructable())
-            if Trig_Decorations_Click_Func004Func001Func008C() then
+            if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230315A or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303159 then
                 CreateTextTagUnitBJ("TRIGSTR_5514", udg_Arct, 0, 11.00, 100.00, 100.00, 100.00, 0)
                 SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
                 SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
@@ -13352,13 +8767,13 @@ function Trig_Decorations_Click_Actions
                 UnitApplyTimedLifeBJ(2.50, 0x42544C46, GetLastCreatedUnit())
                 IssueImmediateOrderBJ(GetLastCreatedUnit(), "stomp")
             else
-                if Trig_Decorations_Click_Func004Func001Func008Func001C() then
+                if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303231 then
                     udg_Point = GetUnitLoc(udg_Arct)
                     udg_RandomNumber = GetRandomInt(1, 3)
-                    if Trig_Decorations_Click_Func004Func001Func008Func001Func003C() then
+                    if udg_RandomNumber == 1 then
                         CreateItemLoc(0x49303131, udg_Point)
                     else
-                        if Trig_Decorations_Click_Func004Func001Func008Func001Func003Func001C() then
+                        if udg_RandomNumber == 2 then
                             CreateItemLoc(0x49303055, udg_Point)
                         else
                             CreateItemLoc(0x49303143, udg_Point)
@@ -13370,7 +8785,7 @@ function Trig_Decorations_Click_Actions
             endif
         else
             IssuePointOrderLocBJ(udg_Arct, "move", udg_D_Point2)
-            if Trig_Decorations_Click_Func004Func001Func002C() then
+            if GetRandomInt(1, 2) == 1 then
                 CreateTextTagUnitBJ("TRIGSTR_6500", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
             else
                 CreateTextTagUnitBJ("TRIGSTR_6502", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
@@ -13390,60 +8805,21 @@ function InitTrig_Decorations_Click
     TriggerAddCondition(gg_trg_Decorations_Click, Condition(function Trig_Decorations_Click_Conditions))
     TriggerAddAction(gg_trg_Decorations_Click, function Trig_Decorations_Click_Actions)
 endfunction
-function Trig_Chest_Unlock_Func007C returns boolean
-    if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303044 then
-        return true
-    endif
-    if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303045 then
-        return true
-    endif
-    if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303046 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Chest_Unlock_Conditions returns boolean
-    if not Trig_Chest_Unlock_Func007C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Func004Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303045) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Func004Func001Func002C returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303046) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Func004Func001C returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303044) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Func004C returns boolean
-    if not (DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303044 or GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303045 or GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303046
 endfunction
 function Trig_Chest_Unlock_Actions
     udg_D_Point1 = GetUnitLoc(GetTriggerUnit())
     udg_D_Point2 = GetUnitLoc(GetOrderTargetUnit())
     udg_Chest = GetOrderTargetUnit()
-    if Trig_Chest_Unlock_Func004C() then
-        if Trig_Chest_Unlock_Func004Func001C() then
+    if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00 then
+        if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303044 then
             udg_ChestEnergy = 10
         else
-            if Trig_Chest_Unlock_Func004Func001Func001C() then
+            if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303045 then
                 udg_ChestEnergy = 20
             endif
-            if Trig_Chest_Unlock_Func004Func001Func002C() then
+            if GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303046 then
                 udg_ChestEnergy = 30
             endif
         endif
@@ -13474,41 +8850,11 @@ function InitTrig_Chest_Unlock
     TriggerAddCondition(gg_trg_Chest_Unlock, Condition(function Trig_Chest_Unlock_Conditions))
     TriggerAddAction(gg_trg_Chest_Unlock, function Trig_Chest_Unlock_Actions)
 endfunction
-function Trig_Chest_Unlock_Button_Func001Func001Func001C returns boolean
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Button_Func001Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_ChestButtonKey) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Button_Func001Func002Func002C returns boolean
-    if not (GetRandomInt(1, 10) <= 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Button_Func001Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) >= I2R(udg_ChestEnergy)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Unlock_Button_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_ChestButtonEnergy) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Chest_Unlock_Button_Actions
-    if Trig_Chest_Unlock_Button_Func001C() then
-        if Trig_Chest_Unlock_Button_Func001Func002C() then
+    if GetClickedButtonBJ() == udg_ChestButtonEnergy then
+        if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) >= I2R(udg_ChestEnergy) then
             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - I2R(udg_ChestEnergy))
-            if Trig_Chest_Unlock_Button_Func001Func002Func002C() then
+            if GetRandomInt(1, 10) <= 8 then
                 ConditionalTriggerExecute(gg_trg_Chest_Reward)
             else
                 CreateTextTagUnitBJ("TRIGSTR_5257", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
@@ -13525,8 +8871,8 @@ function Trig_Chest_Unlock_Button_Actions
             SetTextTagFadepointBJ(GetLastCreatedTextTag(), 2.50)
         endif
     else
-        if Trig_Chest_Unlock_Button_Func001Func001C() then
-            if Trig_Chest_Unlock_Button_Func001Func001Func001C() then
+        if GetClickedButtonBJ() == udg_ChestButtonKey then
+            if GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) > 0 then
                 SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_LUMBER, GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) - 1)
                 ConditionalTriggerExecute(gg_trg_Chest_Reward)
             else
@@ -13545,66 +8891,6 @@ function InitTrig_Chest_Unlock_Button
     TriggerRegisterDialogEventBJ(gg_trg_Chest_Unlock_Button, udg_ChestDialog)
     TriggerAddAction(gg_trg_Chest_Unlock_Button, function Trig_Chest_Unlock_Button_Actions)
 endfunction
-function Trig_Chest_Reward_Func007C returns boolean
-    if not (GetUnitUserData(udg_Chest) == 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func008C returns boolean
-    if not (udg_ART[10] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func009Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func009Func004Func007C returns boolean
-    if not (GetUnitTypeId(udg_Chest) == 0x6E303046) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func009Func004C returns boolean
-    if not (GetUnitTypeId(udg_Chest) == 0x6E303045) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func009C returns boolean
-    if not (GetUnitTypeId(udg_Chest) == 0x6E303044) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func010Func001C returns boolean
-    if not (not udg_CC_SecretUnlocked[13]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func010C returns boolean
-    if not (GetRandomInt(1, 100) <= 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func011Func001C returns boolean
-    if not (not udg_CC_SecretUnlocked[17]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Chest_Reward_Func011C returns boolean
-    if not (GetRandomInt(1, 100) <= 5) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Chest_Reward_Actions
     udg_QG_Count[4] = udg_QG_Count[4] + 1
     ConditionalTriggerExecute(gg_trg_QG_Change_Text)
@@ -13612,7 +8898,7 @@ function Trig_Chest_Reward_Actions
     KillUnit(udg_Chest)
     AddSpecialEffectLocBJ(udg_IG_Point, "war3mapImported\\GoldCoinBuffLargeV.015.mdx")
     DestroyEffectBJ(GetLastCreatedEffectBJ())
-    if Trig_Chest_Reward_Func007C() then
+    if GetUnitUserData(udg_Chest) == 10 then
         CreateTextTagUnitBJ("TRIGSTR_5520", udg_Arct, 0, 11.00, 100.00, 100.00, 100.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
         SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
@@ -13623,7 +8909,7 @@ function Trig_Chest_Reward_Actions
         UnitApplyTimedLifeBJ(1.70, 0x42544C46, GetLastCreatedUnit())
         IssueImmediateOrderBJ(GetLastCreatedUnit(), "stomp")
     endif
-    if Trig_Chest_Reward_Func008C() then
+    if udg_ART[10] > 0 then
         CreateNUnitsAtLoc(1, 0x48303148, Player(1), udg_IG_Point, bj_UNIT_FACING)
         GroupAddUnitSimple(GetLastCreatedUnit(), udg_FollowersGroup)
         SetHeroLevelBJ(GetLastCreatedUnit(), udg_ART[10], false)
@@ -13631,8 +8917,8 @@ function Trig_Chest_Reward_Actions
         UnitApplyTimedLifeBJ(60.00, 0x42544C46, GetLastCreatedUnit())
         EnableTrigger(gg_trg_Follower_Movement)
     endif
-    if Trig_Chest_Reward_Func009C() then
-        if Trig_Chest_Reward_Func009Func001C() then
+    if GetUnitTypeId(udg_Chest) == 0x6E303044 then
+        if GetRandomInt(1, 2) == 1 then
             bj_forLoopAIndex = 1
             bj_forLoopAIndexEnd = 2
             loop
@@ -13647,7 +8933,7 @@ function Trig_Chest_Reward_Actions
         udg_IG_ItemQuality = 1
         ConditionalTriggerExecute(gg_trg_IG_Generate)
     else
-        if Trig_Chest_Reward_Func009Func004C() then
+        if GetUnitTypeId(udg_Chest) == 0x6E303045 then
             bj_forLoopAIndex = 1
             bj_forLoopAIndexEnd = 2
             loop
@@ -13661,7 +8947,7 @@ function Trig_Chest_Reward_Actions
             udg_IG_ItemQuality = 2
             ConditionalTriggerExecute(gg_trg_IG_Generate)
         else
-            if Trig_Chest_Reward_Func009Func004Func007C() then
+            if GetUnitTypeId(udg_Chest) == 0x6E303046 then
                 bj_forLoopAIndex = 2
                 bj_forLoopAIndexEnd = 4
                 loop
@@ -13677,13 +8963,13 @@ function Trig_Chest_Reward_Actions
             endif
         endif
     endif
-    if Trig_Chest_Reward_Func010C() then
-        if Trig_Chest_Reward_Func010Func001C() then
+    if GetRandomInt(1, 100) <= 5 then
+        if not udg_CC_SecretUnlocked[13] then
             CreateItemLoc(0x49303046, udg_IG_Point)
         endif
     endif
-    if Trig_Chest_Reward_Func011C() then
-        if Trig_Chest_Reward_Func011Func001C() then
+    if GetRandomInt(1, 100) <= 5 then
+        if not udg_CC_SecretUnlocked[17] then
             CreateItemLoc(0x4930304B, udg_IG_Point)
         endif
     endif
@@ -13696,13 +8982,7 @@ function InitTrig_Chest_Reward
     TriggerAddAction(gg_trg_Chest_Reward, function Trig_Chest_Reward_Actions)
 endfunction
 function Trig_Trap_Effect_Conditions returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303039) then
-        return false
-    endif
-    if not (GetSpellAbilityId() == 0x4130344C) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x68303039 and GetSpellAbilityId() == 0x4130344C
 endfunction
 function Trig_Trap_Effect_Actions
     udg_Point = GetUnitLoc(GetTriggerUnit())
@@ -13716,57 +8996,9 @@ function InitTrig_Trap_Effect
     TriggerAddCondition(gg_trg_Trap_Effect, Condition(function Trig_Trap_Effect_Conditions))
     TriggerAddAction(gg_trg_Trap_Effect, function Trig_Trap_Effect_Actions)
 endfunction
-function Trig_QG_Generate_Func003Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func003Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func003Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func003C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func005Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func005Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func005Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_QG_Generate_Func005C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_QG_Generate_Actions
     udg_RandomNumber = GetRandomInt(1, 4)
-    if Trig_QG_Generate_Func003C() then
+    if udg_RandomNumber == 1 then
         udg_QG_Count[1] = 0
         udg_RandomNumber = GetRandomInt(40, 80)
         udg_QG_ObjectiveStateMax[1] = udg_RandomNumber
@@ -13775,7 +9007,7 @@ function Trig_QG_Generate_Actions
         udg_QG_ObjectiveName[1] = "Убито монстров "
         udg_QG_Objective[1] = udg_QG_ObjectiveName[1] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[1]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[1]])))
     else
-        if Trig_QG_Generate_Func003Func001C() then
+        if udg_RandomNumber == 2 then
             udg_QG_Count[2] = 0
             udg_RandomNumber = GetRandomInt(1, 2)
             udg_QG_ObjectiveStateMax[1] = udg_RandomNumber
@@ -13784,7 +9016,7 @@ function Trig_QG_Generate_Actions
             udg_QG_ObjectiveName[1] = "Пройдено подземелий "
             udg_QG_Objective[1] = udg_QG_ObjectiveName[1] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[1]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[1]])))
         else
-            if Trig_QG_Generate_Func003Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 udg_QG_Count[3] = 0
                 udg_RandomNumber = GetRandomInt(2, 4)
                 udg_QG_ObjectiveStateMax[1] = udg_RandomNumber
@@ -13793,7 +9025,7 @@ function Trig_QG_Generate_Actions
                 udg_QG_ObjectiveName[1] = "Пройдено арен Эдемора "
                 udg_QG_Objective[1] = udg_QG_ObjectiveName[1] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[1]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[1]])))
             else
-                if Trig_QG_Generate_Func003Func001Func001Func001C() then
+                if udg_RandomNumber == 4 then
                     udg_QG_Count[4] = 0
                     udg_RandomNumber = GetRandomInt(2, 6)
                     udg_QG_ObjectiveStateMax[1] = udg_RandomNumber
@@ -13806,7 +9038,7 @@ function Trig_QG_Generate_Actions
         endif
     endif
     udg_RandomNumber = GetRandomInt(1, 4)
-    if Trig_QG_Generate_Func005C() then
+    if udg_RandomNumber == 1 then
         udg_QG_Count[5] = 0
         udg_RandomNumber = GetRandomInt(1, 2)
         udg_QG_ObjectiveStateMax[2] = udg_RandomNumber
@@ -13815,7 +9047,7 @@ function Trig_QG_Generate_Actions
         udg_QG_ObjectiveName[2] = "Убито боссов "
         udg_QG_Objective[2] = udg_QG_ObjectiveName[2] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[2]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[2]])))
     else
-        if Trig_QG_Generate_Func005Func001C() then
+        if udg_RandomNumber == 2 then
             udg_QG_Count[6] = 0
             udg_RandomNumber = GetRandomInt(5, 10)
             udg_QG_ObjectiveStateMax[2] = udg_RandomNumber
@@ -13824,7 +9056,7 @@ function Trig_QG_Generate_Actions
             udg_QG_ObjectiveName[2] = "Распылено предметов "
             udg_QG_Objective[2] = udg_QG_ObjectiveName[2] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[2]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[2]])))
         else
-            if Trig_QG_Generate_Func005Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 udg_QG_Count[7] = 0
                 udg_RandomNumber = GetRandomInt(40, 80)
                 udg_QG_ObjectiveStateMax[2] = udg_RandomNumber
@@ -13833,7 +9065,7 @@ function Trig_QG_Generate_Actions
                 udg_QG_ObjectiveName[2] = "Применено навыков "
                 udg_QG_Objective[2] = udg_QG_ObjectiveName[2] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[2]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[2]])))
             else
-                if Trig_QG_Generate_Func005Func001Func001Func001C() then
+                if udg_RandomNumber == 4 then
                     udg_QG_Count[8] = 0
                     udg_RandomNumber = GetRandomInt(2, 4)
                     udg_QG_ObjectiveStateMax[2] = udg_RandomNumber
@@ -13859,17 +9091,8 @@ function InitTrig_QG_Generate
     gg_trg_QG_Generate = CreateTrigger()
     TriggerAddAction(gg_trg_QG_Generate, function Trig_QG_Generate_Actions)
 endfunction
-function Trig_QG_Completion_Check_Func001C returns boolean
-    if not (udg_QG_Count[udg_QG_ObjectiveState[1]] >= udg_QG_ObjectiveStateMax[1]) then
-        return false
-    endif
-    if not (udg_QG_Count[udg_QG_ObjectiveState[2]] >= udg_QG_ObjectiveStateMax[2]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_QG_Completion_Check_Actions
-    if Trig_QG_Completion_Check_Func001C() then
+    if udg_QG_Count[udg_QG_ObjectiveState[1]] >= udg_QG_ObjectiveStateMax[1] and udg_QG_Count[udg_QG_ObjectiveState[2]] >= udg_QG_ObjectiveStateMax[2] then
         DestroyQuestBJ(GetLastCreatedQuestBJ())
         DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6809")
         udg_EX_Rate = udg_EX_Rate + 0.10
@@ -13893,200 +9116,8 @@ function InitTrig_QG_Change_Text
     gg_trg_QG_Change_Text = CreateTrigger()
     TriggerAddAction(gg_trg_QG_Change_Text, function Trig_QG_Change_Text_Actions)
 endfunction
-function Trig_Creep_Kill_Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x48303148) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func002C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x48303030) then
-        return false
-    endif
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(1)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func002Func001C returns boolean
-    if GetOwningPlayer(GetTriggerUnit()) == Player(11) then
-        return true
-    endif
-    if GetOwningPlayer(GetTriggerUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Func003Func002Func002C returns boolean
-    if GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 then
-        return true
-    endif
-    if GetUnitAbilityLevelSwapped(0x41303559, GetTriggerUnit()) == 1 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Func003Func002C returns boolean
-    if not Trig_Creep_Kill_Func003Func002Func001C() then
-        return false
-    endif
-    if not Trig_Creep_Kill_Func003Func002Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func001C returns boolean
-    if not (GetRandomInt(1, 5) == 1) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x6E303038) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func002Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303034) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func002C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303035) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func002C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303038) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005Func002C returns boolean
-    if not (not udg_Difficulty_Unlocked[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005Func003Func001C returns boolean
-    if not (not udg_Difficulty_Unlocked[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005Func003Func002C returns boolean
-    if not (not udg_CC_SecretUnlocked[20]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005Func003C returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005Func004C returns boolean
-    if not (not udg_CC_SecretUnlocked[5]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func005C returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E30304C) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func018Func003C returns boolean
-    if not GetBooleanAnd(udg_RandomNumber >= 2, udg_RandomNumber <= 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003Func018C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func003C returns boolean
-    if not (GetTriggerUnit() == udg_EM_BossUnit) then
-        return false
-    endif
-    if not (GetUnitTypeId(udg_EM_BossUnit) != 0x6E303038) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func004Func001C returns boolean
-    if not (not udg_EM_BossRoom) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func004Func002Func002C returns boolean
-    if not (not udg_EM_BossRoom) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func004Func002C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func004Func003C returns boolean
-    if not (GetRandomInt(1, 100) >= 80 - 1 * udg_ART[3]) then
-        return false
-    endif
-    if not (GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func004C returns boolean
-    if not Trig_Creep_Kill_Func003Func012Func004Func003C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012Func006Func004C returns boolean
-    if GetTriggerUnit() == udg_ChestKeyOwner[1] then
-        return true
-    endif
-    if GetTriggerUnit() == udg_ChestKeyOwner[2] then
-        return true
-    endif
-    if GetTriggerUnit() == udg_ChestKeyOwner[3] then
-        return true
-    endif
-    if GetTriggerUnit() == udg_ChestKeyOwner[4] then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Func003Func012Func006C returns boolean
-    if not Trig_Creep_Kill_Func003Func012Func006Func004C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003Func012C returns boolean
-    if not (not udg_Artefactorium) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Func003C returns boolean
-    if not Trig_Creep_Kill_Func003Func002C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Kill_Actions
-    if Trig_Creep_Kill_Func001C() then
+    if GetUnitTypeId(GetTriggerUnit()) == 0x48303148 then
         GroupRemoveUnitSimple(GetTriggerUnit(), udg_FollowersGroup)
         RemoveUnit(GetTriggerUnit())
         udg_Point = GetUnitLoc(GetTriggerUnit())
@@ -14094,14 +9125,14 @@ function Trig_Creep_Kill_Actions
         DestroyEffectBJ(GetLastCreatedEffectBJ())
         RemoveLocation(udg_Point)
     endif
-    if Trig_Creep_Kill_Func002C() then
+    if GetUnitTypeId(GetTriggerUnit()) == 0x48303030 and GetOwningPlayer(GetTriggerUnit()) == Player(1) then
         udg_Point = GetUnitLoc(GetTriggerUnit())
         AddSpecialEffectLocBJ(udg_Point, "Abilities\\Spells\\Human\\Polymorph\\PolyMorphTarget.mdl")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
         RemoveLocation(udg_Point)
         RemoveUnit(GetTriggerUnit())
     endif
-    if Trig_Creep_Kill_Func003C() then
+    if GetOwningPlayer(GetTriggerUnit()) == Player(11) or GetOwningPlayer(GetTriggerUnit()) == Player(1) and GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 or GetUnitAbilityLevelSwapped(0x41303559, GetTriggerUnit()) == 1 then
         udg_FadeUnitKey = GetHandleId(GetTriggerUnit())
         GroupAddUnitSimple(GetTriggerUnit(), udg_FadeSystemGroup)
         SaveRealBJ(0.00, udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash)
@@ -14111,13 +9142,13 @@ function Trig_Creep_Kill_Actions
         EnableTrigger(gg_trg_Fade_Loop)
         RemoveUnit(udg_CO_OpportunityUnit[GetUnitUserData(GetDyingUnit())])
         DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
-        if Trig_Creep_Kill_Func003Func012C() then
-            if Trig_Creep_Kill_Func003Func012Func001C() then
+        if not udg_Artefactorium then
+            if GetRandomInt(1, 5) == 1 and GetUnitTypeId(GetTriggerUnit()) != 0x6E303038 then
                 udg_Point = GetUnitLoc(GetTriggerUnit())
                 CreateItemLoc(udg_CC_IngredientItem[GetUnitLevel(GetTriggerUnit())], udg_Point)
                 RemoveLocation(udg_Point)
             endif
-            if Trig_Creep_Kill_Func003Func012Func002C() then
+            if GetUnitTypeId(GetTriggerUnit()) == 0x6E303035 then
                 udg_Point = GetUnitLoc(GetTriggerUnit())
                 CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
                 RemoveLocation(udg_Point)
@@ -14125,7 +9156,7 @@ function Trig_Creep_Kill_Actions
                 UnitApplyTimedLifeBJ(2.00, 0x42544C46, GetLastCreatedUnit())
                 IssueImmediateOrderBJ(GetLastCreatedUnit(), "roar")
             else
-                if Trig_Creep_Kill_Func003Func012Func002Func001C() then
+                if GetUnitTypeId(GetTriggerUnit()) == 0x6E303034 then
                     udg_Point = GetUnitLoc(GetTriggerUnit())
                     CreateNUnitsAtLoc(3, 0x6E30304D, Player(11), udg_Point, bj_UNIT_FACING)
                     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\BloodEX-Small.mdx")
@@ -14133,10 +9164,10 @@ function Trig_Creep_Kill_Actions
                     RemoveLocation(udg_Point)
                 endif
             endif
-            if Trig_Creep_Kill_Func003Func012Func003C() then
+            if GetTriggerUnit() == udg_EM_BossUnit and GetUnitTypeId(udg_EM_BossUnit) != 0x6E303038 then
                 DisableTrigger(gg_trg_Boss_Creep_Spawn)
-                if Trig_Creep_Kill_Func003Func012Func003Func005C() then
-                    if Trig_Creep_Kill_Func003Func012Func003Func005Func002C() then
+                if GetUnitTypeId(udg_EM_BossUnit) == 0x6E30304C then
+                    if not udg_Difficulty_Unlocked[1] then
                         udg_Difficulty_Unlocked[1] = true
                         udg_TierUnlocked = 1
                         DisplayTimedTextToForce(GetPlayersAll(), 30, "TRIGSTR_6053")
@@ -14144,14 +9175,14 @@ function Trig_Creep_Kill_Actions
                         udg_IG_ItemQuality = 3
                         ConditionalTriggerExecute(gg_trg_IG_Generate)
                     endif
-                    if Trig_Creep_Kill_Func003Func012Func003Func005Func004C() then
+                    if not udg_CC_SecretUnlocked[5] then
                         udg_Point = GetUnitLoc(udg_Arct)
                         CreateItemLoc(0x49303135, udg_Point)
                         RemoveLocation(udg_Point)
                     endif
                 else
-                    if Trig_Creep_Kill_Func003Func012Func003Func005Func003C() then
-                        if Trig_Creep_Kill_Func003Func012Func003Func005Func003Func001C() then
+                    if GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047 then
+                        if not udg_Difficulty_Unlocked[2] then
                             udg_Difficulty_Unlocked[2] = true
                             udg_Difficulty_Unlocked[3] = true
                             udg_TierUnlocked = 2
@@ -14160,7 +9191,7 @@ function Trig_Creep_Kill_Actions
                             udg_IG_ItemQuality = 3
                             ConditionalTriggerExecute(gg_trg_IG_Generate)
                         endif
-                        if Trig_Creep_Kill_Func003Func012Func003Func005Func003Func002C() then
+                        if not udg_CC_SecretUnlocked[20] then
                             udg_Point = GetUnitLoc(udg_Arct)
                             CreateItemLoc(0x49303050, udg_Point)
                             RemoveLocation(udg_Point)
@@ -14184,11 +9215,11 @@ function Trig_Creep_Kill_Actions
                 udg_RandomNumber = GetRandomInt(1, 10)
                 AddSpecialEffectLocBJ(udg_IG_Point, "war3mapImported\\Holy_Heal.mdx")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
-                if Trig_Creep_Kill_Func003Func012Func003Func018C() then
+                if udg_RandomNumber == 1 then
                     udg_IG_ItemQuality = 3
                     ConditionalTriggerExecute(gg_trg_IG_Generate)
                 else
-                    if Trig_Creep_Kill_Func003Func012Func003Func018Func003C() then
+                    if GetBooleanAnd(udg_RandomNumber >= 2, udg_RandomNumber <= 4) then
                         udg_IG_ItemQuality = 2
                         ConditionalTriggerExecute(gg_trg_IG_Generate)
                     else
@@ -14198,18 +9229,18 @@ function Trig_Creep_Kill_Actions
                 endif
                 RemoveLocation(udg_Point)
             else
-                if Trig_Creep_Kill_Func003Func012Func003Func002C() then
+                if GetUnitTypeId(GetDyingUnit()) == 0x6E303038 then
                     ConditionalTriggerExecute(gg_trg_Ending_Init)
                 endif
             endif
-            if Trig_Creep_Kill_Func003Func012Func004C() then
-                if Trig_Creep_Kill_Func003Func012Func004Func001C() then
+            if GetRandomInt(1, 100) >= 80 - 1 * udg_ART[3] and GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 then
+                if not udg_EM_BossRoom then
                     udg_IG_Monster = GetTriggerUnit()
                     ConditionalTriggerExecute(gg_trg_Creep_Kill_Reward)
                 endif
             else
-                if Trig_Creep_Kill_Func003Func012Func004Func002C() then
-                    if Trig_Creep_Kill_Func003Func012Func004Func002Func002C() then
+                if GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 then
+                    if not udg_EM_BossRoom then
                         udg_RewardDustReal = udg_RewardDustReal + 1.00
                         ConditionalTriggerExecute(gg_trg_Creep_Kill_Recipes)
                         udg_QG_Count[1] = udg_QG_Count[1] + 1
@@ -14217,7 +9248,7 @@ function Trig_Creep_Kill_Actions
                     endif
                 endif
             endif
-            if Trig_Creep_Kill_Func003Func012Func006C() then
+            if GetTriggerUnit() == udg_ChestKeyOwner[1] or GetTriggerUnit() == udg_ChestKeyOwner[2] or GetTriggerUnit() == udg_ChestKeyOwner[3] or GetTriggerUnit() == udg_ChestKeyOwner[4] then
                 udg_Point = GetUnitLoc(GetTriggerUnit())
                 CreateItemLoc(0x4930304D, udg_Point)
                 RemoveLocation(udg_Point)
@@ -14231,23 +9262,11 @@ function InitTrig_Creep_Kill
     TriggerRegisterAnyUnitEventBJ(gg_trg_Creep_Kill, EVENT_PLAYER_UNIT_DEATH)
     TriggerAddAction(gg_trg_Creep_Kill, function Trig_Creep_Kill_Actions)
 endfunction
-function Trig_Creep_Exp_Func001Func001C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303559, GetTriggerUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Exp_Func001C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Exp_Actions
-    if Trig_Creep_Exp_Func001C() then
+    if GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 then
         AddHeroXPSwapped(R2I(10.00 * udg_EX_Rate), udg_Arct, false)
     else
-        if Trig_Creep_Exp_Func001Func001C() then
+        if GetUnitAbilityLevelSwapped(0x41303559, GetTriggerUnit()) == 1 then
             AddHeroXPSwapped(R2I(20.00 * udg_EX_Rate), udg_Arct, false)
         endif
     endif
@@ -14257,26 +9276,8 @@ function InitTrig_Creep_Exp
     TriggerRegisterAnyUnitEventBJ(gg_trg_Creep_Exp, EVENT_PLAYER_UNIT_DEATH)
     TriggerAddAction(gg_trg_Creep_Exp, function Trig_Creep_Exp_Actions)
 endfunction
-function Trig_Creep_Kill_Reward_Func001Func003Func001C returns boolean
-    if not GetBooleanAnd(udg_IG_RandomNumber > 85, udg_IG_RandomNumber < 94) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Reward_Func001Func003C returns boolean
-    if not (udg_IG_RandomNumber <= 85) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Reward_Func001C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Kill_Reward_Actions
-    if Trig_Creep_Kill_Reward_Func001C() then
+    if GetRandomInt(1, 2) == 1 then
         udg_RandomNumber = GetRandomInt(2, 4)
         udg_RewardDustReal = udg_RewardDustReal + I2R(udg_RandomNumber)
         udg_LightOrbs[1] = udg_LightOrbs[1] + udg_RandomNumber
@@ -14285,11 +9286,11 @@ function Trig_Creep_Kill_Reward_Actions
     else
         udg_IG_RandomNumber = GetRandomInt(1, 100)
         udg_IG_Point = GetUnitLoc(udg_IG_Monster)
-        if Trig_Creep_Kill_Reward_Func001Func003C() then
+        if udg_IG_RandomNumber <= 85 then
             udg_IG_ItemQuality = 1
             ConditionalTriggerExecute(gg_trg_IG_Generate)
         else
-            if Trig_Creep_Kill_Reward_Func001Func003Func001C() then
+            if GetBooleanAnd(udg_IG_RandomNumber > 85, udg_IG_RandomNumber < 94) then
                 udg_IG_ItemQuality = 2
                 ConditionalTriggerExecute(gg_trg_IG_Generate)
             else
@@ -14305,232 +9306,55 @@ function InitTrig_Creep_Kill_Reward
     gg_trg_Creep_Kill_Reward = CreateTrigger()
     TriggerAddAction(gg_trg_Creep_Kill_Reward, function Trig_Creep_Kill_Reward_Actions)
 endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func001C returns boolean
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303032 then
-        return true
-    endif
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303033 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func001C returns boolean
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303031 then
-        return true
-    endif
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303030 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303054) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[19]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303056) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[18]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303050) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[16]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E30305A) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[15]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E30304F) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[14]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303052) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[12]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303041) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[11]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303051) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[10]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303055) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[9]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E30304B) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[8]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E303043) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[7]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E30304E) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[6]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func002C returns boolean
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303035 then
-        return true
-    endif
-    if GetUnitTypeId(GetDyingUnit()) == 0x6E303034 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003C returns boolean
-    if not Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func002C() then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[4]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003Func003C returns boolean
-    if not Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func001C() then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[3]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002Func003C returns boolean
-    if not (GetUnitTypeId(GetDyingUnit()) == 0x6E30304A) then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001Func002C returns boolean
-    if not Trig_Creep_Kill_Recipes_Func001Func002Func001C() then
-        return false
-    endif
-    if not (not udg_CC_SecretUnlocked[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Kill_Recipes_Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 2) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Kill_Recipes_Actions
-    if Trig_Creep_Kill_Recipes_Func001C() then
+    if GetRandomInt(1, 100) <= 2 then
         udg_Point = GetUnitLoc(GetDyingUnit())
-        if Trig_Creep_Kill_Recipes_Func001Func002C() then
+        if GetUnitTypeId(GetDyingUnit()) == 0x6E303032 or GetUnitTypeId(GetDyingUnit()) == 0x6E303033 and not udg_CC_SecretUnlocked[1] then
             CreateItemLoc(0x49303137, udg_Point)
         else
-            if Trig_Creep_Kill_Recipes_Func001Func002Func003C() then
+            if GetUnitTypeId(GetDyingUnit()) == 0x6E30304A and not udg_CC_SecretUnlocked[2] then
                 CreateItemLoc(0x49303132, udg_Point)
             else
-                if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003C() then
+                if GetUnitTypeId(GetDyingUnit()) == 0x6E303031 or GetUnitTypeId(GetDyingUnit()) == 0x6E303030 and not udg_CC_SecretUnlocked[3] then
                     CreateItemLoc(0x49303134, udg_Point)
                 else
-                    if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003C() then
+                    if GetUnitTypeId(GetDyingUnit()) == 0x6E303035 or GetUnitTypeId(GetDyingUnit()) == 0x6E303034 and not udg_CC_SecretUnlocked[4] then
                         CreateItemLoc(0x49303136, udg_Point)
                     else
-                        if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001C() then
+                        if GetUnitTypeId(GetDyingUnit()) == 0x6E30304E and not udg_CC_SecretUnlocked[6] then
                             CreateItemLoc(0x49303037, udg_Point)
                         else
-                            if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001C() then
+                            if GetUnitTypeId(GetDyingUnit()) == 0x6E303043 and not udg_CC_SecretUnlocked[7] then
                                 CreateItemLoc(0x49303038, udg_Point)
                             else
-                                if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001C() then
+                                if GetUnitTypeId(GetDyingUnit()) == 0x6E30304B and not udg_CC_SecretUnlocked[8] then
                                     CreateItemLoc(0x49303039, udg_Point)
                                 else
-                                    if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001C() then
+                                    if GetUnitTypeId(GetDyingUnit()) == 0x6E303055 and not udg_CC_SecretUnlocked[9] then
                                         CreateItemLoc(0x49303041, udg_Point)
                                     else
-                                        if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001C() then
+                                        if GetUnitTypeId(GetDyingUnit()) == 0x6E303051 and not udg_CC_SecretUnlocked[10] then
                                             CreateItemLoc(0x49303042, udg_Point)
                                         else
-                                            if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001C() then
+                                            if GetUnitTypeId(GetDyingUnit()) == 0x6E303041 and not udg_CC_SecretUnlocked[11] then
                                                 CreateItemLoc(0x49303043, udg_Point)
                                             else
-                                                if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001C() then
+                                                if GetUnitTypeId(GetDyingUnit()) == 0x6E303052 and not udg_CC_SecretUnlocked[12] then
                                                     CreateItemLoc(0x49303044, udg_Point)
                                                 else
-                                                    if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004C() then
+                                                    if GetUnitTypeId(GetDyingUnit()) == 0x6E30304F and not udg_CC_SecretUnlocked[14] then
                                                         CreateItemLoc(0x49303048, udg_Point)
                                                     else
-                                                        if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001C() then
+                                                        if GetUnitTypeId(GetDyingUnit()) == 0x6E30305A and not udg_CC_SecretUnlocked[15] then
                                                             CreateItemLoc(0x49303049, udg_Point)
                                                         else
-                                                            if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001C() then
+                                                            if GetUnitTypeId(GetDyingUnit()) == 0x6E303050 and not udg_CC_SecretUnlocked[16] then
                                                                 CreateItemLoc(0x4930304A, udg_Point)
                                                             else
-                                                                if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001Func001C() then
+                                                                if GetUnitTypeId(GetDyingUnit()) == 0x6E303056 and not udg_CC_SecretUnlocked[18] then
                                                                     CreateItemLoc(0x4930304E, udg_Point)
                                                                 else
-                                                                    if Trig_Creep_Kill_Recipes_Func001Func002Func003Func003Func003Func001Func001Func001Func001Func001Func001Func001Func004Func001Func001Func001Func001C() then
+                                                                    if GetUnitTypeId(GetDyingUnit()) == 0x6E303054 and not udg_CC_SecretUnlocked[19] then
                                                                         CreateItemLoc(0x4930304F, udg_Point)
                                                                     endif
                                                                 endif
@@ -14555,126 +9379,39 @@ function InitTrig_Creep_Kill_Recipes
     gg_trg_Creep_Kill_Recipes = CreateTrigger()
     TriggerAddAction(gg_trg_Creep_Kill_Recipes, function Trig_Creep_Kill_Recipes_Actions)
 endfunction
-function Trig_Creep_Skills_Cast_Func004C returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(11)) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x68303039) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x6E303053) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) != 0x68303134) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Skills_Cast_Conditions returns boolean
-    if not Trig_Creep_Skills_Cast_Func004C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func003Func006C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E30305A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func003C returns boolean
-    if not (GetTerrainTypeBJ(udg_Point2) != 0x4972626B) then
-        return false
-    endif
-    if not (GetTerrainTypeBJ(udg_Point2) != 0x58626C6D) then
-        return false
-    endif
-    if not (GetTerrainTypeBJ(udg_Point2) != 0x56737470) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007Func001Func007C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303054) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303551) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007C returns boolean
-    if not (GetSpellAbilityId() == 0x41303231) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303639) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001Func007C returns boolean
-    if not (GetSpellAbilityId() == 0x4130354A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303232) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Cast_Func005Func002C returns boolean
-    if GetSpellAbilityId() == 0x41303139 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303456 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Cast_Func005C returns boolean
-    if not Trig_Creep_Skills_Cast_Func005Func002C() then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(11) and GetUnitTypeId(GetTriggerUnit()) != 0x68303039 and GetUnitTypeId(GetTriggerUnit()) != 0x6E303053 and GetUnitTypeId(GetTriggerUnit()) != 0x68303134
 endfunction
 function Trig_Creep_Skills_Cast_Actions
     udg_Combat = true
     StartTimerBJ(udg_CO_CombatTimer, false, 6.50)
     EnableTrigger(gg_trg_Combo_Ability_Use)
-    if Trig_Creep_Skills_Cast_Func005C() then
+    if GetSpellAbilityId() == 0x41303139 or GetSpellAbilityId() == 0x41303456 then
         RemoveLocation(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
         udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())] = GetUnitLoc(GetSpellTargetUnit())
         DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
         AddSpecialEffectTargetUnitBJ("hand right", GetTriggerUnit(), "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
         udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = GetLastCreatedEffectBJ()
     else
-        if Trig_Creep_Skills_Cast_Func005Func001C() then
+        if GetSpellAbilityId() == 0x41303232 then
             RemoveLocation(udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())])
             udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())] = GetUnitLoc(GetSpellTargetUnit())
             DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
             AddSpecialEffectTargetUnitBJ("hand right", GetTriggerUnit(), "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
             udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = GetLastCreatedEffectBJ()
         else
-            if Trig_Creep_Skills_Cast_Func005Func001Func007C() then
+            if GetSpellAbilityId() == 0x4130354A then
                 IssueImmediateOrderBJ(GetTriggerUnit(), "whirlwind")
                 IssueTargetOrderBJ(GetTriggerUnit(), "smart", udg_Arct)
             else
-                if Trig_Creep_Skills_Cast_Func005Func001Func007Func001C() then
+                if GetSpellAbilityId() == 0x41303639 then
                     udg_Point = GetUnitLoc(GetTriggerUnit())
                     udg_Point2 = PolarProjectionBJ(udg_Point, 350.00, GetRandomDirectionDeg())
-                    if Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func003C() then
+                    if GetTerrainTypeBJ(udg_Point2) != 0x4972626B and GetTerrainTypeBJ(udg_Point2) != 0x58626C6D and GetTerrainTypeBJ(udg_Point2) != 0x56737470 then
                         SetUnitPositionLoc(GetTriggerUnit(), udg_Point2)
                         AddSpecialEffectLocBJ(udg_Point2, "Abilities\\Spells\\NightElf\\Blink\\BlinkCaster.mdl")
                         DestroyEffectBJ(GetLastCreatedEffectBJ())
-                        if Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func003Func006C() then
+                        if GetUnitTypeId(GetTriggerUnit()) == 0x6E30305A then
                             CreateNUnitsAtLoc(1, 0x6830314B, Player(11), udg_Point, bj_UNIT_FACING)
                         else
                             CreateNUnitsAtLoc(1, 0x6830314C, Player(11), udg_Point, bj_UNIT_FACING)
@@ -14688,18 +9425,18 @@ function Trig_Creep_Skills_Cast_Actions
                     RemoveLocation(udg_Point)
                     RemoveLocation(udg_Point2)
                 else
-                    if Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007C() then
+                    if GetSpellAbilityId() == 0x41303231 then
                         GroupAddUnitSimple(GetTriggerUnit(), udg_FallenGroup)
                         EnableTrigger(gg_trg_Creep_Fallen_Spawn)
                     else
-                        if Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007Func001C() then
+                        if GetSpellAbilityId() == 0x41303551 then
                             udg_CO_Point = GetUnitLoc(GetSpellAbilityUnit())
                             udg_CO_Point2 = PolarProjectionBJ(udg_CO_Point, 70.00, GetRandomDirectionDeg())
                             CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 3)], Player(11), udg_CO_Point2, bj_UNIT_FACING)
                             UnitAddAbilityBJ(0x41303345, GetLastCreatedUnit())
                             RemoveLocation(udg_CO_Point)
                             RemoveLocation(udg_CO_Point2)
-                            if Trig_Creep_Skills_Cast_Func005Func001Func007Func001Func007Func001Func007C() then
+                            if GetUnitTypeId(GetTriggerUnit()) == 0x6E303054 then
                                 SetUnitManaBJ(GetTriggerUnit(), GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) + 15.00)
                             endif
                         endif
@@ -14721,112 +9458,13 @@ function InitTrig_Creep_Skills_Cast
     TriggerAddAction(gg_trg_Creep_Skills_Cast, function Trig_Creep_Skills_Cast_Actions)
 endfunction
 function Trig_Creep_Skills_Conditions returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func005Func001C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303035 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E30304A then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func005Func002Func001Func001C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E30304E then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x4E303133 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func005Func002Func001Func002C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303041) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func005Func002Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func005Func002Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func005Func002C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303033) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func005C returns boolean
-    if not Trig_Creep_Skills_Func003Func005Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func008Func004Func004Func001C returns boolean
-    if not (udg_CreepSpellType == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func008Func004Func004C returns boolean
-    if not (udg_CreepSpellType == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func008Func004C returns boolean
-    if not (udg_CreepSpellType == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func008C returns boolean
-    if not (udg_CreepSpellType == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func010Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func010Func001Func002C returns boolean
-    if not (udg_CreepSpellType == 4) then
-        return false
-    endif
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func010Func001Func005C returns boolean
-    if not (udg_CreepSpellType == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func010Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func010Func001Func001C() then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(11)
 endfunction
 function Trig_Creep_Skills_Func003Func010A
-    if Trig_Creep_Skills_Func003Func010Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         udg_AbilityPower = 40.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
-        if Trig_Creep_Skills_Func003Func010Func001Func005C() then
+        if udg_CreepSpellType == 3 then
             udg_Point = GetUnitLoc(GetEnumUnit())
             CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
             UnitAddAbilityBJ(0x41303143, GetLastCreatedUnit())
@@ -14835,128 +9473,26 @@ function Trig_Creep_Skills_Func003Func010A
             RemoveLocation(udg_Point)
         endif
     else
-        if Trig_Creep_Skills_Func003Func010Func001Func002C() then
+        if udg_CreepSpellType == 4 and GetOwningPlayer(GetEnumUnit()) == Player(11) then
             udg_AbilityPower = 50.00 * I2R(udg_Difficulty)
             SetUnitLifeBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_LIFE, GetEnumUnit()) + udg_AbilityPower)
         endif
     endif
 endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001Func002Func003C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 73) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001Func002C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 72) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001C returns boolean
-    if not (GetUnitUserData(GetTriggerUnit()) == 71) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003A
-    if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         udg_AbilityPower = 50.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
     endif
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303641) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007Func001Func001C() then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007A
-    if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         udg_AbilityPower = 50.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
     endif
 endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002C returns boolean
-    if not (GetSpellAbilityId() == 0x41303356) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303541) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func002C returns boolean
-    if GetSpellAbilityId() == 0x4130354C then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303546 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001Func011C returns boolean
-    if not (GetSpellAbilityId() == 0x41303546) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func001Func001Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func006Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func001Func006Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func001Func006Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Skills_Func003Func012Func001Func006A
-    if Trig_Creep_Skills_Func003Func012Func001Func006Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         udg_AbilityPower = 60.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
         CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())], bj_UNIT_FACING)
@@ -14965,79 +9501,22 @@ function Trig_Creep_Skills_Func003Func012Func001Func006A
         IssueImmediateOrderBJ(GetLastCreatedUnit(), "roar")
     endif
 endfunction
-function Trig_Creep_Skills_Func003Func012Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x41303456) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func004Func001C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303030 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303052 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func004Func007C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(0)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func004C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func006Func001Func004Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func005Func007C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303050 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x4E303132 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001Func005C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func006Func001Func005Func007C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003Func012Func006Func001C returns boolean
-    if not Trig_Creep_Skills_Func003Func012Func006Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Skills_Func003Func012Func006A
-    if Trig_Creep_Skills_Func003Func012Func006Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         udg_AbilityPower = 60.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
-        if Trig_Creep_Skills_Func003Func012Func006Func001Func004C() then
+        if GetUnitTypeId(GetTriggerUnit()) == 0x6E303030 or GetUnitTypeId(GetTriggerUnit()) == 0x6E303052 then
             udg_Point = GetUnitLoc(GetEnumUnit())
             CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
             UnitAddAbilityBJ(0x41303230, GetLastCreatedUnit())
             UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
             IssueTargetOrderBJ(GetLastCreatedUnit(), "firebolt", GetEnumUnit())
-            if Trig_Creep_Skills_Func003Func012Func006Func001Func004Func007C() then
+            if GetOwningPlayer(GetEnumUnit()) == Player(0) then
                 CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 1.50, "ReplaceableTextures\\CameraMasks\\HazeAndFogFilter_Mask.blp", 0.00, 70.00, 100.00, 0.00)
             endif
             RemoveLocation(udg_Point)
         endif
-        if Trig_Creep_Skills_Func003Func012Func006Func001Func005C() then
+        if GetUnitTypeId(GetTriggerUnit()) == 0x6E303050 or GetUnitTypeId(GetTriggerUnit()) == 0x4E303132 then
             udg_Point = GetUnitLoc(udg_Arct)
             CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
             RemoveLocation(udg_Point)
@@ -15047,38 +9526,26 @@ function Trig_Creep_Skills_Func003Func012Func006A
         endif
     endif
 endfunction
-function Trig_Creep_Skills_Func003Func012C returns boolean
-    if not (GetSpellAbilityId() == 0x41303232) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Skills_Func003C returns boolean
-    if not (GetSpellAbilityId() == 0x41303139) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Skills_Actions
     DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
-    if Trig_Creep_Skills_Func003C() then
+    if GetSpellAbilityId() == 0x41303139 then
         udg_Point = GetUnitLoc(GetTriggerUnit())
         CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
         RemoveLocation(udg_Point)
         UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-        if Trig_Creep_Skills_Func003Func005C() then
+        if GetUnitTypeId(GetTriggerUnit()) == 0x6E303035 or GetUnitTypeId(GetTriggerUnit()) == 0x6E30304A then
             UnitAddAbilityBJ(0x41303355, GetLastCreatedUnit())
             udg_CreepSpellType = 1
         else
-            if Trig_Creep_Skills_Func003Func005Func002C() then
+            if GetUnitTypeId(GetTriggerUnit()) == 0x6E303033 then
                 UnitAddAbilityBJ(0x4130334E, GetLastCreatedUnit())
                 udg_CreepSpellType = 2
             else
-                if Trig_Creep_Skills_Func003Func005Func002Func001C() then
+                if GetUnitTypeId(GetTriggerUnit()) == 0x6E30304E or GetUnitTypeId(GetTriggerUnit()) == 0x4E303133 then
                     UnitAddAbilityBJ(0x41303142, GetLastCreatedUnit())
                     udg_CreepSpellType = 3
                 else
-                    if Trig_Creep_Skills_Func003Func005Func002Func001Func002C() then
+                    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303041 then
                         UnitAddAbilityBJ(0x41303545, GetLastCreatedUnit())
                         udg_CreepSpellType = 4
                     endif
@@ -15087,19 +9554,19 @@ function Trig_Creep_Skills_Actions
         endif
         IssuePointOrderLocBJ(GetLastCreatedUnit(), "clusterrockets", udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
         TriggerSleepAction(0.70)
-        if Trig_Creep_Skills_Func003Func008C() then
+        if udg_CreepSpellType == 3 then
             udg_UnitGroup = GetUnitsInRangeOfLocAll(140.00, udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
         else
             udg_UnitGroup = GetUnitsInRangeOfLocAll(250.00, udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
-            if Trig_Creep_Skills_Func003Func008Func004C() then
+            if udg_CreepSpellType == 4 then
                 AddSpecialEffectLocBJ(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())], "Abilities\\Spells\\Human\\HolyBolt\\HolyBoltSpecialArt.mdl")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
             else
-                if Trig_Creep_Skills_Func003Func008Func004Func004C() then
+                if udg_CreepSpellType == 2 then
                     AddSpecialEffectLocBJ(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())], "war3mapImported\\ShadowAssault.mdx")
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
                 else
-                    if Trig_Creep_Skills_Func003Func008Func004Func004Func001C() then
+                    if udg_CreepSpellType == 1 then
                         SetTerrainTypeBJ(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())], 0x43706F73, -1, 1, 0)
                     endif
                 endif
@@ -15109,7 +9576,7 @@ function Trig_Creep_Skills_Actions
         ForGroupBJ(udg_UnitGroup, function Trig_Creep_Skills_Func003Func010A)
         DestroyGroup(udg_UnitGroup)
     else
-        if Trig_Creep_Skills_Func003Func012C() then
+        if GetSpellAbilityId() == 0x41303232 then
             udg_UnitGroup = GetUnitsInRangeOfLocAll(150.00, udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())])
             AddSpecialEffectLocBJ(udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())], "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
             DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -15117,7 +9584,7 @@ function Trig_Creep_Skills_Actions
             ForGroupBJ(udg_UnitGroup, function Trig_Creep_Skills_Func003Func012Func006A)
             DestroyGroup(udg_UnitGroup)
         else
-            if Trig_Creep_Skills_Func003Func012Func001C() then
+            if GetSpellAbilityId() == 0x41303456 then
                 udg_UnitGroup = GetUnitsInRangeOfLocAll(120.00, udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
                 AddSpecialEffectLocBJ(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())], "Abilities\\Spells\\Orc\\FeralSpirit\\feralspirittarget.mdl")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -15125,7 +9592,7 @@ function Trig_Creep_Skills_Actions
                 ForGroupBJ(udg_UnitGroup, function Trig_Creep_Skills_Func003Func012Func001Func006A)
                 RemoveLocation(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
             else
-                if Trig_Creep_Skills_Func003Func012Func001Func001C() then
+                if GetSpellAbilityId() == 0x4130354C or GetSpellAbilityId() == 0x41303546 then
                     udg_Point = GetUnitLoc(GetTriggerUnit())
                     CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
                     UnitAddAbilityBJ(0x4130354B, GetLastCreatedUnit())
@@ -15134,30 +9601,30 @@ function Trig_Creep_Skills_Actions
                     IssuePointOrderLocBJ(GetLastCreatedUnit(), "carrionswarm", udg_Point2)
                     RemoveLocation(udg_Point)
                     RemoveLocation(udg_Point2)
-                    if Trig_Creep_Skills_Func003Func012Func001Func001Func011C() then
+                    if GetSpellAbilityId() == 0x41303546 then
                         udg_BL_Idol = true
                     else
                         udg_BL_Idol = false
                     endif
                 else
-                    if Trig_Creep_Skills_Func003Func012Func001Func001Func001C() then
-                        if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001C() then
+                    if GetSpellAbilityId() == 0x41303541 then
+                        if GetUnitUserData(GetTriggerUnit()) == 71 then
                             SetUnitUserData(GetTriggerUnit(), 72)
                             UnitAddAbilityBJ(0x41303535, GetTriggerUnit())
                         else
-                            if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001Func002C() then
+                            if GetUnitUserData(GetTriggerUnit()) == 72 then
                                 SetUnitUserData(GetTriggerUnit(), 73)
                                 UnitRemoveAbilityBJ(0x41303535, GetTriggerUnit())
                                 UnitAddAbilityBJ(0x41303536, GetTriggerUnit())
                             else
-                                if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func001Func002Func003C() then
+                                if GetUnitUserData(GetTriggerUnit()) == 73 then
                                     UnitRemoveAbilityBJ(0x41303536, GetTriggerUnit())
                                     UnitAddAbilityBJ(0x41303539, GetTriggerUnit())
                                 endif
                             endif
                         endif
                     else
-                        if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002C() then
+                        if GetSpellAbilityId() == 0x41303356 then
                             udg_Point = GetUnitLoc(GetTriggerUnit())
                             SetTerrainTypeBJ(udg_Point, 0x43706F73, -1, 2, 0)
                             AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Blight Missile.mdx")
@@ -15166,7 +9633,7 @@ function Trig_Creep_Skills_Actions
                             ForGroupBJ(udg_UnitGroup, function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func007A)
                             RemoveLocation(udg_Point)
                         else
-                            if Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001C() then
+                            if GetSpellAbilityId() == 0x41303641 then
                                 udg_Point = GetUnitLoc(GetTriggerUnit())
                                 udg_UnitGroup = GetUnitsInRangeOfLocAll(150.00, udg_Point)
                                 ForGroupBJ(udg_UnitGroup, function Trig_Creep_Skills_Func003Func012Func001Func001Func001Func002Func001Func003A)
@@ -15185,44 +9652,11 @@ function InitTrig_Creep_Skills
     TriggerAddCondition(gg_trg_Creep_Skills, Condition(function Trig_Creep_Skills_Conditions))
     TriggerAddAction(gg_trg_Creep_Skills, function Trig_Creep_Skills_Actions)
 endfunction
-function Trig_Creep_Attacked_Func001Func001Func001C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x6E30305A then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x4E303133 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Attacked_Func001Func001C returns boolean
-    if not Trig_Creep_Attacked_Func001Func001Func001C() then
-        return false
-    endif
-    if not (GetRandomInt(1, 3) == 1) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) > 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Attacked_Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x6E303055) then
-        return false
-    endif
-    if not (GetRandomInt(1, 5) == 1) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) > 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Attacked_Actions
-    if Trig_Creep_Attacked_Func001C() then
+    if GetUnitTypeId(GetTriggerUnit()) == 0x6E303055 and GetRandomInt(1, 5) == 1 and GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) > 0.00 then
         IssueImmediateOrderBJ(GetTriggerUnit(), "tranquility")
     else
-        if Trig_Creep_Attacked_Func001Func001C() then
+        if GetUnitTypeId(GetTriggerUnit()) == 0x6E30305A or GetUnitTypeId(GetTriggerUnit()) == 0x4E303133 and GetRandomInt(1, 3) == 1 and GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) > 0.00 then
             IssueTargetOrderBJ(GetTriggerUnit(), "heal", GetTriggerUnit())
         endif
     endif
@@ -15232,33 +9666,12 @@ function InitTrig_Creep_Attacked
     TriggerRegisterPlayerUnitEventSimple(gg_trg_Creep_Attacked, Player(11), EVENT_PLAYER_UNIT_ATTACKED)
     TriggerAddAction(gg_trg_Creep_Attacked, function Trig_Creep_Attacked_Actions)
 endfunction
-function Trig_Creep_Attacking_Func001Func004C returns boolean
-    if not (GetUnitTypeId(GetAttacker()) == 0x6E303047) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Creep_Attacking_Func001Func010C returns boolean
-    if GetUnitTypeId(GetAttacker()) == 0x6E303056 then
-        return true
-    endif
-    if GetUnitTypeId(GetAttacker()) == 0x6E303047 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Creep_Attacking_Func001C returns boolean
-    if not Trig_Creep_Attacking_Func001Func010C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Attacking_Actions
-    if Trig_Creep_Attacking_Func001C() then
+    if GetUnitTypeId(GetAttacker()) == 0x6E303056 or GetUnitTypeId(GetAttacker()) == 0x6E303047 then
         udg_Point = GetUnitLoc(udg_Arct)
         udg_Point2 = GetUnitLoc(GetAttacker())
         CreateNUnitsAtLoc(1, 0x68303134, Player(11), udg_Point2, bj_UNIT_FACING)
-        if Trig_Creep_Attacking_Func001Func004C() then
+        if GetUnitTypeId(GetAttacker()) == 0x6E303047 then
             SetUnitUserData(GetLastCreatedUnit(), 22)
         endif
         UnitAddAbilityBJ(0x4130354B, GetLastCreatedUnit())
@@ -15274,10 +9687,7 @@ function InitTrig_Creep_Attacking
     TriggerAddAction(gg_trg_Creep_Attacking, function Trig_Creep_Attacking_Actions)
 endfunction
 function Trig_Creep_Fallen_End_Cast_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303231) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303231
 endfunction
 function Trig_Creep_Fallen_End_Cast_Actions
     GroupRemoveUnitSimple(GetTriggerUnit(), udg_FallenGroup)
@@ -15300,15 +9710,9 @@ function Trig_Creep_Fallen_Spawn_Func001A
     IssuePointOrderLocBJ(GetLastCreatedUnit(), "carrionswarm", udg_Point)
     RemoveLocation(udg_Point)
 endfunction
-function Trig_Creep_Fallen_Spawn_Func002C returns boolean
-    if not (CountUnitsInGroup(udg_FallenGroup) == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Creep_Fallen_Spawn_Actions
     ForGroupBJ(udg_FallenGroup, function Trig_Creep_Fallen_Spawn_Func001A)
-    if Trig_Creep_Fallen_Spawn_Func002C() then
+    if CountUnitsInGroup(udg_FallenGroup) == 0 then
         DisableTrigger(GetTriggeringTrigger())
     endif
 endfunction
@@ -15318,32 +9722,11 @@ function InitTrig_Creep_Fallen_Spawn
     TriggerRegisterTimerEventPeriodic(gg_trg_Creep_Fallen_Spawn, 0.50)
     TriggerAddAction(gg_trg_Creep_Fallen_Spawn, function Trig_Creep_Fallen_Spawn_Actions)
 endfunction
-function Trig_Izurods_Damage_Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_LIFE, GetTriggerUnit()) <= I2R(udg_RandomNumber)) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) == 70) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Izurods_Damage_Func001C returns boolean
-    if not (GetUnitTypeId(udg_DamageEventTarget) == 0x6E30304F) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Izurods_Damage_Func002C returns boolean
-    if not UnitHasBuffBJ(GetTriggerUnit(), 0x42486162) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Izurods_Damage_Actions
-    if Trig_Izurods_Damage_Func001C() then
+    if GetUnitTypeId(udg_DamageEventTarget) == 0x6E30304F then
         udg_RandomNumber = R2I(GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetTriggerUnit())) * 85
         udg_RandomNumber = udg_RandomNumber / 100
-        if Trig_Izurods_Damage_Func001Func003C() then
+        if GetUnitStateSwap(UNIT_STATE_LIFE, GetTriggerUnit()) <= I2R(udg_RandomNumber) and GetUnitUserData(GetTriggerUnit()) == 70 then
             SetUnitUserData(GetTriggerUnit(), 71)
             UnitRemoveBuffBJ(0x42303045, GetTriggerUnit())
             ResetUnitAnimation(GetTriggerUnit())
@@ -15351,7 +9734,7 @@ function Trig_Izurods_Damage_Actions
             DestroyEffectBJ(GetLastCreatedEffectBJ())
         endif
     endif
-    if Trig_Izurods_Damage_Func002C() then
+    if UnitHasBuffBJ(GetTriggerUnit(), 0x42486162) then
         SetUnitManaBJ(GetTriggerUnit(), GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) + 10.00)
     endif
 endfunction
@@ -15361,64 +9744,10 @@ function InitTrig_Izurods_Damage
     TriggerAddAction(gg_trg_Izurods_Damage, function Trig_Izurods_Damage_Actions)
 endfunction
 function Trig_Flying_Missile_Setings_Conditions returns boolean
-    if not (0x4130354B == GetSpellAbilityId()) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func003C returns boolean
-    if not (udg_BL_Skip == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019Func001Func001Func001Func009Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303149) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019Func001Func001Func001Func009C returns boolean
-    if not udg_BL_Idol then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019Func001Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303039) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) == 33) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019Func001Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303134) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) == 22) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303134) then
-        return false
-    endif
-    if not (GetUnitUserData(GetTriggerUnit()) != 22) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Setings_Func019C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303133) then
-        return false
-    endif
-    return true
+    return 0x4130354B == GetSpellAbilityId()
 endfunction
 function Trig_Flying_Missile_Setings_Actions
-    if Trig_Flying_Missile_Setings_Func003C() then
+    if udg_BL_Skip == 0 then
         EnableTrigger(gg_trg_Flying_Missile_Loop)
     endif
     udg_BL_Skip = udg_BL_Skip + 1
@@ -15435,28 +9764,28 @@ function Trig_Flying_Missile_Setings_Actions
     CreateNUnitsAtLoc(1, 0x6E303053, GetOwningPlayer(udg_BL_Hero[udg_BL_Times]), udg_BL_Point[0], udg_BL_Angle[udg_BL_Times])
     udg_BL_Missile[udg_BL_Times] = GetLastCreatedUnit()
     SetUnitFlyHeightBJ(udg_BL_Missile[udg_BL_Times], 30.00, 0.00)
-    if Trig_Flying_Missile_Setings_Func019C() then
+    if GetUnitTypeId(GetTriggerUnit()) == 0x68303133 then
         udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl")
         udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
         udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
     else
-        if Trig_Flying_Missile_Setings_Func019Func001C() then
+        if GetUnitTypeId(GetTriggerUnit()) == 0x68303134 and GetUnitUserData(GetTriggerUnit()) != 22 then
             udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl")
             udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl")
             udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
         else
-            if Trig_Flying_Missile_Setings_Func019Func001Func001C() then
+            if GetUnitTypeId(GetTriggerUnit()) == 0x68303134 and GetUnitUserData(GetTriggerUnit()) == 22 then
                 udg_BL_Dmg[udg_BL_Times] = 120.00 * I2R(udg_Difficulty)
                 AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\GreenDragonMissile\\GreenDragonMissile.mdl")
                 udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
                 AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl")
                 udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
             else
-                if Trig_Flying_Missile_Setings_Func019Func001Func001Func001C() then
+                if GetUnitTypeId(GetTriggerUnit()) == 0x68303039 and GetUnitUserData(GetTriggerUnit()) == 33 then
                     udg_BL_Dmg[udg_BL_Times] = 200.00 * I2R(udg_Difficulty)
                     AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "war3mapImported\\Black Missile.mdx")
                     udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
@@ -15464,14 +9793,14 @@ function Trig_Flying_Missile_Setings_Actions
                     udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
                     udg_BL_Speed[udg_BL_Times] = 14.00 + I2R(udg_Difficulty)
                 else
-                    if Trig_Flying_Missile_Setings_Func019Func001Func001Func001Func009C() then
+                    if udg_BL_Idol then
                         udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
                         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AncestralGuardianMissile\\AncestralGuardianMissile.mdl")
                         udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
                         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
                         udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
                     else
-                        if Trig_Flying_Missile_Setings_Func019Func001Func001Func001Func009Func001C() then
+                        if GetUnitTypeId(GetTriggerUnit()) == 0x68303149 then
                             udg_BL_Dmg[udg_BL_Times] = I2R(udg_CO_Power) * 3.00
                             udg_BL_Dmg[udg_BL_Times] = udg_BL_Dmg[udg_BL_Times] + I2R(udg_CO_Combo)
                             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\PriestMissile\\PriestMissile.mdl")
@@ -15509,41 +9838,17 @@ function Trig_Flying_Missile_Loop_Func002Func001Func006Func003A
     UnitDamageTargetBJ(udg_BL_Hero[udg_BL], GetEnumUnit(), udg_BL_Dmg[udg_BL], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
     udg_BL_Distance[udg_BL] = 0.00
 endfunction
-function Trig_Flying_Missile_Loop_Func002Func001Func006C returns boolean
-    if not (CountUnitsInGroup(udg_BL_Group) > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Loop_Func002Func001Func010Func006C returns boolean
-    if not (udg_BL_Skip == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Loop_Func002Func001Func010C returns boolean
-    if not (udg_BL_Distance[udg_BL] <= 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Flying_Missile_Loop_Func002Func001C returns boolean
-    if not udg_BL_Off[udg_BL] then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Flying_Missile_Loop_Actions
     udg_BL = 1
     loop
         exitwhen udg_BL > udg_BL_Times
-        if Trig_Flying_Missile_Loop_Func002Func001C() then
+        if udg_BL_Off[udg_BL] then
             udg_BL_Point[2] = GetUnitLoc(udg_BL_Missile[udg_BL])
             udg_BL_Point[3] = PolarProjectionBJ(udg_BL_Point[2], udg_BL_Speed[udg_BL], udg_BL_Angle[udg_BL])
             SetUnitPositionLoc(udg_BL_Missile[udg_BL], udg_BL_Point[3])
             udg_BL_Distance[udg_BL] = udg_BL_Distance[udg_BL] - udg_BL_Speed[udg_BL]
             udg_BL_Group = GetUnitsInRangeOfLocMatching(udg_BL_Collision[udg_BL], udg_BL_Point[3], Condition(function Trig_Flying_Missile_Loop_Func002Func001Func005002003))
-            if Trig_Flying_Missile_Loop_Func002Func001Func006C() then
+            if CountUnitsInGroup(udg_BL_Group) > 0 then
                 DestroyGroup(udg_BL_Group)
                 udg_BL_Group = GetUnitsInRangeOfLocMatching(udg_BL_AoE[udg_BL], udg_BL_Point[3], Condition(function Trig_Flying_Missile_Loop_Func002Func001Func006Func002002003))
                 ForGroupBJ(udg_BL_Group, function Trig_Flying_Missile_Loop_Func002Func001Func006Func003A)
@@ -15551,13 +9856,13 @@ function Trig_Flying_Missile_Loop_Actions
             RemoveLocation(udg_BL_Point[2])
             RemoveLocation(udg_BL_Point[3])
             DestroyGroup(udg_BL_Group)
-            if Trig_Flying_Missile_Loop_Func002Func001Func010C() then
+            if udg_BL_Distance[udg_BL] <= 0.00 then
                 DestroyEffectBJ(udg_BL_Effect1[udg_BL])
                 DestroyEffectBJ(udg_BL_Effect2[udg_BL])
                 KillUnit(udg_BL_Missile[udg_BL])
                 udg_BL_Skip = udg_BL_Skip - 1
                 udg_BL_Off[udg_BL] = false
-                if Trig_Flying_Missile_Loop_Func002Func001Func010Func006C() then
+                if udg_BL_Skip == 0 then
                     udg_BL_Times = 0
                     DisableTrigger(GetTriggeringTrigger())
                 endif
@@ -15572,61 +9877,25 @@ function InitTrig_Flying_Missile_Loop
     TriggerRegisterTimerEventPeriodic(gg_trg_Flying_Missile_Loop, 0.03)
     TriggerAddAction(gg_trg_Flying_Missile_Loop, function Trig_Flying_Missile_Loop_Actions)
 endfunction
-function Trig_Boss_Creep_Spawn_Func003Func001Func001Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Creep_Spawn_Func003Func001Func001C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Creep_Spawn_Func003Func001C returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Creep_Spawn_Func003Func002Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Creep_Spawn_Func003Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Creep_Spawn_Func003C returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E30304C) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_Creep_Spawn_Actions
     udg_RandomNumber = GetRandomInt(1, 3)
     udg_CustomValues = udg_CustomValues + 1
-    if Trig_Boss_Creep_Spawn_Func003C() then
-        if Trig_Boss_Creep_Spawn_Func003Func002C() then
+    if GetUnitTypeId(udg_EM_BossUnit) == 0x6E30304C then
+        if udg_RandomNumber == 1 then
             udg_CO_Point = GetRectCenter(gg_rct_Boss_Creep_Spawn_1)
         else
-            if Trig_Boss_Creep_Spawn_Func003Func002Func002C() then
+            if udg_RandomNumber == 2 then
                 udg_CO_Point = GetRectCenter(gg_rct_Boss_Creep_Spawn_2)
             else
                 udg_CO_Point = GetRectCenter(gg_rct_Boss_Creep_Spawn_3)
             endif
         endif
     else
-        if Trig_Boss_Creep_Spawn_Func003Func001C() then
-            if Trig_Boss_Creep_Spawn_Func003Func001Func001C() then
+        if GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047 then
+            if udg_RandomNumber == 1 then
                 udg_CO_Point = GetRectCenter(gg_rct_Boss_2_Spawn)
             else
-                if Trig_Boss_Creep_Spawn_Func003Func001Func001Func002C() then
+                if udg_RandomNumber == 2 then
                     udg_CO_Point = GetRectCenter(gg_rct_Boss_2_Spawn_2)
                 else
                     udg_CO_Point = GetRectCenter(gg_rct_Boss_2_Spawn_3)
@@ -15646,36 +9915,6 @@ function InitTrig_Boss_Creep_Spawn
     TriggerRegisterTimerEventPeriodic(gg_trg_Boss_Creep_Spawn, 6.00)
     TriggerAddAction(gg_trg_Boss_Creep_Spawn, function Trig_Boss_Creep_Spawn_Actions)
 endfunction
-function Trig_Boss_Kill_Check_Func008Func001Func001C returns boolean
-    if not (not udg_EM_Boss[3]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Kill_Check_Func008Func001Func002C returns boolean
-    if not (not udg_EM_Boss[2]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Kill_Check_Func008Func001C returns boolean
-    if not (udg_EM_BossLevel == gg_unit_h00K_0123) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Kill_Check_Func008Func002C returns boolean
-    if not (not udg_EM_Boss[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Kill_Check_Func008C returns boolean
-    if not (udg_EM_BossLevel == gg_unit_h00K_0105) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_Kill_Check_Actions
     udg_QG_Count[5] = udg_QG_Count[5] + 1
     ConditionalTriggerExecute(gg_trg_QG_Change_Text)
@@ -15692,21 +9931,21 @@ function Trig_Boss_Kill_Check_Actions
         RemoveLocation(udg_Point)
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    if Trig_Boss_Kill_Check_Func008C() then
-        if Trig_Boss_Kill_Check_Func008Func002C() then
+    if udg_EM_BossLevel == gg_unit_h00K_0105 then
+        if not udg_EM_Boss[1] then
             udg_EM_Generate = 2
             udg_EM_Boss[1] = true
             ConditionalTriggerExecute(gg_trg_Map_Generate)
         endif
     else
-        if Trig_Boss_Kill_Check_Func008Func001C() then
-            if Trig_Boss_Kill_Check_Func008Func001Func002C() then
+        if udg_EM_BossLevel == gg_unit_h00K_0123 then
+            if not udg_EM_Boss[2] then
                 udg_EM_Generate = 3
                 udg_EM_Boss[2] = true
                 ConditionalTriggerExecute(gg_trg_Map_Generate)
             endif
         else
-            if Trig_Boss_Kill_Check_Func008Func001Func001C() then
+            if not udg_EM_Boss[3] then
                 udg_EM_Boss[3] = true
             endif
         endif
@@ -15764,34 +10003,10 @@ function InitTrig_Boss_Units_Remove
     TriggerAddAction(gg_trg_Boss_Units_Remove, function Trig_Boss_Units_Remove_Actions)
 endfunction
 function Trig_Boss_Casts_Conditions returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Casts_Func001Func001C returns boolean
-    if GetSpellAbilityId() == 0x41303053 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303130 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Boss_Casts_Func001Func002C returns boolean
-    if not (GetSpellAbilityId() == 0x4130354F) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Casts_Func001C returns boolean
-    if not Trig_Boss_Casts_Func001Func001C() then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(11)
 endfunction
 function Trig_Boss_Casts_Actions
-    if Trig_Boss_Casts_Func001C() then
+    if GetSpellAbilityId() == 0x41303053 or GetSpellAbilityId() == 0x41303130 then
         udg_Boss_Ability_Point = GetUnitLoc(GetSpellTargetUnit())
         CreateTextTagUnitBJ("TRIGSTR_6055", GetTriggerUnit(), 0, 12.00, 100.00, 0.00, 0.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 30.00, 90.00)
@@ -15799,7 +10014,7 @@ function Trig_Boss_Casts_Actions
         SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.00)
         SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.00)
     else
-        if Trig_Boss_Casts_Func001Func002C() then
+        if GetSpellAbilityId() == 0x4130354F then
             SetUnitLifeBJ(GetTriggerUnit(), GetUnitStateSwap(UNIT_STATE_LIFE, GetTriggerUnit()) + GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetSpellTargetUnit()))
         endif
     endif
@@ -15811,117 +10026,30 @@ function InitTrig_Boss_Casts
     TriggerAddAction(gg_trg_Boss_Casts, function Trig_Boss_Casts_Actions)
 endfunction
 function Trig_Boss_I_Throw_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303053) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func007Func002Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func007Func002Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func007Func002Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func007Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func007C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func008Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303053
 endfunction
 function Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func008A
-    if Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func008Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         IssueTargetOrderBJ(GetLastCreatedUnit(), "bloodlust", GetEnumUnit())
     endif
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func013Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(0)) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func013A
-    if Trig_Boss_I_Throw_Func010Func001Func001Func001Func001Func013Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
         IssueTargetOrderBJ(GetLastCreatedUnit(), "bloodlust", GetEnumUnit())
     endif
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Boss_I_Throw_Func010Func001Func001Func005A
     UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), 80.00 * I2R(udg_Difficulty), ATTACK_TYPE_NORMAL, DAMAGE_TYPE_NORMAL)
 endfunction
-function Trig_Boss_I_Throw_Func010Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func009Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_I_Throw_Func010Func001Func009A
-    if Trig_Boss_I_Throw_Func010Func001Func009Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         IssueTargetOrderBJ(GetLastCreatedUnit(), "rejuvination", GetEnumUnit())
     endif
-endfunction
-function Trig_Boss_I_Throw_Func010Func001Func014Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(0)) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Boss_I_Throw_Func010Func001Func014A
-    if Trig_Boss_I_Throw_Func010Func001Func014Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
         IssueTargetOrderBJ(GetLastCreatedUnit(), "rejuvination", GetEnumUnit())
     endif
-endfunction
-function Trig_Boss_I_Throw_Func010Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_I_Throw_Func010C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Boss_I_Throw_Actions
     udg_Point = GetUnitLoc(GetTriggerUnit())
@@ -15930,18 +10058,18 @@ function Trig_Boss_I_Throw_Actions
     SetUnitAbilityLevelSwapped(0x4130305A, GetLastCreatedUnit(), 1)
     UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
     IssuePointOrderLocBJ(GetLastCreatedUnit(), "clusterrockets", udg_Boss_Ability_Point)
-    if Trig_Boss_I_Throw_Func007C() then
+    if GetRandomInt(1, 2) == 1 then
         udg_RandomNumber = GetRandomInt(1, 5)
-        if Trig_Boss_I_Throw_Func007Func002C() then
+        if udg_RandomNumber == 1 then
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6082", gg_snd_HeroAlchemistYesAttack1, "TRIGSTR_6083", bj_TIMETYPE_ADD, 0, false)
         else
-            if Trig_Boss_I_Throw_Func007Func002Func001C() then
+            if udg_RandomNumber == 2 then
                 TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6086", gg_snd_HeroAlchemistYesAttack2, "TRIGSTR_6087", bj_TIMETYPE_ADD, 0, false)
             else
-                if Trig_Boss_I_Throw_Func007Func002Func001Func001C() then
+                if udg_RandomNumber == 3 then
                     TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6088", gg_snd_HeroAlchemistWhat4, "TRIGSTR_6089", bj_TIMETYPE_ADD, 0, false)
                 else
-                    if Trig_Boss_I_Throw_Func007Func002Func001Func001Func001C() then
+                    if udg_RandomNumber == 4 then
                         TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6090", gg_snd_GoblinZeppelinYes4, "TRIGSTR_6091", bj_TIMETYPE_ADD, 0, false)
                     else
                         TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6092", gg_snd_GoblinZeppelinYes3, "TRIGSTR_6093", bj_TIMETYPE_ADD, 0, false)
@@ -15952,12 +10080,12 @@ function Trig_Boss_I_Throw_Actions
     endif
     TriggerSleepAction(0.60)
     udg_RandomNumber = GetRandomInt(1, 5)
-    if Trig_Boss_I_Throw_Func010C() then
+    if udg_RandomNumber == 1 then
         SetTerrainTypeBJ(udg_Boss_Ability_Point, 0x43706F73, -1, 3, 0)
         AddSpecialEffectLocBJ(udg_Boss_Ability_Point, "war3mapImported\\GreatElderHydraAcidSpewV.153.mdx")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
     else
-        if Trig_Boss_I_Throw_Func010Func001C() then
+        if udg_RandomNumber == 2 then
             AddSpecialEffectLocBJ(udg_Boss_Ability_Point, "war3mapImported\\HolyAwakening.mdx")
             DestroyEffectBJ(GetLastCreatedEffectBJ())
             udg_UnitGroup = GetUnitsInRangeOfLocAll(400.00, udg_Boss_Ability_Point)
@@ -15973,20 +10101,20 @@ function Trig_Boss_I_Throw_Actions
             ForGroupBJ(udg_UnitGroup, function Trig_Boss_I_Throw_Func010Func001Func014A)
             DestroyGroup(udg_UnitGroup)
         else
-            if Trig_Boss_I_Throw_Func010Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 AddSpecialEffectLocBJ(udg_Boss_Ability_Point, "war3mapImported\\Holy_Fire_Slam.mdx")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
                 udg_UnitGroup = GetUnitsInRangeOfLocAll(350.00, udg_Boss_Ability_Point)
                 ForGroupBJ(udg_UnitGroup, function Trig_Boss_I_Throw_Func010Func001Func001Func005A)
             else
-                if Trig_Boss_I_Throw_Func010Func001Func001Func001C() then
+                if udg_RandomNumber == 4 then
                     AddSpecialEffectLocBJ(udg_Boss_Ability_Point, "war3mapImported\\Arcane Nova.mdx")
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
                     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 3)], Player(11), udg_Boss_Ability_Point, GetRandomReal(0, 360.00))
                     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(4, 6)], Player(11), udg_Boss_Ability_Point, GetRandomReal(0, 360.00))
                     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(10, 10)], Player(11), udg_Boss_Ability_Point, GetRandomReal(0, 360.00))
                 else
-                    if Trig_Boss_I_Throw_Func010Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 5 then
                         AddSpecialEffectLocBJ(udg_Boss_Ability_Point, "war3mapImported\\BloodEX-Special-2.mdx")
                         DestroyEffectBJ(GetLastCreatedEffectBJ())
                         udg_UnitGroup = GetUnitsInRangeOfLocAll(400.00, udg_Boss_Ability_Point)
@@ -16016,19 +10144,10 @@ function InitTrig_Boss_I_Throw
     TriggerAddAction(gg_trg_Boss_I_Throw, function Trig_Boss_I_Throw_Actions)
 endfunction
 function Trig_Boss_II_Throw_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303130) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_II_Throw_Func011Func001C returns boolean
-    if not (GetEnumUnit() == udg_Arct) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303130
 endfunction
 function Trig_Boss_II_Throw_Func011A
-    if Trig_Boss_II_Throw_Func011Func001C() then
+    if GetEnumUnit() == udg_Arct then
         IssueTargetOrderBJ(GetLastCreatedUnit(), "firebolt", udg_Arct)
         CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 1.50, "ReplaceableTextures\\CameraMasks\\HazeAndFogFilter_Mask.blp", 0.00, 70.00, 100.00, 0.00)
     endif
@@ -16056,13 +10175,7 @@ function InitTrig_Boss_II_Throw
     TriggerAddAction(gg_trg_Boss_II_Throw, function Trig_Boss_II_Throw_Actions)
 endfunction
 function Trig_Boss_II_Phase_2_Init_Conditions returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047) then
-        return false
-    endif
-    if not (GetUnitLifePercent(udg_EM_BossUnit) < 50.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047 and GetUnitLifePercent(udg_EM_BossUnit) < 50.00
 endfunction
 function Trig_Boss_II_Phase_2_Init_Actions
     TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6076", gg_snd_HPitLordYesAttack2, "TRIGSTR_6077", bj_TIMETYPE_ADD, 0, false)
@@ -16080,21 +10193,12 @@ function InitTrig_Boss_II_Phase_2_Init
     TriggerAddAction(gg_trg_Boss_II_Phase_2_Init, function Trig_Boss_II_Phase_2_Init_Actions)
 endfunction
 function Trig_Boss_II_Channel_Init_Conditions returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_II_Channel_Init_Func004C returns boolean
-    if not (GetRandomInt(1, 2) == 1) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(udg_EM_BossUnit) == 0x6E303047
 endfunction
 function Trig_Boss_II_Channel_Init_Actions
     EnableTrigger(gg_trg_Boss_II_Channel_Periodic)
     StartTimerBJ(udg_Boss2Timer, false, 5.00)
-    if Trig_Boss_II_Channel_Init_Func004C() then
+    if GetRandomInt(1, 2) == 1 then
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6078", gg_snd_PitLordYesAttack1, "TRIGSTR_6079", bj_TIMETYPE_ADD, 0, false)
     else
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6080", gg_snd_PitLordWhat1, "TRIGSTR_6081", bj_TIMETYPE_ADD, 0, false)
@@ -16134,25 +10238,13 @@ function InitTrig_Boss_II_Channel_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Boss_II_Channel_Timer, udg_Boss2Timer)
     TriggerAddAction(gg_trg_Boss_II_Channel_Timer, function Trig_Boss_II_Channel_Timer_Actions)
 endfunction
-function Trig_Boss_III_Creep_Spawn_Func003Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Creep_Spawn_Func003C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_III_Creep_Spawn_Actions
     udg_RandomNumber = GetRandomInt(1, 3)
     udg_CustomValues = udg_CustomValues + 1
-    if Trig_Boss_III_Creep_Spawn_Func003C() then
+    if udg_RandomNumber == 1 then
         udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Left)
     else
-        if Trig_Boss_III_Creep_Spawn_Func003Func002C() then
+        if udg_RandomNumber == 2 then
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Center)
         else
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Right)
@@ -16171,31 +10263,13 @@ function InitTrig_Boss_III_Creep_Spawn
     TriggerRegisterTimerEventPeriodic(gg_trg_Boss_III_Creep_Spawn, 6.00)
     TriggerAddAction(gg_trg_Boss_III_Creep_Spawn, function Trig_Boss_III_Creep_Spawn_Actions)
 endfunction
-function Trig_Boss_III_Portal_Spawn_Func001Func002Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Spawn_Func001Func002C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Spawn_Func001C returns boolean
-    if not (udg_Boss3PortalCounter == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_III_Portal_Spawn_Actions
-    if Trig_Boss_III_Portal_Spawn_Func001C() then
+    if udg_Boss3PortalCounter == 0 then
         udg_RandomNumber = GetRandomInt(1, 3)
-        if Trig_Boss_III_Portal_Spawn_Func001Func002C() then
+        if udg_RandomNumber == 1 then
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Left)
         else
-            if Trig_Boss_III_Portal_Spawn_Func001Func002Func002C() then
+            if udg_RandomNumber == 2 then
                 udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Center)
             else
                 udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Right)
@@ -16218,21 +10292,12 @@ function InitTrig_Boss_III_Portal_Spawn
     TriggerAddAction(gg_trg_Boss_III_Portal_Spawn, function Trig_Boss_III_Portal_Spawn_Actions)
 endfunction
 function Trig_Boss_III_Portal_Use_Conditions returns boolean
-    if not (GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303048) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Use_Func003C returns boolean
-    if not (DistanceBetweenPoints(udg_Point, udg_Point2) < 400.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetOrderTargetUnit()) == 0x6E303048
 endfunction
 function Trig_Boss_III_Portal_Use_Actions
     udg_Point = GetUnitLoc(GetTriggerUnit())
     udg_Point2 = GetUnitLoc(GetOrderTargetUnit())
-    if Trig_Boss_III_Portal_Use_Func003C() then
+    if DistanceBetweenPoints(udg_Point, udg_Point2) < 400.00 then
         udg_Boss3Portal = GetOrderTargetUnit()
         StartTimerBJ(udg_Boss3Timer, false, 2.00)
         UnitAddAbilityBJ(0x41303631, gg_unit_H000_0004)
@@ -16275,48 +10340,6 @@ function InitTrig_Boss_III_Portal_Abort
     TriggerRegisterUnitEvent(gg_trg_Boss_III_Portal_Abort, gg_unit_H000_0004, EVENT_UNIT_ISSUED_ORDER)
     TriggerAddAction(gg_trg_Boss_III_Portal_Abort, function Trig_Boss_III_Portal_Abort_Actions)
 endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001C returns boolean
-    if not (udg_RandomNumber == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Portal_Timer_Func012C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_III_Portal_Timer_Actions
     udg_Point = GetUnitLoc(udg_Boss3Portal)
     CreateNUnitsAtLoc(1, 0x4830314A, Player(1), udg_Point, bj_UNIT_FACING)
@@ -16329,25 +10352,25 @@ function Trig_Boss_III_Portal_Timer_Actions
     udg_Boss3PortalCounter = udg_Boss3PortalCounter - 1
     DestroyLightningBJ(udg_Boss3PortalEffect)
     udg_RandomNumber = GetRandomInt(1, 10)
-    if Trig_Boss_III_Portal_Timer_Func012C() then
+    if udg_RandomNumber == 1 then
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_TyrandeWarcry1, "TRIGSTR_6249", bj_TIMETYPE_ADD, 0, false)
     else
-        if Trig_Boss_III_Portal_Timer_Func012Func001C() then
+        if udg_RandomNumber == 2 then
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_TyrandePissed1, "TRIGSTR_6250", bj_TIMETYPE_ADD, 0, false)
         else
-            if Trig_Boss_III_Portal_Timer_Func012Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_TyrandePissed4, "TRIGSTR_6251", bj_TIMETYPE_ADD, 0, false)
             else
-                if Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001C() then
+                if udg_RandomNumber == 4 then
                     TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_TyrandeYes4, "TRIGSTR_6252", bj_TIMETYPE_ADD, 0, false)
                 else
-                    if Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001C() then
+                    if udg_RandomNumber == 5 then
                         TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_ArcherYesAttack4, "TRIGSTR_6253", bj_TIMETYPE_ADD, 0, false)
                     else
-                        if Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001Func001C() then
+                        if udg_RandomNumber == 6 then
                             TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_HeroWardenYesAttack2, "TRIGSTR_6254", bj_TIMETYPE_ADD, 0, false)
                         else
-                            if Trig_Boss_III_Portal_Timer_Func012Func001Func001Func001Func001Func001Func001C() then
+                            if udg_RandomNumber == 7 then
                                 TransmissionFromUnitWithNameBJ(GetPlayersAll(), GetLastCreatedUnit(), GetUnitName(GetLastCreatedUnit()), gg_snd_HeroWardenYesAttack1, "TRIGSTR_6255", bj_TIMETYPE_ADD, 0, false)
                             endif
                         endif
@@ -16371,13 +10394,7 @@ function InitTrig_Boss_III_Portal_Timer
     TriggerAddAction(gg_trg_Boss_III_Portal_Timer, function Trig_Boss_III_Portal_Timer_Actions)
 endfunction
 function Trig_Boss_III_Portal_Damage_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303545) then
-        return false
-    endif
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303039) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303545 and GetUnitTypeId(GetTriggerUnit()) == 0x68303039
 endfunction
 function Trig_Boss_III_Portal_Damage_Actions
     TriggerSleepAction(0.70)
@@ -16391,22 +10408,7 @@ function InitTrig_Boss_III_Portal_Damage
     TriggerAddAction(gg_trg_Boss_III_Portal_Damage, function Trig_Boss_III_Portal_Damage_Actions)
 endfunction
 function Trig_Boss_III_Attacks_Conditions returns boolean
-    if not (GetUnitTypeId(GetAttacker()) == 0x6E303038) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Attacks_Func007Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Attacks_Func007C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetAttacker()) == 0x6E303038
 endfunction
 function Trig_Boss_III_Attacks_Actions
     udg_Point = GetUnitLoc(GetAttacker())
@@ -16415,10 +10417,10 @@ function Trig_Boss_III_Attacks_Actions
     RemoveLocation(udg_Point)
     UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
     udg_RandomNumber = GetRandomInt(1, 3)
-    if Trig_Boss_III_Attacks_Func007C() then
+    if udg_RandomNumber == 1 then
         udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Left)
     else
-        if Trig_Boss_III_Attacks_Func007Func002C() then
+        if udg_RandomNumber == 2 then
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Center)
         else
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Right)
@@ -16448,13 +10450,7 @@ function InitTrig_Boss_III_Puke_Rain_Init
     TriggerAddAction(gg_trg_Boss_III_Puke_Rain_Init, function Trig_Boss_III_Puke_Rain_Init_Actions)
 endfunction
 function Trig_Boss_III_Phase_2_Init_Conditions returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038) then
-        return false
-    endif
-    if not (GetUnitLifePercent(udg_EM_BossUnit) < 50.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038 and GetUnitLifePercent(udg_EM_BossUnit) < 50.00
 endfunction
 function Trig_Boss_III_Phase_2_Init_Actions
     TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6256", gg_snd_AbominationYesAttack2, "TRIGSTR_6257", bj_TIMETYPE_ADD, 0, false)
@@ -16471,13 +10467,7 @@ function InitTrig_Boss_III_Phase_2_Init
     TriggerAddAction(gg_trg_Boss_III_Phase_2_Init, function Trig_Boss_III_Phase_2_Init_Actions)
 endfunction
 function Trig_Boss_III_Phase_3_Init_Conditions returns boolean
-    if not (GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038) then
-        return false
-    endif
-    if not (GetUnitLifePercent(udg_EM_BossUnit) < 25.00) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(udg_EM_BossUnit) == 0x6E303038 and GetUnitLifePercent(udg_EM_BossUnit) < 25.00
 endfunction
 function Trig_Boss_III_Phase_3_Init_Actions
     TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6260", gg_snd_AbominationYesAttack1, "TRIGSTR_6261", bj_TIMETYPE_ADD, 0, false)
@@ -16491,26 +10481,8 @@ function InitTrig_Boss_III_Phase_3_Init
     TriggerAddCondition(gg_trg_Boss_III_Phase_3_Init, Condition(function Trig_Boss_III_Phase_3_Init_Conditions))
     TriggerAddAction(gg_trg_Boss_III_Phase_3_Init, function Trig_Boss_III_Phase_3_Init_Actions)
 endfunction
-function Trig_Boss_III_Puke_Rain_Func001Func011Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Puke_Rain_Func001Func011C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Puke_Rain_Func001C returns boolean
-    if not (udg_Boss3Pukes < 20) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_III_Puke_Rain_Actions
-    if Trig_Boss_III_Puke_Rain_Func001C() then
+    if udg_Boss3Pukes < 20 then
         udg_Boss3Pukes = udg_Boss3Pukes + 1
         udg_Point = GetRectCenter(gg_rct_Boss_3_Spawn)
         CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
@@ -16518,10 +10490,10 @@ function Trig_Boss_III_Puke_Rain_Actions
         UnitAddAbilityBJ(0x4130354B, GetLastCreatedUnit())
         UnitApplyTimedLifeBJ(3.00, 0x42544C46, GetLastCreatedUnit())
         udg_RandomNumber = GetRandomInt(1, 3)
-        if Trig_Boss_III_Puke_Rain_Func001Func011C() then
+        if udg_RandomNumber == 1 then
             udg_Point2 = GetRandomLocInRect(gg_rct_Boss_3_Area_Left)
         else
-            if Trig_Boss_III_Puke_Rain_Func001Func011Func001C() then
+            if udg_RandomNumber == 2 then
                 udg_Point2 = GetRandomLocInRect(gg_rct_Boss_3_Area_Center)
             else
                 udg_Point2 = GetRandomLocInRect(gg_rct_Boss_3_Area_Right)
@@ -16543,31 +10515,10 @@ function InitTrig_Boss_III_Puke_Rain
     TriggerAddAction(gg_trg_Boss_III_Puke_Rain, function Trig_Boss_III_Puke_Rain_Actions)
 endfunction
 function Trig_Boss_III_Explode_Damage_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303635) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_III_Explode_Damage_Func002Func001Func001C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Boss_III_Explode_Damage_Func002Func001C returns boolean
-    if not Trig_Boss_III_Explode_Damage_Func002Func001Func001C() then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303635
 endfunction
 function Trig_Boss_III_Explode_Damage_Func002A
-    if Trig_Boss_III_Explode_Damage_Func002Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) or GetOwningPlayer(GetEnumUnit()) == Player(11) then
         udg_AbilityPower = 100.00 * I2R(udg_Difficulty)
         UnitDamageTargetBJ(GetTriggerUnit(), GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
     endif
@@ -16592,25 +10543,10 @@ function InitTrig_Boss_III_Portal_Timer_Order
     TriggerAddAction(gg_trg_Boss_III_Portal_Timer_Order, function Trig_Boss_III_Portal_Timer_Order_Actions)
 endfunction
 function Trig_Meditation_Cast_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303147) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Meditation_Cast_Func001Func002C returns boolean
-    if not (not IsTriggerEnabled(gg_trg_Combo_Ability_Use)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Meditation_Cast_Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) == 0.00) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303147
 endfunction
 function Trig_Meditation_Cast_Actions
-    if Trig_Meditation_Cast_Func001C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) == 0.00 then
         CreateTextTagUnitBJ("TRIGSTR_6360", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
         SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
@@ -16618,7 +10554,7 @@ function Trig_Meditation_Cast_Actions
         SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.50)
     else
         udg_MeditationPower = GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)
-        if Trig_Meditation_Cast_Func001Func002C() then
+        if not IsTriggerEnabled(gg_trg_Combo_Ability_Use) then
             udg_MeditationLogic = true
             AddUnitAnimationPropertiesBJ(true, "gold", gg_unit_H000_0004)
             SetUnitMoveSpeed(GetTriggerUnit(), 0.00)
@@ -16677,28 +10613,10 @@ function InitTrig_Meditation_Turn_Off
     TriggerRegisterUnitEvent(gg_trg_Meditation_Turn_Off, gg_unit_H000_0004, EVENT_UNIT_ISSUED_POINT_ORDER)
     TriggerAddAction(gg_trg_Meditation_Turn_Off, function Trig_Meditation_Turn_Off_Actions)
 endfunction
-function Trig_Meditation_Heal_Func001Func001Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Meditation_Heal_Func001Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) != GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Meditation_Heal_Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Meditation_Heal_Actions
-    if Trig_Meditation_Heal_Func001C() then
-        if Trig_Meditation_Heal_Func001Func001C() then
-            if Trig_Meditation_Heal_Func001Func001Func001C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > 0.00 then
+        if GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) != GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) then
+            if GetRandomInt(1, 100) <= GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) then
                 SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + I2R(udg_MeditationPower) * 3.00)
                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\Holy_Heal.mdx")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -16739,53 +10657,11 @@ function InitTrig_Meditation_Heal
     TriggerRegisterTimerEventPeriodic(gg_trg_Meditation_Heal, 1.00)
     TriggerAddAction(gg_trg_Meditation_Heal, function Trig_Meditation_Heal_Actions)
 endfunction
-function Trig_Sprint_Cast_Func001C returns boolean
-    if GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldon") then
-        return true
-    endif
-    if GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldoff") then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Sprint_Cast_Conditions returns boolean
-    if not Trig_Sprint_Cast_Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Sprint_Cast_Func002Func001Func001Func005C returns boolean
-    if not (udg_ART[19] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Sprint_Cast_Func002Func001Func001C returns boolean
-    if not (GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldoff")) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Sprint_Cast_Func002Func001Func006C returns boolean
-    if not (udg_ART[19] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Sprint_Cast_Func002Func001C returns boolean
-    if not (GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldon")) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Sprint_Cast_Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) == 0.00) then
-        return false
-    endif
-    return true
+    return GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldon") or GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldoff")
 endfunction
 function Trig_Sprint_Cast_Actions
-    if Trig_Sprint_Cast_Func002C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) == 0.00 then
         CreateTextTagUnitBJ("TRIGSTR_4133", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
         SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
@@ -16793,21 +10669,21 @@ function Trig_Sprint_Cast_Actions
         SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.50)
         StartTimerBJ(udg_SprintTimer, false, 0.00)
     else
-        if Trig_Sprint_Cast_Func002Func001C() then
+        if GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldon") then
             udg_SprintLogic = true
             SetUnitMoveSpeed(GetTriggerUnit(), GetUnitMoveSpeed(GetTriggerUnit()) + 120.00)
             EnableTrigger(gg_trg_Sprint_Energy)
             SetPlayerAbilityAvailableBJ(false, 0x41303147, Player(0))
-            if Trig_Sprint_Cast_Func002Func001Func006C() then
+            if udg_ART[19] > 0 then
                 udg_ChanceBlock = udg_ChanceBlock + 3.00 * I2R(udg_ART[19])
             endif
         else
-            if Trig_Sprint_Cast_Func002Func001Func001C() then
+            if GetIssuedOrderIdBJ() == String2OrderIdBJ("manashieldoff") then
                 udg_SprintLogic = false
                 SetUnitMoveSpeed(GetTriggerUnit(), GetUnitDefaultMoveSpeed(GetTriggerUnit()))
                 DisableTrigger(gg_trg_Sprint_Energy)
                 SetPlayerAbilityAvailableBJ(true, 0x41303147, Player(0))
-                if Trig_Sprint_Cast_Func002Func001Func001Func005C() then
+                if udg_ART[19] > 0 then
                     udg_ChanceBlock = udg_ChanceBlock - 3.00 * I2R(udg_ART[19])
                 endif
             endif
@@ -16828,14 +10704,8 @@ function InitTrig_Sprint_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Sprint_Timer, udg_SprintTimer)
     TriggerAddAction(gg_trg_Sprint_Timer, function Trig_Sprint_Timer_Actions)
 endfunction
-function Trig_Sprint_Energy_Func001C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Sprint_Energy_Actions
-    if Trig_Sprint_Energy_Func001C() then
+    if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > 0.00 then
         SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - 2.00)
         CreateTextTagUnitBJ(I2S(R2I(GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct))), udg_Arct, 0, 10.00, 0.00, 80.00, 100.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 90.00, 90.00)
@@ -16856,132 +10726,51 @@ function InitTrig_Sprint_Energy
     TriggerAddAction(gg_trg_Sprint_Energy, function Trig_Sprint_Energy_Actions)
 endfunction
 function Trig_Abilities_Info_Conditions returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303036) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func007C returns boolean
-    if not (GetTriggerUnit() != gg_unit_h006_0035) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0067) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0073) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0069) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0071) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0080) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0078) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0076) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0082) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0079) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0077) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0075) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Info_Func008C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h006_0081) then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x68303036
 endfunction
 function Trig_Abilities_Info_Actions
     udg_Target = GetTriggerUnit()
     RemoveLocation(udg_TargetPoint)
     udg_TargetPoint = GetUnitLoc(udg_Target)
     ClearTextMessagesBJ(GetPlayersAll())
-    if Trig_Abilities_Info_Func007C() then
+    if GetTriggerUnit() != gg_unit_h006_0035 then
         DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "|cFFBFBFC2\"" + (udg_AS_Name[GetUnitUserData(udg_Target)] + "\"|r"))
         DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "Уровень/опыт: " + (I2S(udg_AS_AbilityLVL[GetUnitUserData(udg_Target)]) + ("/" + I2S(udg_AS_AbilityEXP[GetUnitUserData(udg_Target)]))))
     endif
-    if Trig_Abilities_Info_Func008C() then
+    if GetTriggerUnit() == gg_unit_h006_0081 then
         DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3921")
     else
-        if Trig_Abilities_Info_Func008Func001C() then
+        if GetTriggerUnit() == gg_unit_h006_0075 then
             DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3957")
         else
-            if Trig_Abilities_Info_Func008Func001Func001C() then
+            if GetTriggerUnit() == gg_unit_h006_0077 then
                 DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3958")
             else
-                if Trig_Abilities_Info_Func008Func001Func001Func001C() then
+                if GetTriggerUnit() == gg_unit_h006_0079 then
                     DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3959")
                 else
-                    if Trig_Abilities_Info_Func008Func001Func001Func001Func001C() then
+                    if GetTriggerUnit() == gg_unit_h006_0082 then
                         DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3977")
                     else
-                        if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001C() then
+                        if GetTriggerUnit() == gg_unit_h006_0076 then
                             DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3978")
                         else
-                            if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001C() then
+                            if GetTriggerUnit() == gg_unit_h006_0078 then
                                 DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3979")
                             else
-                                if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001C() then
+                                if GetTriggerUnit() == gg_unit_h006_0080 then
                                     DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_3980")
                                 else
-                                    if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002C() then
+                                    if GetTriggerUnit() == gg_unit_h006_0071 then
                                         DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_4605")
                                     else
-                                        if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001C() then
+                                        if GetTriggerUnit() == gg_unit_h006_0069 then
                                             DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_4604")
                                         else
-                                            if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001Func001C() then
+                                            if GetTriggerUnit() == gg_unit_h006_0073 then
                                                 DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_4603")
                                             else
-                                                if Trig_Abilities_Info_Func008Func001Func001Func001Func001Func001Func001Func001Func002Func001Func001Func001C() then
+                                                if GetTriggerUnit() == gg_unit_h006_0067 then
                                                     DisplayTimedTextToForce(GetPlayersAll(), 1000000000.00, "TRIGSTR_4602")
                                                 endif
                                             endif
@@ -17003,97 +10792,10 @@ function InitTrig_Abilities_Info
     TriggerAddAction(gg_trg_Abilities_Info, function Trig_Abilities_Info_Actions)
 endfunction
 function Trig_Abilities_Study_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303241) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0067) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0073) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0069) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0071) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0080) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0078) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0076) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0082) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0079) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0077) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013Func001C returns boolean
-    if not (udg_Target == gg_unit_h006_0075) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001Func013C returns boolean
-    if not (udg_Target == gg_unit_h006_0081) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func001C returns boolean
-    if not (udg_AS_Points >= 300) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Study_Func002C returns boolean
-    if not udg_Tutorial[2] then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303241
 endfunction
 function Trig_Abilities_Study_Actions
-    if Trig_Abilities_Study_Func001C() then
+    if udg_AS_Points >= 300 then
         udg_AS_Points = udg_AS_Points - 300
         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 1, "Очки навыков: " + I2S(udg_AS_Points))
         AddSpecialEffectTargetUnitBJ("origin", GetTriggerUnit(), "SandTrap.mdx")
@@ -17104,51 +10806,51 @@ function Trig_Abilities_Study_Actions
         UnitAddAbilityBJ(0x4130364D, udg_Target)
         UnitRemoveAbilityBJ(0x41303241, udg_Target)
         udg_AS_AbilityStudied[GetUnitUserData(udg_Target)] = 1
-        if Trig_Abilities_Study_Func001Func013C() then
+        if udg_Target == gg_unit_h006_0081 then
             RemoveDestructable(gg_dest_B003_2936)
             ShowDestructableBJ(true, gg_dest_B00B_1355)
         else
-            if Trig_Abilities_Study_Func001Func013Func001C() then
+            if udg_Target == gg_unit_h006_0075 then
                 RemoveDestructable(gg_dest_B003_2937)
                 ShowDestructableBJ(true, gg_dest_B00B_1357)
             else
-                if Trig_Abilities_Study_Func001Func013Func001Func001C() then
+                if udg_Target == gg_unit_h006_0077 then
                     RemoveDestructable(gg_dest_B003_2939)
                     ShowDestructableBJ(true, gg_dest_B00B_1354)
                 else
-                    if Trig_Abilities_Study_Func001Func013Func001Func001Func001C() then
+                    if udg_Target == gg_unit_h006_0079 then
                         RemoveDestructable(gg_dest_B003_2941)
                         ShowDestructableBJ(true, gg_dest_B00B_1356)
                     else
-                        if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001C() then
+                        if udg_Target == gg_unit_h006_0082 then
                             RemoveDestructable(gg_dest_B003_2935)
                             ShowDestructableBJ(true, gg_dest_B00B_1366)
                         else
-                            if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001C() then
+                            if udg_Target == gg_unit_h006_0076 then
                                 RemoveDestructable(gg_dest_B003_2938)
                                 ShowDestructableBJ(true, gg_dest_B00B_1367)
                             else
-                                if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001C() then
+                                if udg_Target == gg_unit_h006_0078 then
                                     RemoveDestructable(gg_dest_B003_2940)
                                     ShowDestructableBJ(true, gg_dest_B00B_1389)
                                 else
-                                    if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001C() then
+                                    if udg_Target == gg_unit_h006_0080 then
                                         RemoveDestructable(gg_dest_B003_2942)
                                         ShowDestructableBJ(true, gg_dest_B00B_1390)
                                     else
-                                        if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                        if udg_Target == gg_unit_h006_0071 then
                                             RemoveDestructable(gg_dest_B003_2928)
                                             ShowDestructableBJ(true, gg_dest_B00B_1359)
                                         else
-                                            if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                            if udg_Target == gg_unit_h006_0069 then
                                                 RemoveDestructable(gg_dest_B003_2929)
                                                 ShowDestructableBJ(true, gg_dest_B00B_1362)
                                             else
-                                                if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                if udg_Target == gg_unit_h006_0073 then
                                                     RemoveDestructable(gg_dest_B003_2932)
                                                     ShowDestructableBJ(true, gg_dest_B00B_1361)
                                                 else
-                                                    if Trig_Abilities_Study_Func001Func013Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                                    if udg_Target == gg_unit_h006_0067 then
                                                         RemoveDestructable(gg_dest_B003_2930)
                                                         ShowDestructableBJ(true, gg_dest_B00B_1360)
                                                     endif
@@ -17166,7 +10868,7 @@ function Trig_Abilities_Study_Actions
     else
         DisplayTimedTextToForce(GetPlayersAll(), 1.00, "TRIGSTR_4009")
     endif
-    if Trig_Abilities_Study_Func002C() then
+    if udg_Tutorial[2] then
         udg_Tutorial[2] = false
         udg_Tutorial[3] = true
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_hrif_0000, "TRIGSTR_4801", gg_snd_9F, "TRIGSTR_4802", bj_TIMETYPE_ADD, 0.00, true)
@@ -17178,78 +10880,12 @@ function InitTrig_Abilities_Study
     TriggerAddCondition(gg_trg_Abilities_Study, Condition(function Trig_Abilities_Study_Conditions))
     TriggerAddAction(gg_trg_Abilities_Study, function Trig_Abilities_Study_Actions)
 endfunction
-function Trig_Abilities_Activate_Func005C returns boolean
-    if GetSpellAbilityId() == 0x4130364A then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x4130364B then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x4130364C then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x4130364D then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Abilities_Activate_Conditions returns boolean
-    if not Trig_Abilities_Activate_Func005C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func001Func002C returns boolean
-    if not udg_AS_Logic[1] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func001C returns boolean
-    if not (GetSpellAbilityId() == 0x4130364A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func002Func002C returns boolean
-    if not udg_AS_Logic[2] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func002C returns boolean
-    if not (GetSpellAbilityId() == 0x4130364B) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func003Func001C returns boolean
-    if not udg_AS_Logic[3] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func003C returns boolean
-    if not (GetSpellAbilityId() == 0x4130364C) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func004Func001C returns boolean
-    if not udg_AS_Logic[4] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Activate_Func004C returns boolean
-    if not (GetSpellAbilityId() == 0x4130364D) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130364A or GetSpellAbilityId() == 0x4130364B or GetSpellAbilityId() == 0x4130364C or GetSpellAbilityId() == 0x4130364D
 endfunction
 function Trig_Abilities_Activate_Actions
-    if Trig_Abilities_Activate_Func001C() then
-        if Trig_Abilities_Activate_Func001Func002C() then
+    if GetSpellAbilityId() == 0x4130364A then
+        if udg_AS_Logic[1] then
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4038")
         else
             RemoveDestructable(udg_MagneticField[1])
@@ -17267,8 +10903,8 @@ function Trig_Abilities_Activate_Actions
             TriggerExecute(gg_trg_Abilities_Effect)
         endif
     endif
-    if Trig_Abilities_Activate_Func002C() then
-        if Trig_Abilities_Activate_Func002Func002C() then
+    if GetSpellAbilityId() == 0x4130364B then
+        if udg_AS_Logic[2] then
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4039")
         else
             RemoveDestructable(udg_MagneticField[2])
@@ -17286,8 +10922,8 @@ function Trig_Abilities_Activate_Actions
             TriggerExecute(gg_trg_Abilities_Effect)
         endif
     endif
-    if Trig_Abilities_Activate_Func003C() then
-        if Trig_Abilities_Activate_Func003Func001C() then
+    if GetSpellAbilityId() == 0x4130364C then
+        if udg_AS_Logic[3] then
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4042")
         else
             RemoveDestructable(udg_MagneticField[3])
@@ -17305,8 +10941,8 @@ function Trig_Abilities_Activate_Actions
             TriggerExecute(gg_trg_Abilities_Effect)
         endif
     endif
-    if Trig_Abilities_Activate_Func004C() then
-        if Trig_Abilities_Activate_Func004Func001C() then
+    if GetSpellAbilityId() == 0x4130364D then
+        if udg_AS_Logic[4] then
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4043")
         else
             RemoveDestructable(udg_MagneticField[4])
@@ -17332,34 +10968,7 @@ function InitTrig_Abilities_Activate
     TriggerAddAction(gg_trg_Abilities_Activate, function Trig_Abilities_Activate_Actions)
 endfunction
 function Trig_Abilities_Deactivate_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303649) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Deactivate_Func006Func001Func001Func001C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(udg_Target)] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Deactivate_Func006Func001Func001C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(udg_Target)] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Deactivate_Func006Func001C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(udg_Target)] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Deactivate_Func006C returns boolean
-    if not (udg_AS_Value[GetUnitUserData(udg_Target)] == 1) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303649
 endfunction
 function Trig_Abilities_Deactivate_Actions
     UnitRemoveAbilityBJ(0x41303649, GetTriggerUnit())
@@ -17367,25 +10976,25 @@ function Trig_Abilities_Deactivate_Actions
     UnitAddAbilityBJ(0x4130364B, udg_Target)
     UnitAddAbilityBJ(0x4130364C, udg_Target)
     UnitAddAbilityBJ(0x4130364D, udg_Target)
-    if Trig_Abilities_Deactivate_Func006C() then
+    if udg_AS_Value[GetUnitUserData(udg_Target)] == 1 then
         RemoveDestructable(udg_MagneticField[1])
         DestroyTextTagBJ(udg_AS_TextNumber[1])
         udg_AS_Logic[1] = false
         udg_AS_Effect[1] = 0
     else
-        if Trig_Abilities_Deactivate_Func006Func001C() then
+        if udg_AS_Value[GetUnitUserData(udg_Target)] == 2 then
             RemoveDestructable(udg_MagneticField[2])
             DestroyTextTagBJ(udg_AS_TextNumber[2])
             udg_AS_Logic[2] = false
             udg_AS_Effect[2] = 0
         else
-            if Trig_Abilities_Deactivate_Func006Func001Func001C() then
+            if udg_AS_Value[GetUnitUserData(udg_Target)] == 3 then
                 RemoveDestructable(udg_MagneticField[3])
                 DestroyTextTagBJ(udg_AS_TextNumber[3])
                 udg_AS_Logic[3] = false
                 udg_AS_Effect[3] = 0
             else
-                if Trig_Abilities_Deactivate_Func006Func001Func001Func001C() then
+                if udg_AS_Value[GetUnitUserData(udg_Target)] == 4 then
                     RemoveDestructable(udg_MagneticField[4])
                     DestroyTextTagBJ(udg_AS_TextNumber[4])
                     udg_AS_Logic[4] = false
@@ -17427,47 +11036,8 @@ function InitTrig_Abilities_Effect
     DisableTrigger(gg_trg_Abilities_Effect)
     TriggerAddAction(gg_trg_Abilities_Effect, function Trig_Abilities_Effect_Actions)
 endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 12) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001Func003C returns boolean
-    if not (not udg_AS_Effect11) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 11) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001Func007C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001Func008C returns boolean
-    if GetOwningPlayer(GetEnumUnit()) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(GetEnumUnit()) == Player(1) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001C returns boolean
-    if not Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001Func008C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006A
-    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(0) or GetOwningPlayer(GetEnumUnit()) == Player(1) then
         SetUnitLifeBJ(GetEnumUnit(), GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
         CreateTextTagUnitBJ(I2S(R2I(udg_AbilityPower)), GetEnumUnit(), 0, 8.00, 0.00, 100.00, 0.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 90.00, GetRandomReal(80.00, 100.00))
@@ -17475,158 +11045,23 @@ function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func00
         SetTextTagLifespanBJ(GetLastCreatedTextTag(), 0.70)
         SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.40)
     else
-        if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003Func006Func001Func007C() then
+        if GetOwningPlayer(GetEnumUnit()) == Player(11) then
             UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
         endif
     endif
 endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003C returns boolean
-    if not (not udg_AS_Effect10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func015Func005C returns boolean
-    if not (not udg_Training) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func015C returns boolean
-    if not (udg_AS_Effect9Count == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 9) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func007Func013Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func007Func013A
-    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func007Func013Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
     endif
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func007C returns boolean
-    if not (udg_AbilityPowerEnergy >= udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func009C returns boolean
-    if not udg_CO_LeftWeapon then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009Func001Func018C returns boolean
-    if not (not udg_AS_Effect2) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Abilities_Effects_Func001Func009Func001Func020A
     udg_AbilityPower = I2R(udg_CO_Power) * 1.00 + I2R(udg_CO_Combo)
     udg_AbilityPower = udg_AbilityPower + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true))
     UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
 endfunction
-function Trig_Abilities_Effects_Func001Func009Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func009C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001Func010C returns boolean
-    if not (not udg_Training) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func001C returns boolean
-    if not (udg_AS_Effect[udg_AS_SeriesNumber] == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func003Func008C returns boolean
-    if not (udg_AS_AbilityLVL[udg_AS_EffectNumber] < 5) then
-        return false
-    endif
-    if not (udg_AS_AbilityEXP[udg_AS_EffectNumber] == 70) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func003C returns boolean
-    if not Trig_Abilities_Effects_Func003Func008C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Abilities_Effects_Func005C returns boolean
-    if not (udg_ART[18] > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Abilities_Effects_Actions
-    if Trig_Abilities_Effects_Func001C() then
+    if udg_AS_Effect[udg_AS_SeriesNumber] == 0 then
         udg_CO_Power = GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)
         udg_CO_Power = udg_CO_Power / 3
         udg_AbilityPower = I2R(udg_CO_Power) + I2R(udg_CO_Combo)
@@ -17644,7 +11079,7 @@ function Trig_Abilities_Effects_Actions
         SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
         SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.00)
         SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.60)
-        if Trig_Abilities_Effects_Func001Func009C() then
+        if udg_AS_Effect[udg_AS_SeriesNumber] == 1 then
             udg_AS_EffectNumber = 1
             udg_AbilityPower = I2R(udg_CO_Power) * 2.00 + I2R(udg_CO_Combo)
             udg_AbilityPower = udg_AbilityPower + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true))
@@ -17661,7 +11096,7 @@ function Trig_Abilities_Effects_Actions
             UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
             IssueTargetOrderBJ(GetLastCreatedUnit(), "innerfire", udg_Arct)
         else
-            if Trig_Abilities_Effects_Func001Func009Func001C() then
+            if udg_AS_Effect[udg_AS_SeriesNumber] == 2 then
                 udg_AS_EffectNumber = 2
                 GroupClear(udg_CO_UnitGroup)
                 GroupClear(udg_CO_UnitGroup2)
@@ -17678,7 +11113,7 @@ function Trig_Abilities_Effects_Actions
                 SetUnitAnimation(udg_Arct, "attack slam")
                 AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "war3mapImported\\insWhirl(sound).mdx")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
-                if Trig_Abilities_Effects_Func001Func009Func001Func018C() then
+                if not udg_AS_Effect2 then
                     udg_AS_Effect2 = true
                     udg_ChanceCrit = udg_ChanceCrit + 10.00
                     MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
@@ -17686,12 +11121,12 @@ function Trig_Abilities_Effects_Actions
                 StartTimerBJ(udg_AS_TimerEffect2, false, 4.00 * I2R(udg_AS_AbilityLVL[2]))
                 ForGroupBJ(udg_CO_UnitGroup, function Trig_Abilities_Effects_Func001Func009Func001Func020A)
             else
-                if Trig_Abilities_Effects_Func001Func009Func001Func001C() then
+                if udg_AS_Effect[udg_AS_SeriesNumber] == 3 then
                     udg_AS_EffectNumber = 3
                     UnitRemoveAbilityBJ(0x4130334B, udg_Arct)
                     UnitAddAbilityBJ(0x4130334B, udg_Arct)
                 else
-                    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001C() then
+                    if udg_AS_Effect[udg_AS_SeriesNumber] == 4 then
                         udg_AS_EffectNumber = 4
                         udg_Point = GetUnitLoc(udg_Arct)
                         CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
@@ -17705,7 +11140,7 @@ function Trig_Abilities_Effects_Actions
                         EnableTrigger(gg_trg_Effect_4_Vampirism)
                         StartTimerBJ(udg_AS_TimerEffect4, false, 3.00 * I2R(udg_AS_AbilityLVL[4]))
                     else
-                        if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001C() then
+                        if udg_AS_Effect[udg_AS_SeriesNumber] == 5 then
                             udg_AS_EffectNumber = 5
                             udg_CO_Point = GetUnitLoc(udg_Arct)
                             CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 5)], Player(0), udg_CO_Point, GetRandomReal(0, 360.00))
@@ -17716,7 +11151,7 @@ function Trig_Abilities_Effects_Actions
                             SetUnitVertexColorBJ(GetLastCreatedUnit(), 100.00, 100, 100, 50.00)
                             RemoveLocation(udg_CO_Point)
                         else
-                            if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001C() then
+                            if udg_AS_Effect[udg_AS_SeriesNumber] == 6 then
                                 udg_AS_EffectNumber = 6
                                 udg_CO_Effect6Power = 1 * udg_AS_AbilityLVL[6]
                                 EnableTrigger(gg_trg_Effect_6_Periodic)
@@ -17724,18 +11159,18 @@ function Trig_Abilities_Effects_Actions
                                 DestroyEffectBJ(udg_CO_Effect6Sweep[2])
                                 AddSpecialEffectTargetUnitBJ("weapon", udg_Arct, "war3mapImported\\Sweep_Lightning_Large.mdx")
                                 udg_CO_Effect6Sweep[1] = GetLastCreatedEffectBJ()
-                                if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func009C() then
+                                if udg_CO_LeftWeapon then
                                     AddSpecialEffectTargetUnitBJ("foot, left", udg_Arct, "war3mapImported\\Sweep_Lightning_Large.mdx")
                                     udg_CO_Effect6Sweep[2] = GetLastCreatedEffectBJ()
                                 endif
                             else
-                                if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001C() then
+                                if udg_AS_Effect[udg_AS_SeriesNumber] == 7 then
                                     udg_AS_EffectNumber = 7
                                     udg_AbilityPowerEnergy = GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct)
                                     SetUnitManaPercentBJ(udg_Arct, 100)
                                     udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) * 0.90
                                     SetUnitManaBJ(udg_Arct, udg_AbilityPowerEnergy)
-                                    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func007C() then
+                                    if udg_AbilityPowerEnergy >= udg_AbilityPower then
                                         udg_Point = GetUnitLoc(udg_Arct)
                                         udg_UnitGroup = GetUnitsInRangeOfLocAll(400.00, udg_Point)
                                         RemoveLocation(udg_Point)
@@ -17753,11 +11188,11 @@ function Trig_Abilities_Effects_Actions
                                         DestroyEffectBJ(GetLastCreatedEffectBJ())
                                     endif
                                 else
-                                    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001C() then
+                                    if udg_AS_Effect[udg_AS_SeriesNumber] == 8 then
                                         udg_AS_EffectNumber = 8
                                         ConditionalTriggerExecute(gg_trg_Effect_8_Cast)
                                     else
-                                        if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001C() then
+                                        if udg_AS_Effect[udg_AS_SeriesNumber] == 9 then
                                             udg_Point = GetUnitLoc(udg_Arct)
                                             udg_Point2 = OffsetLocation(udg_Point, GetRandomReal(0, 200.00), GetRandomReal(0, 200.00))
                                             CreateNUnitsAtLoc(1, 0x68303058, Player(0), udg_Point2, GetRandomDirectionDeg())
@@ -17771,21 +11206,21 @@ function Trig_Abilities_Effects_Actions
                                             RemoveLocation(udg_Point2)
                                             udg_AS_EffectNumber = 9
                                             udg_AS_Effect9Count = udg_AS_Effect9Count + 1
-                                            if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func015C() then
+                                            if udg_AS_Effect9Count == 3 then
                                                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Items\\AIma\\AImaTarget.mdl")
                                                 DestroyEffectBJ(GetLastCreatedEffectBJ())
                                                 udg_AS_Effect9Count = 0
                                                 udg_AS_Effect9Count2 = udg_AS_Effect9Count2 + 1
-                                                if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func015Func005C() then
+                                                if not udg_Training then
                                                     ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                                                     ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                                                     ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                                                 endif
                                             endif
                                         else
-                                            if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003C() then
+                                            if udg_AS_Effect[udg_AS_SeriesNumber] == 10 then
                                                 udg_AS_EffectNumber = 10
-                                                if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func003C() then
+                                                if not udg_AS_Effect10 then
                                                     udg_AS_Effect10 = true
                                                     udg_Point = GetUnitLoc(udg_Arct)
                                                     CreateNUnitsAtLoc(1, 0x48303053, Player(1), udg_Point, bj_UNIT_FACING)
@@ -17811,9 +11246,9 @@ function Trig_Abilities_Effects_Actions
                                                     DestroyGroup(udg_UnitGroup)
                                                 endif
                                             else
-                                                if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001C() then
+                                                if udg_AS_Effect[udg_AS_SeriesNumber] == 11 then
                                                     udg_AS_EffectNumber = 11
-                                                    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001Func003C() then
+                                                    if not udg_AS_Effect11 then
                                                         udg_AS_Effect11 = true
                                                         udg_ChanceBlock = udg_ChanceBlock + 20.00
                                                         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
@@ -17823,7 +11258,7 @@ function Trig_Abilities_Effects_Actions
                                                         StartTimerBJ(udg_AS_TimerEffect11, false, 4.00 * I2R(udg_AS_AbilityLVL[11]))
                                                     endif
                                                 else
-                                                    if Trig_Abilities_Effects_Func001Func009Func001Func001Func001Func001Func001Func001Func001Func001Func003Func001Func001C() then
+                                                    if udg_AS_Effect[udg_AS_SeriesNumber] == 12 then
                                                         udg_AS_EffectNumber = 12
                                                         udg_Point = GetUnitLoc(udg_Arct)
                                                         SetTerrainTypeBJ(udg_Point, 0x446C7663, -1, 2, 0)
@@ -17845,7 +11280,7 @@ function Trig_Abilities_Effects_Actions
                 endif
             endif
         endif
-        if Trig_Abilities_Effects_Func001Func010C() then
+        if not udg_Training then
             udg_QG_Count[7] = udg_QG_Count[7] + 1
             ConditionalTriggerExecute(gg_trg_QG_Change_Text)
             udg_AS_AbilityEXP[udg_AS_EffectNumber] = udg_AS_AbilityEXP[udg_AS_EffectNumber] + 1
@@ -17853,7 +11288,7 @@ function Trig_Abilities_Effects_Actions
             MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 1, "Очки навыков: " + I2S(udg_AS_Points))
         endif
     endif
-    if Trig_Abilities_Effects_Func003C() then
+    if udg_AS_AbilityLVL[udg_AS_EffectNumber] < 5 and udg_AS_AbilityEXP[udg_AS_EffectNumber] == 70 then
         udg_AS_AbilityEXP[udg_AS_EffectNumber] = 0
         udg_AS_AbilityLVL[udg_AS_EffectNumber] = udg_AS_AbilityLVL[udg_AS_EffectNumber] + 1
         udg_AS_AbilityCountLVL = udg_AS_AbilityCountLVL + 1
@@ -17862,7 +11297,7 @@ function Trig_Abilities_Effects_Actions
         AddSpecialEffectTargetUnitBJ("chest", gg_unit_H000_0004, "war3mapImported\\SoundEffect3.mdx")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
     endif
-    if Trig_Abilities_Effects_Func005C() then
+    if udg_ART[18] > 0 then
         udg_CO_Combo = udg_CO_Combo + 1 * udg_ART[18]
     endif
 endfunction
@@ -17894,14 +11329,8 @@ function InitTrig_Effect_1_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_1_Timer, udg_AS_TimerEffect1)
     TriggerAddAction(gg_trg_Effect_1_Timer, function Trig_Effect_1_Timer_Actions)
 endfunction
-function Trig_Effect_2_Timer_Func001C returns boolean
-    if not udg_AS_Effect2 then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_2_Timer_Actions
-    if Trig_Effect_2_Timer_Func001C() then
+    if udg_AS_Effect2 then
         udg_AS_Effect2 = false
         udg_ChanceCrit = udg_ChanceCrit - 10.00
         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
@@ -17913,10 +11342,7 @@ function InitTrig_Effect_2_Timer
     TriggerAddAction(gg_trg_Effect_2_Timer, function Trig_Effect_2_Timer_Actions)
 endfunction
 function Trig_Effect_3_Use_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x4130334B) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130334B
 endfunction
 function Trig_Effect_3_Use_Actions
     UnitRemoveAbilityBJ(0x4130334B, udg_Arct)
@@ -17936,31 +11362,13 @@ function InitTrig_Effect_3_Use
     TriggerAddCondition(gg_trg_Effect_3_Use, Condition(function Trig_Effect_3_Use_Conditions))
     TriggerAddAction(gg_trg_Effect_3_Use, function Trig_Effect_3_Use_Actions)
 endfunction
-function Trig_Effect_4_Vampirism_Func004C returns boolean
-    if not (not udg_DamageEventOverride) then
-        return false
-    endif
-    if not (udg_DamageEventSource == udg_Arct) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_4_Vampirism_Conditions returns boolean
-    if not Trig_Effect_4_Vampirism_Func004C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_4_Vampirism_Func003C returns boolean
-    if not (udg_AbilityPower > 1.00) then
-        return false
-    endif
-    return true
+    return not udg_DamageEventOverride and udg_DamageEventSource == udg_Arct
 endfunction
 function Trig_Effect_4_Vampirism_Actions
     udg_AbilityPower = udg_DamageEventAmount * 0.30
     udg_AbilityPower = udg_AbilityPower + I2R(udg_CO_Combo)
-    if Trig_Effect_4_Vampirism_Func003C() then
+    if udg_AbilityPower > 1.00 then
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
         CreateTextTagUnitBJ("+" + I2S(R2I(udg_AbilityPower)), udg_Arct, 0, 7.50, 0.00, 100.00, 0.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 90.00, GetRandomReal(80.00, 100.00))
@@ -17984,14 +11392,8 @@ function InitTrig_Effect_4_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_4_Timer, udg_AS_TimerEffect4)
     TriggerAddAction(gg_trg_Effect_4_Timer, function Trig_Effect_4_Timer_Actions)
 endfunction
-function Trig_Effect_6_Periodic_Func004Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_6_Periodic_Func004A
-    if Trig_Effect_6_Periodic_Func004Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         udg_AbilityPower = I2R(udg_CO_Power) + I2R(udg_CO_Combo)
         udg_AbilityPower = udg_AbilityPower + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true))
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
@@ -18071,25 +11473,13 @@ function InitTrig_Effect_8_Config
     gg_trg_Effect_8_Config = CreateTrigger()
     TriggerAddAction(gg_trg_Effect_8_Config, function Trig_Effect_8_Config_Actions)
 endfunction
-function Trig_Effect_8_Cast_Func001C returns boolean
-    if not (udg_BE_MaxIndex == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_8_Cast_Func018Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_8_Cast_Func018A
-    if Trig_Effect_8_Cast_Func018Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         udg_BE_Target[udg_BE_MaxIndex] = GetEnumUnit()
     endif
 endfunction
 function Trig_Effect_8_Cast_Actions
-    if Trig_Effect_8_Cast_Func001C() then
+    if udg_BE_MaxIndex == 0 then
         EnableTrigger(gg_trg_Effect_8_Loop)
     endif
     udg_BE_MaxIndex = udg_BE_MaxIndex + 1
@@ -18131,71 +11521,17 @@ function InitTrig_Effect_8_Cast
     gg_trg_Effect_8_Cast = CreateTrigger()
     TriggerAddAction(gg_trg_Effect_8_Cast, function Trig_Effect_8_Cast_Actions)
 endfunction
-function Trig_Effect_8_Loop_Func001Func001Func016C returns boolean
-    if not (udg_BE_MaxIndex == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_8_Loop_Func001Func001Func030Func001C returns boolean
-    if not IsUnitAlly(udg_BE_Target[udg_BE_TempIndex], udg_BE_Player[udg_BE_TempIndex]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_8_Loop_Func001Func001Func030Func004Func002Func005C returns boolean
-    if GetOwningPlayer(udg_BE_PickedUnits) == Player(0) then
-        return true
-    endif
-    if GetOwningPlayer(udg_BE_PickedUnits) == Player(11) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Effect_8_Loop_Func001Func001Func030Func004Func002C returns boolean
-    if not (not IsUnitType(udg_BE_PickedUnits, UNIT_TYPE_STRUCTURE)) then
-        return false
-    endif
-    if not IsUnitAliveBJ(udg_BE_PickedUnits) then
-        return false
-    endif
-    if not (udg_BE_PickedUnits != udg_BE_Target[udg_BE_TempIndex]) then
-        return false
-    endif
-    if not Trig_Effect_8_Loop_Func001Func001Func030Func004Func002Func005C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_8_Loop_Func001Func001Func030Func004A
     udg_BE_PickedUnits = GetEnumUnit()
-    if not Trig_Effect_8_Loop_Func001Func001Func030Func004Func002C() then
+    if not (not IsUnitType(udg_BE_PickedUnits, UNIT_TYPE_STRUCTURE) and IsUnitAliveBJ(udg_BE_PickedUnits) and udg_BE_PickedUnits != udg_BE_Target[udg_BE_TempIndex] and GetOwningPlayer(udg_BE_PickedUnits) == Player(0) or GetOwningPlayer(udg_BE_PickedUnits) == Player(11)) then
         GroupRemoveUnitSimple(udg_BE_PickedUnits, udg_BE_Group)
     endif
-endfunction
-function Trig_Effect_8_Loop_Func001Func001Func030Func006C returns boolean
-    if not (CountUnitsInGroup(udg_BE_Group) == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_8_Loop_Func001Func001Func030C returns boolean
-    if not (udg_BE_Distance[udg_BE_TempIndex] <= 50.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Effect_8_Loop_Func001Func001C returns boolean
-    if not (udg_BE_CurrentBounces[udg_BE_TempIndex] <= udg_BE_Bounces[udg_BE_AbilityIndex[udg_BE_TempIndex]]) then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Effect_8_Loop_Actions
     udg_BE_TempIndex = 1
     loop
         exitwhen udg_BE_TempIndex > udg_BE_MaxIndex
-        if Trig_Effect_8_Loop_Func001Func001C() then
+        if udg_BE_CurrentBounces[udg_BE_TempIndex] <= udg_BE_Bounces[udg_BE_AbilityIndex[udg_BE_TempIndex]] then
             udg_BE_TempPoint3 = GetUnitLoc(udg_BE_Target[udg_BE_TempIndex])
             udg_BE_TempPoint2 = GetUnitLoc(udg_BE_Dummy[udg_BE_TempIndex])
             udg_BE_Distance[udg_BE_TempIndex] = DistanceBetweenPoints(udg_BE_TempPoint3, udg_BE_TempPoint2)
@@ -18205,8 +11541,8 @@ function Trig_Effect_8_Loop_Actions
             udg_BE_TempPoint = PolarProjectionBJ(udg_BE_TempPoint2, udg_BE_Speed[udg_BE_AbilityIndex[udg_BE_TempIndex]], udg_BE_Angle[udg_BE_TempIndex])
             SetUnitFlyHeightBJ(udg_BE_Dummy[udg_BE_TempIndex], 4.00 * udg_BE_Height[udg_BE_AbilityIndex[udg_BE_TempIndex]] * (udg_BE_DistanceTravelled[udg_BE_TempIndex] * ((udg_BE_TotalDistance - udg_BE_DistanceTravelled[udg_BE_TempIndex]) / (udg_BE_TotalDistance * udg_BE_TotalDistance))), 0.00)
             SetUnitPositionLocFacingBJ(udg_BE_Dummy[udg_BE_TempIndex], udg_BE_TempPoint, udg_BE_Angle[udg_BE_TempIndex])
-            if Trig_Effect_8_Loop_Func001Func001Func030C() then
-                if Trig_Effect_8_Loop_Func001Func001Func030Func001C() then
+            if udg_BE_Distance[udg_BE_TempIndex] <= 50.00 then
+                if IsUnitAlly(udg_BE_Target[udg_BE_TempIndex], udg_BE_Player[udg_BE_TempIndex]) then
                     SetUnitLifeBJ(udg_BE_Target[udg_BE_TempIndex], GetUnitStateSwap(UNIT_STATE_LIFE, udg_BE_Target[udg_BE_TempIndex]) + udg_BE_Heal[udg_BE_TempIndex])
                     AddSpecialEffectLocBJ(udg_BE_TempPoint3, udg_BE_PosSpecialEffect)
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -18227,7 +11563,7 @@ function Trig_Effect_8_Loop_Actions
                 endif
                 udg_BE_Group = GetUnitsInRangeOfLocAll(udg_BE_SearchAoE[udg_BE_AbilityIndex[udg_BE_TempIndex]], udg_BE_TempPoint2)
                 ForGroupBJ(udg_BE_Group, function Trig_Effect_8_Loop_Func001Func001Func030Func004A)
-                if Trig_Effect_8_Loop_Func001Func001Func030Func006C() then
+                if CountUnitsInGroup(udg_BE_Group) == 0 then
                     udg_BE_CurrentBounces[udg_BE_TempIndex] = udg_BE_Bounces[udg_BE_AbilityIndex[udg_BE_TempIndex]]
                 endif
                 udg_BE_Target[udg_BE_TempIndex] = GroupPickRandomUnit(udg_BE_Group)
@@ -18257,7 +11593,7 @@ function Trig_Effect_8_Loop_Actions
             udg_BE_SizeIncrement[udg_BE_TempIndex] = udg_BE_SizeIncrement[udg_BE_MaxIndex]
             udg_BE_TempIndex = udg_BE_TempIndex - 1
             udg_BE_MaxIndex = udg_BE_MaxIndex - 1
-            if Trig_Effect_8_Loop_Func001Func001Func016C() then
+            if udg_BE_MaxIndex == 0 then
                 DisableTrigger(gg_trg_Effect_8_Loop)
             endif
         endif
@@ -18270,14 +11606,8 @@ function InitTrig_Effect_8_Loop
     TriggerRegisterTimerEventPeriodic(gg_trg_Effect_8_Loop, 0.03)
     TriggerAddAction(gg_trg_Effect_8_Loop, function Trig_Effect_8_Loop_Actions)
 endfunction
-function Trig_Effect_9_Periodic_Func001Func006Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_9_Periodic_Func001Func006A
-    if Trig_Effect_9_Periodic_Func001Func006Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
         CreateTextTagUnitBJ(I2S(R2I(udg_AbilityPower)), GetEnumUnit(), 0, 8.00, 100.00, 0.00, 0.00, 0)
         SetTextTagVelocityBJ(GetLastCreatedTextTag(), 90.00, GetRandomReal(80.00, 100.00))
@@ -18313,14 +11643,8 @@ function InitTrig_Effect_9_Stop
     TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_9_Stop, udg_AS_TimerEffect9)
     TriggerAddAction(gg_trg_Effect_9_Stop, function Trig_Effect_9_Stop_Actions)
 endfunction
-function Trig_Effect_11_Timer_Func001C returns boolean
-    if not udg_AS_Effect11 then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_11_Timer_Actions
-    if Trig_Effect_11_Timer_Func001C() then
+    if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 2, "Шанс блока: " + (I2S(R2I(udg_ChanceBlock)) + "%"))
@@ -18333,18 +11657,9 @@ function InitTrig_Effect_11_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_11_Timer, udg_AS_TimerEffect11)
     TriggerAddAction(gg_trg_Effect_11_Timer, function Trig_Effect_11_Timer_Actions)
 endfunction
-function Trig_Effect_12_Periodic_Func002Func007Func002C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    if not (GetTerrainTypeBJ(udg_Point2) == 0x446C7663) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_12_Periodic_Func002Func007A
     udg_Point2 = GetUnitLoc(GetEnumUnit())
-    if Trig_Effect_12_Periodic_Func002Func007Func002C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) and GetTerrainTypeBJ(udg_Point2) == 0x446C7663 then
         udg_AbilityPower = I2R(udg_CO_Power) + (I2R(udg_CO_Combo) + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)))
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
         CreateTextTagUnitBJ(I2S(R2I(udg_AbilityPower)), GetEnumUnit(), 0, 8.00, 100.00, 0.00, 0.00, 0)
@@ -18357,15 +11672,9 @@ function Trig_Effect_12_Periodic_Func002Func007A
     endif
     RemoveLocation(udg_Point2)
 endfunction
-function Trig_Effect_12_Periodic_Func002C returns boolean
-    if not (GetTerrainTypeBJ(udg_Point) == 0x446C7663) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Effect_12_Periodic_Actions
     udg_Point = GetUnitLoc(udg_Arct)
-    if Trig_Effect_12_Periodic_Func002C() then
+    if GetTerrainTypeBJ(udg_Point) == 0x446C7663 then
         CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
         UnitAddAbilityBJ(0x4130334C, GetLastCreatedUnit())
         UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
@@ -18382,232 +11691,22 @@ function InitTrig_Effect_12_Periodic
     TriggerRegisterTimerEventPeriodic(gg_trg_Effect_12_Periodic, 1.00)
     TriggerAddAction(gg_trg_Effect_12_Periodic, function Trig_Effect_12_Periodic_Actions)
 endfunction
-function Trig_Damage_Effects_Func002C returns boolean
-    if not (not udg_DamageEventOverride) then
-        return false
-    endif
-    if not (GetUnitTypeId(udg_DamageEventSource) != 0x68666F6F) then
-        return false
-    endif
-    if not (GetUnitTypeId(udg_DamageEventTarget) != 0x686B6E69) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Damage_Effects_Conditions returns boolean
-    if not Trig_Damage_Effects_Func002C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func001C returns boolean
-    if not (udg_DamageEventTarget == udg_Arct) then
-        return false
-    endif
-    if not UnitHasBuffBJ(udg_Arct, 0x4230304A) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func005C returns boolean
-    if GetUnitTypeId(udg_DamageEventSource) == 0x6E303059 then
-        return true
-    endif
-    if GetUnitTypeId(udg_DamageEventSource) == 0x55303031 then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func001C returns boolean
-    if not (GetOwningPlayer(udg_DamageEventTarget) == Player(11)) then
-        return false
-    endif
-    if not (udg_CO_Effect6Power > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func002C returns boolean
-    if not (udg_DamageEventSource == udg_Arct) then
-        return false
-    endif
-    if not UnitHasBuffBJ(udg_DamageEventTarget, 0x42303046) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func003C returns boolean
-    if not (udg_DamageEventSource == udg_Arct) then
-        return false
-    endif
-    if not (GetRandomInt(1, 100) <= R2I(udg_ChanceCrit)) then
-        return false
-    endif
-    if not (GetUnitCurrentOrder(udg_DamageEventSource) != String2OrderIdBJ("blizzard")) then
-        return false
-    endif
-    if not (GetUnitTypeId(udg_DamageEventSource) != 0x68303045) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func016C returns boolean
-    if not (udg_ART[17] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func017Func001C returns boolean
-    if not (GetRandomInt(1, 100) <= 3 * udg_ART[21]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func017C returns boolean
-    if not (udg_ART[21] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018Func017Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) != Player(11)) then
-        return false
-    endif
-    return true
+    return not udg_DamageEventOverride and GetUnitTypeId(udg_DamageEventSource) != 0x68666F6F and GetUnitTypeId(udg_DamageEventTarget) != 0x686B6E69
 endfunction
 function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018Func017A
-    if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018Func017Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) != Player(11) then
         GroupRemoveUnitSimple(GetEnumUnit(), udg_PoisonGroup)
     endif
 endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018C returns boolean
-    if not (udg_IG_ItemEnchantInt[2] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func019C returns boolean
-    if not (udg_IG_ItemEnchantInt[3] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func020C returns boolean
-    if not (udg_IG_ItemEnchantInt[4] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func021Func008C returns boolean
-    if not (not udg_EnchantCritBool) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func021C returns boolean
-    if not (udg_IG_ItemEnchantInt[5] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func022Func008Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func022Func008A
-    if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func022Func008Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         UnitDamageTargetBJ(GetLastCreatedUnit(), GetEnumUnit(), udg_DamageEventAmount, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
     endif
 endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func022C returns boolean
-    if not (udg_IG_ItemEnchantInt[6] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015C returns boolean
-    if not Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func003C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001C returns boolean
-    if not (udg_DamageEventSource == udg_Arct) then
-        return false
-    endif
-    if not UnitHasBuffBJ(udg_Arct, 0x42303048) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002Func001C returns boolean
-    if not (GetOwningPlayer(udg_DamageEventTarget) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func002C returns boolean
-    if not (GetOwningPlayer(udg_DamageEventTarget) == Player(11)) then
-        return false
-    endif
-    if not (GetRandomInt(1, 100) <= 10) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006Func008C returns boolean
-    if not (udg_CO_Effect6Power == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002Func006C returns boolean
-    if not Trig_Damage_Effects_Func001Func002Func006Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func002C returns boolean
-    if not (udg_DamageEventTarget == udg_Arct) then
-        return false
-    endif
-    if not Trig_Damage_Effects_Func001Func002Func005C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func003C returns boolean
-    if not (udg_DamageEventTarget == udg_Arct) then
-        return false
-    endif
-    if not (GetRandomInt(1, 100) <= R2I(udg_ChanceBlock)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func004C returns boolean
-    if not udg_AS_Effect11 then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001Func008C returns boolean
-    if not (udg_ART[15] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Effects_Func001C returns boolean
-    if not Trig_Damage_Effects_Func001Func003C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Damage_Effects_Actions
-    if Trig_Damage_Effects_Func001C() then
-        if Trig_Damage_Effects_Func001Func004C() then
+    if udg_DamageEventTarget == udg_Arct and GetRandomInt(1, 100) <= R2I(udg_ChanceBlock) then
+        if udg_AS_Effect11 then
             udg_AbilityPower = I2R(udg_CO_Power) + (I2R(udg_CO_Combo) + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)))
             UnitDamageTargetBJ(udg_Arct, udg_DamageEventSource, udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
             AddSpecialEffectTargetUnitBJ("origin", udg_DamageEventSource, "Abilities\\Weapons\\FrostWyrmMissile\\FrostWyrmMissile.mdl")
@@ -18622,7 +11721,7 @@ function Trig_Damage_Effects_Actions
         udg_DamageEventAmount = 0.00
         AddSpecialEffectTargetUnitBJ("chest", udg_DamageEventTarget, "Abilities\\Spells\\Human\\Defend\\DefendCaster.mdl")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
-        if Trig_Damage_Effects_Func001Func008C() then
+        if udg_ART[15] > 0 then
             udg_Point = GetUnitLoc(udg_Arct)
             udg_Point2 = PolarProjectionBJ(udg_Point, 200.00, GetRandomDirectionDeg())
             CreateNUnitsAtLoc(1, 0x48303030, Player(1), udg_Point2, bj_UNIT_FACING)
@@ -18640,32 +11739,32 @@ function Trig_Damage_Effects_Actions
             SetUnitVertexColorBJ(GetLastCreatedUnit(), 50.00, 50.00, 100, 20.00)
         endif
     else
-        if Trig_Damage_Effects_Func001Func001C() then
+        if udg_DamageEventTarget == udg_Arct and UnitHasBuffBJ(udg_Arct, 0x4230304A) then
             udg_DamageEventAmount = 0.05
         endif
-        if Trig_Damage_Effects_Func001Func002C() then
+        if udg_DamageEventTarget == udg_Arct and GetUnitTypeId(udg_DamageEventSource) == 0x6E303059 or GetUnitTypeId(udg_DamageEventSource) == 0x55303031 then
             udg_Point = GetUnitLoc(udg_DamageEventTarget)
             SetTerrainTypeBJ(udg_Point, 0x446C6176, -1, 1, 0)
             RemoveLocation(udg_Point)
         else
-            if Trig_Damage_Effects_Func001Func002Func006C() then
+            if GetOwningPlayer(udg_DamageEventTarget) == Player(11) and udg_CO_Effect6Power > 0 then
                 udg_CO_Effect6Power = udg_CO_Effect6Power - 1
                 udg_AbilityPower = I2R(udg_CO_Power) + I2R(udg_CO_Combo)
                 UnitDamageTargetBJ(udg_Arct, udg_DamageEventTarget, udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
                 AddSpecialEffectTargetUnitBJ("chest", udg_DamageEventTarget, "Abilities\\Weapons\\FarseerMissile\\FarseerMissile.mdl")
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
-                if Trig_Damage_Effects_Func001Func002Func006Func008C() then
+                if udg_CO_Effect6Power == 0 then
                     DestroyEffectBJ(udg_CO_Effect6Sweep[1])
                     DestroyEffectBJ(udg_CO_Effect6Sweep[2])
                 endif
             else
-                if Trig_Damage_Effects_Func001Func002Func006Func002C() then
+                if GetOwningPlayer(udg_DamageEventTarget) == Player(11) and GetRandomInt(1, 100) <= 10 then
                     udg_DamageEventAmount = 0.00
                     AddSpecialEffectTargetUnitBJ("chest", GetAttackedUnitBJ(), "Abilities\\Spells\\Human\\Defend\\DefendCaster.mdl")
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
                 else
-                    if Trig_Damage_Effects_Func001Func002Func006Func002Func001C() then
-                        if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001C() then
+                    if GetOwningPlayer(udg_DamageEventTarget) == Player(11) then
+                        if udg_DamageEventSource == udg_Arct and UnitHasBuffBJ(udg_Arct, 0x42303048) then
                             udg_DamageEventAmount = udg_DamageEventAmount * 3.00
                             udg_DamageEventAmountINT = R2I(udg_DamageEventAmount)
                             TriggerExecute(gg_trg_Crit_Specialeffect)
@@ -18679,7 +11778,7 @@ function Trig_Damage_Effects_Actions
                             SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
                             SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.00)
                         else
-                            if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015C() then
+                            if udg_DamageEventSource == udg_Arct and GetRandomInt(1, 100) <= R2I(udg_ChanceCrit) and GetUnitCurrentOrder(udg_DamageEventSource) != String2OrderIdBJ("blizzard") and GetUnitTypeId(udg_DamageEventSource) != 0x68303045 then
                                 udg_DamageEventAmount = udg_DamageEventAmount * 3.00
                                 udg_DamageEventAmountINT = R2I(udg_DamageEventAmount)
                                 TriggerExecute(gg_trg_Crit_Specialeffect)
@@ -18692,16 +11791,16 @@ function Trig_Damage_Effects_Actions
                                 SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
                                 SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
                                 SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.00)
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func016C() then
+                                if udg_ART[17] > 0 then
                                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) + 1 * I2R(udg_ART[17]))
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func017C() then
-                                    if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func017Func001C() then
+                                if udg_ART[21] > 0 then
+                                    if GetRandomInt(1, 100) <= 3 * udg_ART[21] then
                                         udg_AS_SeriesNumber = 4
                                         ConditionalTriggerExecute(gg_trg_Abilities_Effects)
                                     endif
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018C() then
+                                if udg_IG_ItemEnchantInt[2] > 0 then
                                     udg_Point = GetUnitLoc(udg_Arct)
                                     CreateNUnitsAtLoc(1, 0x68303045, Player(0), udg_Point, bj_UNIT_FACING)
                                     UnitApplyTimedLifeBJ(0.20, 0x42544C46, GetLastCreatedUnit())
@@ -18719,7 +11818,7 @@ function Trig_Damage_Effects_Actions
                                     DestroyGroup(udg_UnitGroup)
                                     ForGroupBJ(udg_PoisonGroup, function Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func018Func017A)
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func019C() then
+                                if udg_IG_ItemEnchantInt[3] > 0 then
                                     udg_Point = GetUnitLoc(udg_Arct)
                                     CreateNUnitsAtLoc(1, 0x68303045, Player(0), udg_Point, bj_UNIT_FACING)
                                     UnitApplyTimedLifeBJ(0.20, 0x42544C46, GetLastCreatedUnit())
@@ -18729,7 +11828,7 @@ function Trig_Damage_Effects_Actions
                                     SetUnitManaBJ(udg_DamageEventTarget, GetUnitStateSwap(UNIT_STATE_MANA, udg_DamageEventTarget) - 10.00)
                                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) + I2R(udg_CO_Power) / 3.00)
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func020C() then
+                                if udg_IG_ItemEnchantInt[4] > 0 then
                                     udg_Point = GetUnitLoc(udg_Arct)
                                     CreateNUnitsAtLoc(1, 0x68303045, Player(0), udg_Point, bj_UNIT_FACING)
                                     UnitApplyTimedLifeBJ(0.20, 0x42544C46, GetLastCreatedUnit())
@@ -18738,21 +11837,21 @@ function Trig_Damage_Effects_Actions
                                     IssueTargetOrderBJ(GetLastCreatedUnit(), "faeriefire", udg_DamageEventTarget)
                                     SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_DamageEventAmount / 2.00)
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func021C() then
+                                if udg_IG_ItemEnchantInt[5] > 0 then
                                     udg_Point = GetUnitLoc(udg_Arct)
                                     CreateNUnitsAtLoc(1, 0x68303045, Player(0), udg_Point, bj_UNIT_FACING)
                                     UnitApplyTimedLifeBJ(0.20, 0x42544C46, GetLastCreatedUnit())
                                     RemoveLocation(udg_Point)
                                     UnitAddAbilityBJ(0x41303446, GetLastCreatedUnit())
                                     IssueTargetOrderBJ(GetLastCreatedUnit(), "thunderbolt", udg_DamageEventTarget)
-                                    if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func021Func008C() then
+                                    if not udg_EnchantCritBool then
                                         udg_EnchantCritBool = true
                                         udg_ChanceCrit = udg_ChanceCrit + 5.00
                                         StartTimerBJ(udg_EnchantCritTimer, false, 5.00)
                                         MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 3, "Шанс разгрома: " + (I2S(R2I(udg_ChanceCrit)) + "%"))
                                     endif
                                 endif
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func022C() then
+                                if udg_IG_ItemEnchantInt[6] > 0 then
                                     udg_Point = GetUnitLoc(udg_DamageEventTarget)
                                     udg_UnitGroup = GetUnitsInRangeOfLocAll(300.00, udg_Point)
                                     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Arcane Nova.mdx")
@@ -18764,7 +11863,7 @@ function Trig_Damage_Effects_Actions
                                     DestroyGroup(udg_UnitGroup)
                                 endif
                             else
-                                if Trig_Damage_Effects_Func001Func002Func006Func002Func001Func001Func015Func002C() then
+                                if udg_DamageEventSource == udg_Arct and UnitHasBuffBJ(udg_DamageEventTarget, 0x42303046) then
                                     UnitDamageTargetBJ(udg_DamageEventTarget, udg_DamageEventSource, udg_DamageEventAmount, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
                                 endif
                             endif
@@ -18781,46 +11880,13 @@ function InitTrig_Damage_Effects
     TriggerAddCondition(gg_trg_Damage_Effects, Condition(function Trig_Damage_Effects_Conditions))
     TriggerAddAction(gg_trg_Damage_Effects, function Trig_Damage_Effects_Actions)
 endfunction
-function Trig_Unit_Indexer_Func005Func002C returns boolean
-    if not (udg_UnitIndexLock[udg_UDex] == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Unit_Indexer_Func005C returns boolean
-    if not (GetUnitUserData(udg_UDexUnits[udg_UDex]) == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Unit_Indexer_Func011Func003C returns boolean
-    if not (udg_UDexWasted == 15) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Unit_Indexer_Func011Func005C returns boolean
-    if not (udg_UDexRecycle == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Unit_Indexer_Func011C returns boolean
-    if not udg_UnitIndexerEnabled then
-        return false
-    endif
-    if not (GetUnitUserData(GetFilterUnit()) == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Unit_Indexer_Actions
     ExecuteFunc("InitializeUnitIndexer")
 endfunction
 function ClearUnitIndex
-    if Trig_Unit_Indexer_Func005C() then
+    if GetUnitUserData(udg_UDexUnits[udg_UDex]) == 0 then
         udg_UnitIndexLock[udg_UDex] = udg_UnitIndexLock[udg_UDex] - 1
-        if Trig_Unit_Indexer_Func005Func002C() then
+        if udg_UnitIndexLock[udg_UDex] == 0 then
             udg_UDexNext[udg_UDexPrev[udg_UDex]] = udg_UDexNext[udg_UDex]
             udg_UDexPrev[udg_UDexNext[udg_UDex]] = udg_UDexPrev[udg_UDex]
             udg_UDexPrev[udg_UDex] = 0
@@ -18836,9 +11902,9 @@ endfunction
 function IndexUnit returns boolean
     integer pdex = udg_UDex
     integer ndex
-    if Trig_Unit_Indexer_Func011C() then
+    if udg_UnitIndexerEnabled and GetUnitUserData(GetFilterUnit()) == 0 then
         udg_UDexWasted = udg_UDexWasted + 1
-        if Trig_Unit_Indexer_Func011Func003C() then
+        if udg_UDexWasted == 15 then
             udg_UDexWasted = 0
             udg_UDex = udg_UDexNext[0]
             loop
@@ -18848,7 +11914,7 @@ function IndexUnit returns boolean
                 udg_UDex = ndex
             endloop
         endif
-        if Trig_Unit_Indexer_Func011Func005C() then
+        if udg_UDexRecycle == 0 then
             udg_UDex = udg_UDexGen + 1
             udg_UDexGen = udg_UDex
         else
@@ -18892,90 +11958,12 @@ function InitTrig_Unit_Indexer
     gg_trg_Unit_Indexer = CreateTrigger()
     TriggerAddAction(gg_trg_Unit_Indexer, function Trig_Unit_Indexer_Actions)
 endfunction
-function Trig_Damage_Engine_Func009C returns boolean
-    if not (not IsUnitType(udg_TempUnit, UNIT_TYPE_STRUCTURE)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func044C returns boolean
-    if not (udg_DamageEventAmount == 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func049Func002Func003C returns boolean
-    if not udg_DamageEventExplodesUnit then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func049Func002Func008Func004C returns boolean
-    if not (udg_DmgEvN == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func049Func002Func008C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_DamageEventTarget) < udg_DmgEvLife) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func049Func002C returns boolean
-    if not (udg_DamageEventAmount > udg_DamageEventPrevAmt) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func049C returns boolean
-    if not (udg_DamageEventAmount != udg_DamageEventPrevAmt) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func081C returns boolean
-    if not (udg_DamageEvent == 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func092Func006Func003Func007C returns boolean
-    if not udg_UnitDamageRegistered[udg_UDex] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func092Func006Func003C returns boolean
-    if not (udg_DamageEventsWasted == 15) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func092Func006C returns boolean
-    if not udg_UnitDamageRegistered[udg_UDex] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Damage_Engine_Func092C returns boolean
-    if not (udg_UnitIndexEvent == 1.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Damage_Engine_Actions
     udg_DamageBlockingAbility = 0x41303032
     udg_DamageTypeSpell = 1
     udg_DamageTypeDOT = 2
     udg_DamageTypeRanged = 3
     ExecuteFunc("InitDamageEvent")
-endfunction
-function DmgEvFilter returns boolean
-    if Trig_Damage_Engine_Func009C() then
-        return true
-    endif
-    return false
 endfunction
 function DmgEvRemoveAbilities
     real r
@@ -19006,7 +11994,7 @@ function FireDmgEv
     udg_DamageEventPrevAmt = udg_DamageEventAmount
     udg_DamageEventExplodesUnit = false
     udg_DamageEventOverride = false
-    if Trig_Damage_Engine_Func044C() then
+    if udg_DamageEventAmount == 0.00 then
         udg_DamageEvent = 2.00
     else
         udg_DamageModifierEvent = 1.00
@@ -19016,12 +12004,12 @@ function FireDmgEv
         UnitAddAbilityBJ(udg_DamageBlockingAbility, udg_DamageEventTarget)
         SetWidgetLife(udg_DamageEventTarget, life + GetWidgetLife(udg_DamageEventTarget) - pain)
     endif
-    if Trig_Damage_Engine_Func049C() then
+    if udg_DamageEventAmount != udg_DamageEventPrevAmt then
         udg_DmgEvLife = GetUnitStateSwap(UNIT_STATE_LIFE, udg_DamageEventTarget) + (udg_DamageEventPrevAmt - udg_DamageEventAmount)
-        if Trig_Damage_Engine_Func049Func002C() then
+        if udg_DamageEventAmount > udg_DamageEventPrevAmt then
             SetUnitLifeBJ(udg_DamageEventTarget, RMaxBJ(0.41, udg_DmgEvLife))
             if udg_DmgEvLife <= .405 then
-                if Trig_Damage_Engine_Func049Func002Func003C() then
+                if udg_DamageEventExplodesUnit then
                     SetUnitExplodedBJ(udg_DamageEventTarget, true)
                 endif
                 DisableTrigger(udg_DamageEventTrigger)
@@ -19029,11 +12017,11 @@ function FireDmgEv
                 EnableTrigger(udg_DamageEventTrigger)
             endif
         else
-            if Trig_Damage_Engine_Func049Func002Func008C() then
+            if GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_DamageEventTarget) < udg_DmgEvLife then
                 UnitAddAbilityBJ(udg_DamageBlockingAbility, udg_DamageEventTarget)
                 udg_DmgEvStack[udg_DmgEvN] = udg_DamageEventTarget
                 udg_DmgEvN = udg_DmgEvN + 1
-                if Trig_Damage_Engine_Func049Func002Func008Func004C() then
+                if udg_DmgEvN == 1 then
                     TimerStart(udg_DmgEvTimer, 0, false, function DmgEvRemoveAbilities)
                 endif
             endif
@@ -19067,7 +12055,7 @@ function FireRecursiveDmgEv
     udg_DamageEventTarget = t
 endfunction
 function OnDmgEv returns boolean
-    if Trig_Damage_Engine_Func081C() then
+    if udg_DamageEvent == 0.00 then
         udg_DmgTypPrev = udg_DamageEventType
         DmgEvSetVars()
         FireDmgEv()
@@ -19085,24 +12073,24 @@ function CreateDmgEv
 endfunction
 function SetupDmgEv returns boolean
     integer pdex = udg_UDex
-    if Trig_Damage_Engine_Func092C() then
+    if udg_UnitIndexEvent == 1.00 then
         udg_TempUnit = udg_UDexUnits[udg_UDex]
-        if GetUnitAbilityLevel(udg_TempUnit, 0x416C6F63) == 0 and DmgEvFilter() then
+        if GetUnitAbilityLevel(udg_TempUnit, 0x416C6F63) == 0 and not IsUnitType(udg_TempUnit, UNIT_TYPE_STRUCTURE) then
             udg_UnitDamageRegistered[udg_UDex] = true
             TriggerRegisterUnitEvent(udg_DamageEventTrigger, udg_TempUnit, EVENT_UNIT_DAMAGED)
         endif
     else
-        if Trig_Damage_Engine_Func092Func006C() then
+        if udg_UnitDamageRegistered[udg_UDex] then
             udg_UnitDamageRegistered[udg_UDex] = false
             udg_DamageEventsWasted = udg_DamageEventsWasted + 1
-            if Trig_Damage_Engine_Func092Func006Func003C() then
+            if udg_DamageEventsWasted == 15 then
                 udg_DamageEventsWasted = 0
                 DestroyTrigger(udg_DamageEventTrigger)
                 CreateDmgEv()
                 udg_UDex = udg_UDexNext[0]
                 loop
                     exitwhen udg_UDex == 0
-                    if Trig_Damage_Engine_Func092Func006Func003Func007C() then
+                    if udg_UnitDamageRegistered[udg_UDex] then
                         TriggerRegisterUnitEvent(udg_DamageEventTrigger, udg_UDexUnits[udg_UDex], EVENT_UNIT_DAMAGED)
                     endif
                     udg_UDex = udg_UDexNext[udg_UDex]
@@ -19139,57 +12127,27 @@ function InitTrig_Crit_Specialeffect
     gg_trg_Crit_Specialeffect = CreateTrigger()
     TriggerAddAction(gg_trg_Crit_Specialeffect, function Trig_Crit_Specialeffect_Actions)
 endfunction
-function Trig_Augment_Info_Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_n009_0061) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Info_Func001Func007Func001Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h012_0013) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Info_Func001Func007Func001C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h012_0011) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Info_Func001Func007C returns boolean
-    if not (GetTriggerUnit() == gg_unit_h012_0012) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Info_Func001C returns boolean
-    if not (GetUnitTypeId(GetTriggerUnit()) == 0x68303132) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Augment_Info_Actions
-    if Trig_Augment_Info_Func001C() then
+    if GetUnitTypeId(GetTriggerUnit()) == 0x68303132 then
         udg_Target = GetTriggerUnit()
         RemoveLocation(udg_TargetPoint)
         udg_TargetPoint = GetUnitLoc(udg_Target)
         ClearTextMessagesBJ(GetPlayersAll())
         udg_AugmentValue = GetUnitUserData(udg_Target)
-        if Trig_Augment_Info_Func001Func007C() then
+        if GetTriggerUnit() == gg_unit_h012_0012 then
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4699")
         else
-            if Trig_Augment_Info_Func001Func007Func001C() then
+            if GetTriggerUnit() == gg_unit_h012_0011 then
                 DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4698")
             else
-                if Trig_Augment_Info_Func001Func007Func001Func001C() then
+                if GetTriggerUnit() == gg_unit_h012_0013 then
                     DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_4697")
                 endif
             endif
         endif
         DisplayTimedTextToForce(GetPlayersAll(), 5.00, "Стоимость: " + I2S(udg_AugmentCost[udg_AugmentValue]))
     else
-        if Trig_Augment_Info_Func001Func001C() then
+        if GetTriggerUnit() == gg_unit_n009_0061 then
             ClearTextMessagesBJ(GetPlayersAll())
         endif
     endif
@@ -19200,37 +12158,10 @@ function InitTrig_Augment_Info
     TriggerAddAction(gg_trg_Augment_Info, function Trig_Augment_Info_Actions)
 endfunction
 function Trig_Augment_Buy_Conditions returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303047) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Buy_Func001Func010Func001Func001C returns boolean
-    if not (udg_Target == gg_unit_h012_0013) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Buy_Func001Func010Func001C returns boolean
-    if not (udg_Target == gg_unit_h012_0011) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Buy_Func001Func010C returns boolean
-    if not (udg_Target == gg_unit_h012_0012) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Augment_Buy_Func001C returns boolean
-    if not (GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) >= udg_AugmentCost[udg_AugmentValue]) then
-        return false
-    endif
-    return true
+    return GetItemTypeId(GetSoldItem()) == 0x49303047
 endfunction
 function Trig_Augment_Buy_Actions
-    if Trig_Augment_Buy_Func001C() then
+    if GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) >= udg_AugmentCost[udg_AugmentValue] then
         udg_AugmentValue = GetUnitUserData(udg_Target)
         udg_AugmentLevel[udg_AugmentValue] = udg_AugmentLevel[udg_AugmentValue] + 1
         DestroyTextTagBJ(udg_GiftText[udg_AugmentValue])
@@ -19240,15 +12171,15 @@ function Trig_Augment_Buy_Actions
         udg_GiftText[udg_AugmentValue] = GetLastCreatedTextTag()
         udg_AugmentPrice = udg_AugmentCost[udg_AugmentValue]
         ClearTextMessagesBJ(GetPlayersAll())
-        if Trig_Augment_Buy_Func001Func010C() then
+        if udg_Target == gg_unit_h012_0012 then
             ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
             DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_5838")
         else
-            if Trig_Augment_Buy_Func001Func010Func001C() then
+            if udg_Target == gg_unit_h012_0011 then
                 ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                 DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_5837")
             else
-                if Trig_Augment_Buy_Func001Func010Func001Func001C() then
+                if udg_Target == gg_unit_h012_0013 then
                     ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 1)
                     DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_5836")
                 endif
@@ -19269,10 +12200,7 @@ function InitTrig_Augment_Buy
     TriggerAddAction(gg_trg_Augment_Buy, function Trig_Augment_Buy_Actions)
 endfunction
 function Trig_WhosYourDaddy_Conditions returns boolean
-    if not (GetTriggerUnit() == udg_AntiCheatUnit[2]) then
-        return false
-    endif
-    return true
+    return GetTriggerUnit() == udg_AntiCheatUnit[2]
 endfunction
 function Trig_WhosYourDaddy_Actions
     CustomDefeatBJ(Player(0), "TRIGSTR_3881")
@@ -19284,10 +12212,7 @@ function InitTrig_WhosYourDaddy
     TriggerAddAction(gg_trg_WhosYourDaddy, function Trig_WhosYourDaddy_Actions)
 endfunction
 function Trig_GreedIsGood_Conditions returns boolean
-    if not (GetPlayerState(Player(10), PLAYER_STATE_RESOURCE_GOLD) > 0) then
-        return false
-    endif
-    return true
+    return GetPlayerState(Player(10), PLAYER_STATE_RESOURCE_GOLD) > 0
 endfunction
 function Trig_GreedIsGood_Actions
     CustomDefeatBJ(Player(0), "TRIGSTR_3879")
@@ -19355,14 +12280,8 @@ function InitTrig_Camera_Boss
     TriggerRegisterTimerEventPeriodic(gg_trg_Camera_Boss, 0.04)
     TriggerAddAction(gg_trg_Camera_Boss, function Trig_Camera_Boss_Actions)
 endfunction
-function Trig_Camera_Angle_Increase_Func001C returns boolean
-    if not (R2I(udg_CameraTurn) < 360) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Camera_Angle_Increase_Actions
-    if Trig_Camera_Angle_Increase_Func001C() then
+    if R2I(udg_CameraTurn) < 360 then
         udg_CameraTurn = udg_CameraTurn + 20.00
     endif
 endfunction
@@ -19372,14 +12291,8 @@ function InitTrig_Camera_Angle_Increase
     TriggerRegisterPlayerKeyEventBJ(gg_trg_Camera_Angle_Increase, Player(0), bj_KEYEVENTTYPE_DEPRESS, bj_KEYEVENTKEY_RIGHT)
     TriggerAddAction(gg_trg_Camera_Angle_Increase, function Trig_Camera_Angle_Increase_Actions)
 endfunction
-function Trig_Camera_Angle_Decrease_Func001C returns boolean
-    if not (R2I(udg_CameraTurn) > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Camera_Angle_Decrease_Actions
-    if Trig_Camera_Angle_Decrease_Func001C() then
+    if R2I(udg_CameraTurn) > 0 then
         udg_CameraTurn = udg_CameraTurn - 20.00
     endif
 endfunction
@@ -19389,14 +12302,8 @@ function InitTrig_Camera_Angle_Decrease
     TriggerRegisterPlayerKeyEventBJ(gg_trg_Camera_Angle_Decrease, Player(0), bj_KEYEVENTTYPE_DEPRESS, bj_KEYEVENTKEY_LEFT)
     TriggerAddAction(gg_trg_Camera_Angle_Decrease, function Trig_Camera_Angle_Decrease_Actions)
 endfunction
-function Trig_Camera_Increase_Func001C returns boolean
-    if not (udg_CameraDistance < udg_CameraMax) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Camera_Increase_Actions
-    if Trig_Camera_Increase_Func001C() then
+    if udg_CameraDistance < udg_CameraMax then
         udg_CameraDistance = udg_CameraDistance + 100
     endif
 endfunction
@@ -19406,14 +12313,8 @@ function InitTrig_Camera_Increase
     TriggerRegisterPlayerKeyEventBJ(gg_trg_Camera_Increase, Player(0), bj_KEYEVENTTYPE_DEPRESS, bj_KEYEVENTKEY_DOWN)
     TriggerAddAction(gg_trg_Camera_Increase, function Trig_Camera_Increase_Actions)
 endfunction
-function Trig_Camera_Decrease_Func001C returns boolean
-    if not (udg_CameraDistance > udg_CameraMin) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Camera_Decrease_Actions
-    if Trig_Camera_Decrease_Func001C() then
+    if udg_CameraDistance > udg_CameraMin then
         udg_CameraDistance = udg_CameraDistance - 100
     endif
 endfunction
@@ -19422,54 +12323,6 @@ function InitTrig_Camera_Decrease
     DisableTrigger(gg_trg_Camera_Decrease)
     TriggerRegisterPlayerKeyEventBJ(gg_trg_Camera_Decrease, Player(0), bj_KEYEVENTTYPE_DEPRESS, bj_KEYEVENTKEY_UP)
     TriggerAddAction(gg_trg_Camera_Decrease, function Trig_Camera_Decrease_Actions)
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002Func002Func005Func004Func002C returns boolean
-    if not udg_EM_BossCreate[2] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002Func002Func005Func004C returns boolean
-    if not udg_EM_BossCreate[3] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002Func002Func005Func006C returns boolean
-    if not udg_ER_Logic then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002Func002Func005C returns boolean
-    if not udg_EM_BossRoom then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002Func002C returns boolean
-    if not udg_CS_Bool then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009Func002C returns boolean
-    if not udg_OnkieRoom then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func009C returns boolean
-    if not udg_EnchantingRoom then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Trees_Camera_Off_Func018C returns boolean
-    if not udg_Tutorial[3] then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Trees_Camera_Off_Actions
     CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 1.50, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
@@ -19480,40 +12333,40 @@ function Trig_Trees_Camera_Off_Actions
     EnableTrigger(gg_trg_Camera_Fix)
     EnableTrigger(gg_trg_Leave_Hero_Regions)
     AddUnitAnimationPropertiesBJ(false, "gold", gg_unit_H000_0004)
-    if Trig_Trees_Camera_Off_Func009C() then
+    if udg_EnchantingRoom then
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Cavern)
         udg_Point = GetRectCenter(gg_rct_Enchanting_Room_Enter)
         udg_Camera = gg_cam_Enchanting_Cavern
     else
-        if Trig_Trees_Camera_Off_Func009Func002C() then
+        if udg_OnkieRoom then
             SetCameraBoundsToRect(gg_rct_Camera_Bounds_Onkie)
             udg_Point = GetRectCenter(gg_rct_Onkie_Room_Enter)
             udg_Camera = gg_cam_Onkie_Room
         else
             SetCameraBoundsToRect(GetPlayableMapRect())
-            if Trig_Trees_Camera_Off_Func009Func002Func002C() then
+            if udg_CS_Bool then
                 ConditionalTriggerExecute(gg_trg_Coliseum_Start)
                 udg_Point = GetRectCenter(gg_rct_Coliseum_Enter)
                 CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 3.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
             else
-                if Trig_Trees_Camera_Off_Func009Func002Func002Func005C() then
+                if udg_EM_BossRoom then
                     SetCameraBoundsToRect(GetPlayableMapRect())
                     CinematicFadeBJ(bj_CINEFADETYPE_FADEOUT, 0.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
                     udg_Point = GetRectCenter(gg_rct_Boss_Room_Enter)
-                    if Trig_Trees_Camera_Off_Func009Func002Func002Func005Func004C() then
+                    if udg_EM_BossCreate[3] then
                         RemoveLocation(udg_Point)
                         udg_Point = GetRectCenter(gg_rct_Boss_3_Room_Enter)
                         EnableTrigger(gg_trg_Camera_Boss)
                     else
                         EnableTrigger(gg_trg_Camera_Hero)
-                        if Trig_Trees_Camera_Off_Func009Func002Func002Func005Func004Func002C() then
+                        if udg_EM_BossCreate[2] then
                             RemoveLocation(udg_Point)
                             udg_Point = GetRectCenter(gg_rct_Boss_2_Room_Enter)
                         endif
                     endif
                     DisableTrigger(gg_trg_Camera_Fix)
                 else
-                    if Trig_Trees_Camera_Off_Func009Func002Func002Func005Func006C() then
+                    if udg_ER_Logic then
                         udg_Point = GetRectCenter(gg_rct_Arena_Enter)
                         EnableTrigger(gg_trg_Camera_Hero)
                         DisableTrigger(gg_trg_Camera_Fix)
@@ -19534,7 +12387,7 @@ function Trig_Trees_Camera_Off_Actions
     udg_CameraDistance = 1700
     udg_CameraAngle = 300
     TriggerSleepAction(0.10)
-    if Trig_Trees_Camera_Off_Func018C() then
+    if udg_Tutorial[3] then
         ConditionalTriggerExecute(gg_trg_Tutorial02)
     endif
     DisableTrigger(GetTriggeringTrigger())
@@ -19582,88 +12435,7 @@ function InitTrig_Trees_Choose_ESC
     TriggerAddAction(gg_trg_Trees_Choose_ESC, function Trig_Trees_Choose_ESC_Actions)
 endfunction
 function Trig_Enter_Regions_Conditions returns boolean
-    if not (GetEnteringUnit() == gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func007C returns boolean
-    if not IsUnitInRegion(udg_Region1, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func008C returns boolean
-    if not IsUnitInRegion(udg_Region2, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func009C returns boolean
-    if not IsUnitInRegion(udg_Region10, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func010Func003C returns boolean
-    if not udg_TutorialHintsOn then
-        return false
-    endif
-    if not (not udg_TutorialHint[6]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func010C returns boolean
-    if not IsUnitInRegion(udg_Region11, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func011Func010C returns boolean
-    if not udg_Tutorial[1] then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func011C returns boolean
-    if not IsUnitInRegion(udg_Region9, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func012C returns boolean
-    if not IsUnitInRegion(udg_Region4, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func013Func003C returns boolean
-    if not udg_TutorialHintsOn then
-        return false
-    endif
-    if not (not udg_TutorialHint[1]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func013C returns boolean
-    if not IsUnitInRegion(udg_Region5, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func014C returns boolean
-    if not IsUnitInRegion(udg_Region8, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Enter_Regions_Func015C returns boolean
-    if not IsUnitInRegion(udg_Region7, gg_unit_H000_0004) then
-        return false
-    endif
-    return true
+    return GetEnteringUnit() == gg_unit_H000_0004
 endfunction
 function Trig_Enter_Regions_Func018002
     RemoveUnit(GetEnumUnit())
@@ -19678,25 +12450,25 @@ function Trig_Enter_Regions_Actions
     DisableTrigger(gg_trg_Artefactorium_Damage)
     SetTerrainFogExBJ(0, 1100.00, 15000.00, 0.50, 0.00, 20.00, 100)
     SetUnitManaPercentBJ(udg_Arct, 100)
-    if Trig_Enter_Regions_Func007C() then
+    if IsUnitInRegion(udg_Region1, gg_unit_H000_0004) then
         SetCameraBoundsToRect(gg_rct_Camera_Bound_Meditate)
         AddUnitAnimationPropertiesBJ(true, "gold", gg_unit_H000_0004)
         udg_Camera = gg_cam_Camera_Abilities
         EnableTrigger(gg_trg_Trees_Choose_ESC)
         DisplayTimedTextToForce(GetPlayersAll(), 5.00, "TRIGSTR_3849")
     endif
-    if Trig_Enter_Regions_Func008C() then
+    if IsUnitInRegion(udg_Region2, gg_unit_H000_0004) then
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Workshop_2)
         udg_Camera = gg_cam_Camera_Workshop_2
     endif
-    if Trig_Enter_Regions_Func009C() then
+    if IsUnitInRegion(udg_Region10, gg_unit_H000_0004) then
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Workshop)
         udg_Camera = gg_cam_Camera_Workshop
     endif
-    if Trig_Enter_Regions_Func010C() then
+    if IsUnitInRegion(udg_Region11, gg_unit_H000_0004) then
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Workshop_1)
         udg_Camera = gg_cam_Camera_Workshop_1
-        if Trig_Enter_Regions_Func010Func003C() then
+        if udg_TutorialHintsOn and not udg_TutorialHint[6] then
             udg_TutorialHint[6] = true
             DialogClearBJ(udg_TeleportDialog)
             DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_5348")
@@ -19724,7 +12496,7 @@ function Trig_Enter_Regions_Actions
         EnableTrigger(gg_trg_Core_Item_Pickup)
         DisableTrigger(gg_trg_Item_Pickup)
     endif
-    if Trig_Enter_Regions_Func011C() then
+    if IsUnitInRegion(udg_Region9, gg_unit_H000_0004) then
         SetDayNightModels("DNCLordaeronTerrain.mdx", "DNCLordaeronUnit.mdx")
         SetCameraBoundsToRect(gg_rct_Camera_Bound_Portal)
         udg_Camera = gg_cam_Camera_Portal_Room
@@ -19734,12 +12506,12 @@ function Trig_Enter_Regions_Actions
         udg_Point = GetRectCenter(gg_rct_Trees_Leave)
         SetUnitFacingToFaceLocTimed(GetEnteringUnit(), udg_Point, 0)
         RemoveLocation(udg_Point)
-        if Trig_Enter_Regions_Func011Func010C() then
+        if udg_Tutorial[1] then
             TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_hrif_0000, "TRIGSTR_4783", gg_snd_8F, "TRIGSTR_4784", bj_TIMETYPE_ADD, 0.00, false)
             udg_Tutorial[1] = false
         endif
     endif
-    if Trig_Enter_Regions_Func012C() then
+    if IsUnitInRegion(udg_Region4, gg_unit_H000_0004) then
         SetDayNightModels("DNCLordaeronTerrain.mdx", "DNCLordaeronUnit.mdx")
         SetTerrainFogExBJ(0, 1500.00, 10000.00, 0.50, 0.00, 50.00, 100)
         SetCameraBoundsToRect(gg_rct_Camera_Bounds_Workshop)
@@ -19751,10 +12523,10 @@ function Trig_Enter_Regions_Actions
         SetUnitFacingToFaceLocTimed(GetEnteringUnit(), udg_Point, 0)
         RemoveLocation(udg_Point)
     endif
-    if Trig_Enter_Regions_Func013C() then
+    if IsUnitInRegion(udg_Region5, gg_unit_H000_0004) then
         SetCameraBoundsToRect(gg_rct_Camera_Bound_Gate)
         udg_Camera = gg_cam_Camera_Portal
-        if Trig_Enter_Regions_Func013Func003C() then
+        if udg_TutorialHintsOn and not udg_TutorialHint[1] then
             udg_TutorialHint[1] = true
             DialogClearBJ(udg_TeleportDialog)
             DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_5100")
@@ -19763,7 +12535,7 @@ function Trig_Enter_Regions_Actions
             DialogDisplayBJ(true, udg_TeleportDialog, Player(0))
         endif
     endif
-    if Trig_Enter_Regions_Func014C() then
+    if IsUnitInRegion(udg_Region8, gg_unit_H000_0004) then
         SuspendHeroXPBJ(false, udg_Arct)
         SetDayNightModels("Environment\\DNC\\DNCLordaeron\\DNCLordaeronTerrain\\DNCLordaeronTerrain.mdl", "Environment\\DNC\\DNCLordaeron\\DNCLordaeronUnit\\DNCLordaeronUnit.mdl")
         LeaderboardDisplayBJ(true, udg_CO_ComboBoard)
@@ -19783,7 +12555,7 @@ function Trig_Enter_Regions_Actions
         SetPlayerAbilityAvailableBJ(true, 0x41303530, Player(0))
         EnableTrigger(gg_trg_Artefactorium_Damage)
     endif
-    if Trig_Enter_Regions_Func015C() then
+    if IsUnitInRegion(udg_Region7, gg_unit_H000_0004) then
         SetDayNightModels("DNCLordaeronTerrain.mdx", "DNCLordaeronUnit.mdx")
         SetTerrainFogExBJ(0, 1500.00, 10000.00, 0.50, 0.00, 50.00, 100)
         LeaderboardDisplayBJ(false, udg_CO_ComboBoard)
@@ -19827,10 +12599,7 @@ function InitTrig_Enter_Regions
     TriggerAddAction(gg_trg_Enter_Regions, function Trig_Enter_Regions_Actions)
 endfunction
 function Trig_Leave_Hero_Regions_Conditions returns boolean
-    if not (GetLeavingUnit() == udg_Arct) then
-        return false
-    endif
-    return true
+    return GetLeavingUnit() == udg_Arct
 endfunction
 function Trig_Leave_Hero_Regions_Actions
     SetCameraBoundsToRect(gg_rct_Camera_Bound_Portal)
@@ -19847,16 +12616,7 @@ function InitTrig_Leave_Hero_Regions
     TriggerAddAction(gg_trg_Leave_Hero_Regions, function Trig_Leave_Hero_Regions_Actions)
 endfunction
 function Trig_Leave_Core_Conditions returns boolean
-    if not (GetLeavingUnit() == udg_Arct) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Leave_Core_Func006C returns boolean
-    if not udg_AutosaveBool then
-        return false
-    endif
-    return true
+    return GetLeavingUnit() == udg_Arct
 endfunction
 function Trig_Leave_Core_Actions
     SetCameraBoundsToRect(gg_rct_Camera_Bounds_Workshop)
@@ -19864,7 +12624,7 @@ function Trig_Leave_Core_Actions
     CameraSetupApplyForceDuration(udg_Camera, true, 0.00)
     EnableTrigger(gg_trg_Item_Pickup)
     DisableTrigger(gg_trg_Core_Item_Pickup)
-    if Trig_Leave_Core_Func006C() then
+    if udg_AutosaveBool then
         udg_AutosaveBool = false
         EnableTrigger(gg_trg_Core_Autosave)
         udg_Autosave = GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD)
@@ -19923,32 +12683,8 @@ function InitTrig_Hero_Levelup
     TriggerRegisterUnitEvent(gg_trg_Hero_Levelup, gg_unit_H000_0004, EVENT_UNIT_HERO_LEVEL)
     TriggerAddAction(gg_trg_Hero_Levelup, function Trig_Hero_Levelup_Actions)
 endfunction
-function Trig_Dummy_Remove_Func002C returns boolean
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303039 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303045 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303034 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303133 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303134 then
-        return true
-    endif
-    if GetUnitTypeId(GetTriggerUnit()) == 0x68303035 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Dummy_Remove_Conditions returns boolean
-    if not Trig_Dummy_Remove_Func002C() then
-        return false
-    endif
-    return true
+    return GetUnitTypeId(GetTriggerUnit()) == 0x68303039 or GetUnitTypeId(GetTriggerUnit()) == 0x68303045 or GetUnitTypeId(GetTriggerUnit()) == 0x68303034 or GetUnitTypeId(GetTriggerUnit()) == 0x68303133 or GetUnitTypeId(GetTriggerUnit()) == 0x68303134 or GetUnitTypeId(GetTriggerUnit()) == 0x68303035
 endfunction
 function Trig_Dummy_Remove_Actions
     RemoveUnit(GetTriggerUnit())
@@ -19959,35 +12695,17 @@ function InitTrig_Dummy_Remove
     TriggerAddCondition(gg_trg_Dummy_Remove, Condition(function Trig_Dummy_Remove_Conditions))
     TriggerAddAction(gg_trg_Dummy_Remove, function Trig_Dummy_Remove_Actions)
 endfunction
-function Trig_Music_Edemium_Func004Func002Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Music_Edemium_Func004Func002C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Music_Edemium_Func004C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Music_Edemium_Actions
     StopMusicBJ(false)
     ClearMapMusicBJ()
     udg_RandomNumber = GetRandomInt(1, 4)
-    if Trig_Music_Edemium_Func004C() then
+    if udg_RandomNumber == 1 then
         PlayMusic("/Edemium/MusicEdemium1.mp3")
     else
-        if Trig_Music_Edemium_Func004Func002C() then
+        if udg_RandomNumber == 2 then
             PlayMusic("/Edemium/MusicEdemium2.mp3")
         else
-            if Trig_Music_Edemium_Func004Func002Func001C() then
+            if udg_RandomNumber == 3 then
                 PlayMusic("/Edemium/MusicEdemium3.mp3")
             else
                 PlayMusic("/Edemium/MusicEdemium4.mp3")
@@ -19999,35 +12717,17 @@ function InitTrig_Music_Edemium
     gg_trg_Music_Edemium = CreateTrigger()
     TriggerAddAction(gg_trg_Music_Edemium, function Trig_Music_Edemium_Actions)
 endfunction
-function Trig_Music_Castle_Func004Func001Func001C returns boolean
-    if not (udg_RandomNumber == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Music_Castle_Func004Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Music_Castle_Func004C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Music_Castle_Actions
     StopMusicBJ(false)
     ClearMapMusicBJ()
     udg_RandomNumber = GetRandomInt(1, 4)
-    if Trig_Music_Castle_Func004C() then
+    if udg_RandomNumber == 1 then
         PlayMusic("/Edemium/MusicCastle1.mp3")
     else
-        if Trig_Music_Castle_Func004Func001C() then
+        if udg_RandomNumber == 2 then
             PlayMusic("/Edemium/MusicCastle2.mp3")
         else
-            if Trig_Music_Castle_Func004Func001Func001C() then
+            if udg_RandomNumber == 3 then
                 PlayMusic("/Edemium/MusicCastle3.mp3")
             else
                 PlayMusic("/Edemium/MusicCastle4.mp3")
@@ -20048,31 +12748,16 @@ function InitTrig_Trees_Specialeffects
     gg_trg_Trees_Specialeffects = CreateTrigger()
     TriggerAddAction(gg_trg_Trees_Specialeffects, function Trig_Trees_Specialeffects_Actions)
 endfunction
-function Trig_Tile_Damage_Func002Func003C returns boolean
-    if not (GetTerrainTypeBJ(udg_Point) == 0x446C6176) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Tile_Damage_Func002C returns boolean
-    if not (not UnitHasBuffBJ(udg_Arct, 0x42486473)) then
-        return false
-    endif
-    if not (GetTerrainTypeBJ(udg_Point) == 0x43706F73) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Tile_Damage_Actions
     udg_Point = GetUnitLoc(udg_Arct)
-    if Trig_Tile_Damage_Func002C() then
+    if not UnitHasBuffBJ(udg_Arct, 0x42486473) and GetTerrainTypeBJ(udg_Point) == 0x43706F73 then
         udg_AbilityPower = 15.00
         udg_AbilityPower = udg_AbilityPower * I2R(udg_Difficulty)
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) - udg_AbilityPower)
         AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "Abilities\\Weapons\\snapMissile\\snapMissile.mdl")
         DestroyEffectBJ(GetLastCreatedEffectBJ())
     else
-        if Trig_Tile_Damage_Func002Func003C() then
+        if GetTerrainTypeBJ(udg_Point) == 0x446C6176 then
             udg_AbilityPower = 25.00
             udg_AbilityPower = udg_AbilityPower * I2R(udg_Difficulty)
             SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) - udg_AbilityPower)
@@ -20088,43 +12773,25 @@ function InitTrig_Tile_Damage
     TriggerRegisterTimerEventPeriodic(gg_trg_Tile_Damage, 0.75)
     TriggerAddAction(gg_trg_Tile_Damage, function Trig_Tile_Damage_Actions)
 endfunction
-function Trig_Fade_Loop_Func001Func005C returns boolean
-    if not udg_TempBool then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Fade_Loop_Func001Func006C returns boolean
-    if not GetBooleanOr(GetBooleanAnd(udg_TempBool, LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) <= LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeEnd"), udg_FadeSystemHash)), GetBooleanAnd(not udg_TempBool, LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) >= LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeEnd"), udg_FadeSystemHash))) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Fade_Loop_Func001A
     udg_TempUnit = GetEnumUnit()
     udg_FadeUnitKey = GetHandleId(udg_TempUnit)
     udg_TempBool = LoadBooleanBJ(udg_FadeUnitKey, StringHashBJ("FadeIn"), udg_FadeSystemHash)
     SetUnitVertexColorBJ(udg_TempUnit, 100.00, 100.00, 100.00, LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash))
-    if Trig_Fade_Loop_Func001Func005C() then
+    if udg_TempBool then
         SaveRealBJ(LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) - LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeSpeed"), udg_FadeSystemHash), udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash)
     else
         SaveRealBJ(LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) + LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeSpeed"), udg_FadeSystemHash), udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash)
     endif
-    if Trig_Fade_Loop_Func001Func006C() then
+    if GetBooleanOr(GetBooleanAnd(udg_TempBool, LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) <= LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeEnd"), udg_FadeSystemHash)), GetBooleanAnd(not udg_TempBool, LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeStart"), udg_FadeSystemHash) >= LoadRealBJ(udg_FadeUnitKey, StringHashBJ("FadeEnd"), udg_FadeSystemHash))) then
         GroupRemoveUnitSimple(udg_TempUnit, udg_FadeSystemGroup)
         RemoveUnit(udg_TempUnit)
         FlushChildHashtableBJ(udg_FadeUnitKey, udg_FadeSystemHash)
     endif
 endfunction
-function Trig_Fade_Loop_Func002C returns boolean
-    if not (CountUnitsInGroup(udg_FadeSystemGroup) == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Fade_Loop_Actions
     ForGroupBJ(udg_FadeSystemGroup, function Trig_Fade_Loop_Func001A)
-    if Trig_Fade_Loop_Func002C() then
+    if CountUnitsInGroup(udg_FadeSystemGroup) == 0 then
         DisableTrigger(GetTriggeringTrigger())
     endif
 endfunction
@@ -20134,16 +12801,10 @@ function InitTrig_Fade_Loop
     TriggerRegisterTimerEventPeriodic(gg_trg_Fade_Loop, 0.05)
     TriggerAddAction(gg_trg_Fade_Loop, function Trig_Fade_Loop_Actions)
 endfunction
-function Trig_Edemium_Transparent_Func004C returns boolean
-    if not (udg_Transparent <= 0.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemium_Transparent_Actions
     udg_Transparent = udg_Transparent - 4.00
     SetUnitVertexColorBJ(udg_Arct, 100, 100, 100, udg_Transparent)
-    if Trig_Edemium_Transparent_Func004C() then
+    if udg_Transparent <= 0.00 then
         DisableTrigger(GetTriggeringTrigger())
     endif
 endfunction
@@ -20153,23 +12814,11 @@ function InitTrig_Edemium_Transparent
     TriggerRegisterTimerEventPeriodic(gg_trg_Edemium_Transparent, 0.10)
     TriggerAddAction(gg_trg_Edemium_Transparent, function Trig_Edemium_Transparent_Actions)
 endfunction
-function Trig_Follower_Movement_Func001Func001Func003C returns boolean
-    if not (DistanceBetweenPoints(udg_Point, udg_Point2) >= 400.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Follower_Movement_Func001Func001C returns boolean
-    if not (CountUnitsInGroup(udg_FollowersGroup) > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Follower_Movement_Func001A
-    if Trig_Follower_Movement_Func001Func001C() then
+    if CountUnitsInGroup(udg_FollowersGroup) > 0 then
         udg_Point = GetUnitLoc(udg_Arct)
         udg_Point2 = GetUnitLoc(GetEnumUnit())
-        if Trig_Follower_Movement_Func001Func001Func003C() then
+        if DistanceBetweenPoints(udg_Point, udg_Point2) >= 400.00 then
             RemoveLocation(udg_Point2)
             udg_Point2 = OffsetLocation(udg_Point, GetRandomReal(120.00, 150.00), GetRandomReal(50.00, 100.00))
             IssuePointOrderLoc(GetEnumUnit(), "attack", udg_Point2)
@@ -20188,10 +12837,7 @@ function InitTrig_Follower_Movement
     TriggerAddAction(gg_trg_Follower_Movement, function Trig_Follower_Movement_Actions)
 endfunction
 function Trig_Follower_Dies_Conditions returns boolean
-    if not IsUnitInGroup(GetTriggerUnit(), udg_FollowersGroup) then
-        return false
-    endif
-    return true
+    return IsUnitInGroup(GetTriggerUnit(), udg_FollowersGroup)
 endfunction
 function Trig_Follower_Dies_Actions
     GroupRemoveUnitSimple(GetTriggerUnit(), udg_FollowersGroup)
@@ -20202,40 +12848,13 @@ function InitTrig_Follower_Dies
     TriggerAddCondition(gg_trg_Follower_Dies, Condition(function Trig_Follower_Dies_Conditions))
     TriggerAddAction(gg_trg_Follower_Dies, function Trig_Follower_Dies_Actions)
 endfunction
-function Trig_Item_Disperse_Func017C returns boolean
-    if GetItemType(GetSpellTargetItem()) == ITEM_TYPE_CHARGED then
-        return true
-    endif
-    if GetItemType(GetSpellTargetItem()) == ITEM_TYPE_ARTIFACT then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Item_Disperse_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x41303349) then
-        return false
-    endif
-    if not Trig_Item_Disperse_Func017C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Disperse_Func002Func001C returns boolean
-    if not (GetItemLevel(GetSpellTargetItem()) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Disperse_Func002C returns boolean
-    if not (GetItemType(GetSpellTargetItem()) == ITEM_TYPE_CHARGED) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303349 and GetItemType(GetSpellTargetItem()) == ITEM_TYPE_CHARGED or GetItemType(GetSpellTargetItem()) == ITEM_TYPE_ARTIFACT
 endfunction
 function Trig_Item_Disperse_Actions
     integer price
-    if Trig_Item_Disperse_Func002C() then
-        if Trig_Item_Disperse_Func002Func001C() then
+    if GetItemType(GetSpellTargetItem()) == ITEM_TYPE_CHARGED then
+        if GetItemLevel(GetSpellTargetItem()) == 4 then
             price = S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 1, 1)) + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 2, 2)) + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 3, 3))
             price = price + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 4, 4)) + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 5, 5)) + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 6, 6))
             price = price + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 7, 7)) + S2I(SubStringBJ(I2S(GetItemUserData(GetSpellTargetItem())), 8, 8))
@@ -20268,40 +12887,16 @@ function InitTrig_Item_Disperse
     TriggerAddCondition(gg_trg_Item_Disperse, Condition(function Trig_Item_Disperse_Conditions))
     TriggerAddAction(gg_trg_Item_Disperse, function Trig_Item_Disperse_Actions)
 endfunction
-function Trig_Item_Pickup_Func001Func001Func001Func001C returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_POWERUP) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Pickup_Func001Func001Func001C returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_PURCHASABLE) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Pickup_Func001Func001C returns boolean
-    if not (GetItemType(GetManipulatedItem()) == ITEM_TYPE_CAMPAIGN) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Pickup_Func001C returns boolean
-    if not (GetItemTypeId(GetManipulatedItem()) == 0x4930304D) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Item_Pickup_Actions
-    if Trig_Item_Pickup_Func001C() then
+    if GetItemTypeId(GetManipulatedItem()) == 0x4930304D then
         AdjustPlayerStateBJ(1, Player(0), PLAYER_STATE_RESOURCE_LUMBER)
         RemoveItem(GetManipulatedItem())
     else
-        if Trig_Item_Pickup_Func001Func001C() then
+        if GetItemType(GetManipulatedItem()) == ITEM_TYPE_CAMPAIGN then
             udg_CC_Ingredient[GetItemLevel(GetManipulatedItem())] = udg_CC_Ingredient[GetItemLevel(GetManipulatedItem())] + 1
             RemoveItem(GetManipulatedItem())
         else
-            if Trig_Item_Pickup_Func001Func001Func001C() then
+            if GetItemType(GetManipulatedItem()) == ITEM_TYPE_PURCHASABLE then
                 ShowUnitShow(udg_CC_SecretUnit[GetItemLevel(GetManipulatedItem())])
                 udg_CC_SecretUnlocked[GetItemLevel(GetManipulatedItem())] = true
                 RemoveItem(GetManipulatedItem())
@@ -20315,7 +12910,7 @@ function Trig_Item_Pickup_Actions
                 SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
                 SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.30)
             else
-                if Trig_Item_Pickup_Func001Func001Func001Func001C() then
+                if GetItemType(GetManipulatedItem()) == ITEM_TYPE_POWERUP then
                     RemoveItem(GetManipulatedItem())
                 endif
             endif
@@ -20329,127 +12924,25 @@ function InitTrig_Item_Pickup
     TriggerAddAction(gg_trg_Item_Pickup, function Trig_Item_Pickup_Actions)
 endfunction
 function Trig_Item_Type_System_Conditions returns boolean
-    if not (GetIssuedOrderIdBJ() != String2OrderIdBJ("creepheal")) then
-        return false
-    endif
-    if not (GetItemType(GetOrderTargetItem()) == ITEM_TYPE_CHARGED) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func001Func002Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func001Func003Func002Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func001Func003C returns boolean
-    if not (udg_ItemInt > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func001C returns boolean
-    if not (GetItemLevel(GetOrderTargetItem()) == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func003Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func004Func002Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001Func004C returns boolean
-    if not (udg_ItemInt > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func001C returns boolean
-    if not (GetItemLevel(GetOrderTargetItem()) == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func003Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func004Func002Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001Func004C returns boolean
-    if not (udg_ItemInt > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func001C returns boolean
-    if not (GetItemLevel(GetOrderTargetItem()) == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func003Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func004Func002Func001C returns boolean
-    if not (GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004Func004C returns boolean
-    if not (udg_ItemInt > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Item_Type_System_Func004C returns boolean
-    if not (GetItemLevel(GetOrderTargetItem()) == 1) then
-        return false
-    endif
-    return true
+    return GetIssuedOrderIdBJ() != String2OrderIdBJ("creepheal") and GetItemType(GetOrderTargetItem()) == ITEM_TYPE_CHARGED
 endfunction
 function Trig_Item_Type_System_Actions
-    if Trig_Item_Type_System_Func004C() then
+    if GetItemLevel(GetOrderTargetItem()) == 1 then
         udg_ItemInt = 0
         udg_Slot_Integer = 1
         loop
             exitwhen udg_Slot_Integer > 6
-            if Trig_Item_Type_System_Func004Func003Func001C() then
+            if GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 1 then
                 udg_ItemInt = udg_ItemInt + 1
             endif
             udg_Slot_Integer = udg_Slot_Integer + 1
         endloop
-        if Trig_Item_Type_System_Func004Func004C() then
+        if udg_ItemInt > 0 then
             bj_forLoopAIndex = 1
             bj_forLoopAIndexEnd = 6
             loop
                 exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                if Trig_Item_Type_System_Func004Func004Func002Func001C() then
+                if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 1 then
                     UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
                     UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                 endif
@@ -20457,22 +12950,22 @@ function Trig_Item_Type_System_Actions
             endloop
         endif
     else
-        if Trig_Item_Type_System_Func004Func001C() then
+        if GetItemLevel(GetOrderTargetItem()) == 2 then
             udg_ItemInt = 0
             udg_Slot_Integer = 1
             loop
                 exitwhen udg_Slot_Integer > 6
-                if Trig_Item_Type_System_Func004Func001Func003Func001C() then
+                if GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 2 then
                     udg_ItemInt = udg_ItemInt + 1
                 endif
                 udg_Slot_Integer = udg_Slot_Integer + 1
             endloop
-            if Trig_Item_Type_System_Func004Func001Func004C() then
+            if udg_ItemInt > 0 then
                 bj_forLoopAIndex = 1
                 bj_forLoopAIndexEnd = 6
                 loop
                     exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                    if Trig_Item_Type_System_Func004Func001Func004Func002Func001C() then
+                    if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 2 then
                         UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
                         UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                     endif
@@ -20480,22 +12973,22 @@ function Trig_Item_Type_System_Actions
                 endloop
             endif
         else
-            if Trig_Item_Type_System_Func004Func001Func001C() then
+            if GetItemLevel(GetOrderTargetItem()) == 3 then
                 udg_ItemInt = 0
                 udg_Slot_Integer = 1
                 loop
                     exitwhen udg_Slot_Integer > 6
-                    if Trig_Item_Type_System_Func004Func001Func001Func003Func001C() then
+                    if GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 3 then
                         udg_ItemInt = udg_ItemInt + 1
                     endif
                     udg_Slot_Integer = udg_Slot_Integer + 1
                 endloop
-                if Trig_Item_Type_System_Func004Func001Func001Func004C() then
+                if udg_ItemInt > 0 then
                     bj_forLoopAIndex = 1
                     bj_forLoopAIndexEnd = 6
                     loop
                         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                        if Trig_Item_Type_System_Func004Func001Func001Func004Func002Func001C() then
+                        if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 3 then
                             UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
                             UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                         endif
@@ -20503,22 +12996,22 @@ function Trig_Item_Type_System_Actions
                     endloop
                 endif
             else
-                if Trig_Item_Type_System_Func004Func001Func001Func001C() then
+                if GetItemLevel(GetOrderTargetItem()) == 4 then
                     udg_ItemInt = 0
                     udg_Slot_Integer = 1
                     loop
                         exitwhen udg_Slot_Integer > 6
-                        if Trig_Item_Type_System_Func004Func001Func001Func001Func002Func001C() then
+                        if GetItemLevel(UnitItemInSlotBJ(GetTriggerUnit(), udg_Slot_Integer)) == 4 then
                             udg_ItemInt = udg_ItemInt + 1
                         endif
                         udg_Slot_Integer = udg_Slot_Integer + 1
                     endloop
-                    if Trig_Item_Type_System_Func004Func001Func001Func001Func003C() then
+                    if udg_ItemInt > 0 then
                         bj_forLoopAIndex = 1
                         bj_forLoopAIndexEnd = 6
                         loop
                             exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                            if Trig_Item_Type_System_Func004Func001Func001Func001Func003Func002Func001C() then
+                            if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 4 then
                                 UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
                                 UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                             endif
@@ -20536,69 +13029,33 @@ function InitTrig_Item_Type_System
     TriggerAddCondition(gg_trg_Item_Type_System, Condition(function Trig_Item_Type_System_Conditions))
     TriggerAddAction(gg_trg_Item_Type_System, function Trig_Item_Type_System_Actions)
 endfunction
-function Trig_Onkie_Sells_Func001Func001Func001C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303057) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Onkie_Sells_Func001Func001C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303056) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Onkie_Sells_Func001C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303156) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Onkie_Sells_Func002Func003Func003C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303053) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Onkie_Sells_Func002Func003C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303052) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Onkie_Sells_Func002C returns boolean
-    if not (GetItemTypeId(GetSoldItem()) == 0x49303051) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Onkie_Sells_Actions
-    if Trig_Onkie_Sells_Func001C() then
+    if GetItemTypeId(GetSoldItem()) == 0x49303156 then
         udg_IG_ItemQuality = 1
         udg_IG_Point = GetUnitLoc(udg_Arct)
         ConditionalTriggerExecute(gg_trg_IG_Generate)
     else
-        if Trig_Onkie_Sells_Func001Func001C() then
+        if GetItemTypeId(GetSoldItem()) == 0x49303056 then
             udg_IG_ItemQuality = 2
             udg_IG_Point = GetUnitLoc(udg_Arct)
             ConditionalTriggerExecute(gg_trg_IG_Generate)
         else
-            if Trig_Onkie_Sells_Func001Func001Func001C() then
+            if GetItemTypeId(GetSoldItem()) == 0x49303057 then
                 udg_IG_ItemQuality = 3
                 udg_IG_Point = GetUnitLoc(udg_Arct)
                 ConditionalTriggerExecute(gg_trg_IG_Generate)
             endif
         endif
     endif
-    if Trig_Onkie_Sells_Func002C() then
+    if GetItemTypeId(GetSoldItem()) == 0x49303051 then
         udg_IG_Point = GetUnitLoc(udg_Arct)
         CreateItemLoc(udg_CC_IngredientItem[GetRandomInt(1, 3)], udg_IG_Point)
     else
-        if Trig_Onkie_Sells_Func002Func003C() then
+        if GetItemTypeId(GetSoldItem()) == 0x49303052 then
             udg_IG_Point = GetUnitLoc(udg_Arct)
             CreateItemLoc(udg_CC_IngredientItem[GetRandomInt(4, 5)], udg_IG_Point)
         else
-            if Trig_Onkie_Sells_Func002Func003Func003C() then
+            if GetItemTypeId(GetSoldItem()) == 0x49303053 then
                 udg_IG_Point = GetUnitLoc(udg_Arct)
                 CreateItemLoc(udg_CC_IngredientItem[GetRandomInt(6, 9)], udg_IG_Point)
             endif
@@ -20611,12 +13068,6 @@ function InitTrig_Onkie_Sells
     TriggerRegisterUnitEvent(gg_trg_Onkie_Sells, gg_unit_n009_0061, EVENT_UNIT_SELL_ITEM)
     TriggerAddAction(gg_trg_Onkie_Sells, function Trig_Onkie_Sells_Actions)
 endfunction
-function Trig_Onkie_List_Func004C returns boolean
-    if not (not udg_CC_SecretUnlocked[udg_RandomNumber]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Onkie_List_Actions
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 20
@@ -20626,7 +13077,7 @@ function Trig_Onkie_List_Actions
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_RandomNumber = GetRandomInt(1, 20)
-    if Trig_Onkie_List_Func004C() then
+    if not udg_CC_SecretUnlocked[udg_RandomNumber] then
         AddItemToStockBJ(udg_SecretsList[udg_RandomNumber], gg_unit_n009_0061, 1, 1)
     endif
 endfunction
@@ -20665,36 +13116,18 @@ function InitTrig_Magic_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Magic_Timer, udg_EnchantCritTimer)
     TriggerAddAction(gg_trg_Magic_Timer, function Trig_Magic_Timer_Actions)
 endfunction
-function Trig_Scroll_Pickup_Func001Func001Func001C returns boolean
-    if not (GetItemTypeId(GetManipulatedItem()) == 0x49303143) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Scroll_Pickup_Func001Func001C returns boolean
-    if not (GetItemTypeId(GetManipulatedItem()) == 0x49303131) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Scroll_Pickup_Func001C returns boolean
-    if not (GetItemTypeId(GetManipulatedItem()) == 0x49303055) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Scroll_Pickup_Actions
-    if Trig_Scroll_Pickup_Func001C() then
+    if GetItemTypeId(GetManipulatedItem()) == 0x49303055 then
         UnitAddAbilityBJ(0x41303648, GetTriggerUnit())
         IssueTargetOrderBJ(GetTriggerUnit(), "lightningshield", GetTriggerUnit())
         RemoveItem(GetManipulatedItem())
     else
-        if Trig_Scroll_Pickup_Func001Func001C() then
+        if GetItemTypeId(GetManipulatedItem()) == 0x49303131 then
             UnitAddAbilityBJ(0x41303645, GetTriggerUnit())
             IssueTargetOrderBJ(GetTriggerUnit(), "unholyfrenzy", GetTriggerUnit())
             RemoveItem(GetManipulatedItem())
         else
-            if Trig_Scroll_Pickup_Func001Func001Func001C() then
+            if GetItemTypeId(GetManipulatedItem()) == 0x49303143 then
                 UnitAddAbilityBJ(0x41303646, GetTriggerUnit())
                 IssueTargetOrderBJ(GetTriggerUnit(), "bloodlust", GetTriggerUnit())
                 StartTimerBJ(udg_ScrollTimer, false, 40.00)
@@ -20717,14 +13150,8 @@ function InitTrig_Scroll_Timer
     TriggerRegisterTimerExpireEventBJ(gg_trg_Scroll_Timer, udg_ScrollTimer)
     TriggerAddAction(gg_trg_Scroll_Timer, function Trig_Scroll_Timer_Actions)
 endfunction
-function Trig_Scroll_Periodic_Func017Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Scroll_Periodic_Func017A
-    if Trig_Scroll_Periodic_Func017Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         udg_AbilityPower = I2R(udg_CO_Power) * 1.00 + I2R(udg_CO_Combo)
         udg_AbilityPower = udg_AbilityPower + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true))
         udg_AbilityPower = udg_AbilityPower * 3.00
@@ -20758,23 +13185,8 @@ function InitTrig_Scroll_Periodic
     TriggerRegisterTimerEventPeriodic(gg_trg_Scroll_Periodic, 3.00)
     TriggerAddAction(gg_trg_Scroll_Periodic, function Trig_Scroll_Periodic_Actions)
 endfunction
-function Trig_Scroll_Use_Func001C returns boolean
-    if GetSpellAbilityId() == 0x41303648 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303645 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303646 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Scroll_Use_Conditions returns boolean
-    if not Trig_Scroll_Use_Func001C() then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303648 or GetSpellAbilityId() == 0x41303645 or GetSpellAbilityId() == 0x41303646
 endfunction
 function Trig_Scroll_Use_Actions
     UnitRemoveAbilityBJ(GetSpellAbilityId(), GetTriggerUnit())
@@ -20786,29 +13198,14 @@ function InitTrig_Scroll_Use
     TriggerAddAction(gg_trg_Scroll_Use, function Trig_Scroll_Use_Actions)
 endfunction
 function Trig_Armor_Use_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x4130334D) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130334D
 endfunction
 function Trig_Armor_Use_Func002Func003Func001Func001Func002Func008002003 returns boolean
     return GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_FLYING), GetBooleanAnd(not IsUnitDeadBJ(GetFilterUnit()), GetBooleanAnd(not IsUnitAlly(GetFilterUnit(), GetOwningPlayer(udg_Arct)), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MECHANICAL), not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE))))))
 endfunction
-function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009Func002C returns boolean
-    if not (udg_KB_Skip == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009A
     UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_SB_Damage[1], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE)
-    if Trig_Armor_Use_Func002Func003Func001Func001Func002Func009Func002C() then
+    if udg_KB_Skip == 0 then
         EnableTrigger(gg_trg_Knockback_System)
     endif
     udg_KB_Skip = udg_KB_Skip + 1
@@ -20824,64 +13221,10 @@ function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009A
     udg_KB_Spam[udg_KB_Times] = 10
     RemoveLocation(udg_KB_Point[1])
 endfunction
-function Trig_Armor_Use_Func002Func003Func001Func001Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[1] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func001Func003Func004Func001C returns boolean
-    if not (udg_RandomNumber == 2) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func001Func003Func004C returns boolean
-    if not (udg_RandomNumber == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func001C returns boolean
-    if not (udg_IG_ItemEnchant[1] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002Func003C returns boolean
-    if not (udg_IG_ItemEnchant[1] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Armor_Use_Func002C returns boolean
-    if not (udg_IG_ItemEnchant[1] == 2) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Armor_Use_Actions
-    if Trig_Armor_Use_Func002C() then
+    if udg_IG_ItemEnchant[1] == 2 then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * 20.00 / 100.00
-        if Trig_Armor_Use_Func002Func002C() then
+        if GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) > udg_AbilityPower then
             SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) - udg_AbilityPower)
             udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 10.00 / 100.00
             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) + udg_AbilityPower)
@@ -20889,9 +13232,9 @@ function Trig_Armor_Use_Actions
             DestroyEffectBJ(GetLastCreatedEffectBJ())
         endif
     else
-        if Trig_Armor_Use_Func002Func003C() then
+        if udg_IG_ItemEnchant[1] == 3 then
             udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-            if Trig_Armor_Use_Func002Func003Func003C() then
+            if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                 udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * 20.00 / 100.00
                 SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
@@ -20899,16 +13242,16 @@ function Trig_Armor_Use_Actions
                 DestroyEffectBJ(GetLastCreatedEffectBJ())
             endif
         else
-            if Trig_Armor_Use_Func002Func003Func001C() then
+            if udg_IG_ItemEnchant[1] == 4 then
                 udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 50.00 / 100.00
-                if Trig_Armor_Use_Func002Func003Func001Func003C() then
+                if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                     udg_Point = GetUnitLoc(udg_Arct)
                     udg_RandomNumber = GetRandomInt(1, 3)
-                    if Trig_Armor_Use_Func002Func003Func001Func003Func004C() then
+                    if udg_RandomNumber == 1 then
                         CreateItemLoc(0x49303131, udg_Point)
                     else
-                        if Trig_Armor_Use_Func002Func003Func001Func003Func004Func001C() then
+                        if udg_RandomNumber == 2 then
                             CreateItemLoc(0x49303055, udg_Point)
                         else
                             CreateItemLoc(0x49303143, udg_Point)
@@ -20920,9 +13263,9 @@ function Trig_Armor_Use_Actions
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
                 endif
             else
-                if Trig_Armor_Use_Func002Func003Func001Func001C() then
+                if udg_IG_ItemEnchant[1] == 5 then
                     udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                    if Trig_Armor_Use_Func002Func003Func001Func001Func002C() then
+                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                         SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                         udg_SB_Damage[1] = 30.00 + (I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true)) + I2R(GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true)))
                         udg_KB_Point[3] = GetUnitLoc(udg_Arct)
@@ -20947,166 +13290,25 @@ function InitTrig_Armor_Use
     TriggerAddCondition(gg_trg_Armor_Use, Condition(function Trig_Armor_Use_Conditions))
     TriggerAddAction(gg_trg_Armor_Use, function Trig_Armor_Use_Actions)
 endfunction
-function Trig_Talisman_Use_Func001C returns boolean
-    if GetSpellAbilityId() == 0x41303532 then
-        return true
-    endif
-    if GetSpellAbilityId() == 0x41303347 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Talisman_Use_Conditions returns boolean
-    if not Trig_Talisman_Use_Func001C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func001Func002C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 9) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003Func007Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x41303532 or GetSpellAbilityId() == 0x41303347
 endfunction
 function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003Func007A
-    if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003Func007Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         IssueTargetOrderBJ(GetEnumUnit(), "attack", GetLastCreatedUnit())
     endif
 endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 8) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 7) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func003Func002C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1) then
-        return false
-    endif
-    if not (GetUnitStateSwap(UNIT_STATE_LIFE, GetSpellTargetUnit()) < I2R(udg_RandomNumber)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 6) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func003Func001C returns boolean
-    if not (GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 4) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001Func003Func013Func001C returns boolean
-    if not (GetOwningPlayer(GetEnumUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Talisman_Use_Func002Func001Func003Func013A
-    if Trig_Talisman_Use_Func002Func001Func003Func013Func001C() then
+    if GetOwningPlayer(GetEnumUnit()) == Player(11) then
         UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
     endif
 endfunction
-function Trig_Talisman_Use_Func002Func001Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func001C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 3) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func003Func002C returns boolean
-    if not (udg_SB_Skip == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002Func003C returns boolean
-    if not (GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Talisman_Use_Func002C returns boolean
-    if not (udg_IG_ItemEnchant[2] == 2) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Talisman_Use_Actions
-    if Trig_Talisman_Use_Func002C() then
+    if udg_IG_ItemEnchant[2] == 2 then
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 10.00 / 100.00
-        if Trig_Talisman_Use_Func002Func003C() then
+        if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
-            if Trig_Talisman_Use_Func002Func003Func002C() then
+            if udg_SB_Skip == 0 then
                 EnableTrigger(gg_trg_Lightspeed_Loop)
             endif
             udg_SB_Skip = udg_SB_Skip + 1
@@ -21127,9 +13329,9 @@ function Trig_Talisman_Use_Actions
             RemoveLocation(udg_SB_Point[1])
         endif
     else
-        if Trig_Talisman_Use_Func002Func001C() then
+        if udg_IG_ItemEnchant[2] == 3 then
             udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-            if Trig_Talisman_Use_Func002Func001Func003C() then
+            if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                 udg_Point = GetUnitLoc(udg_Arct)
                 udg_PointTalisman = GetSpellTargetLoc()
@@ -21148,9 +13350,9 @@ function Trig_Talisman_Use_Actions
                 DestroyGroup(udg_UnitGroup)
             endif
         else
-            if Trig_Talisman_Use_Func002Func001Func001C() then
+            if udg_IG_ItemEnchant[2] == 4 then
                 udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                if Trig_Talisman_Use_Func002Func001Func001Func003C() then
+                if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                     udg_Point = GetUnitLoc(GetSpellTargetUnit())
                     CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
@@ -21160,10 +13362,10 @@ function Trig_Talisman_Use_Actions
                     IssueTargetOrderBJ(GetLastCreatedUnit(), "cripple", GetSpellTargetUnit())
                 endif
             else
-                if Trig_Talisman_Use_Func002Func001Func001Func001C() then
+                if udg_IG_ItemEnchant[2] == 5 then
                     udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                    if Trig_Talisman_Use_Func002Func001Func001Func001Func003C() then
-                        if Trig_Talisman_Use_Func002Func001Func001Func001Func003Func001C() then
+                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
+                        if GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1 then
                             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                             SetUnitOwner(GetSpellTargetUnit(), Player(1), true)
                             GroupAddUnitSimple(GetSpellTargetUnit(), udg_FollowersGroup)
@@ -21174,11 +13376,11 @@ function Trig_Talisman_Use_Actions
                         endif
                     endif
                 else
-                    if Trig_Talisman_Use_Func002Func001Func001Func001Func001C() then
+                    if udg_IG_ItemEnchant[2] == 6 then
                         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                        if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func003C() then
+                        if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                             udg_RandomNumber = R2I(GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetSpellTargetUnit())) * 50 / 100
-                            if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func003Func002C() then
+                            if GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1 and GetUnitStateSwap(UNIT_STATE_LIFE, GetSpellTargetUnit()) < I2R(udg_RandomNumber) then
                                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                 AddSpecialEffectTargetUnitBJ("origin", GetSpellTargetUnit(), "war3mapImported\\BloodEX-Special-2.mdx")
                                 DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -21190,9 +13392,9 @@ function Trig_Talisman_Use_Actions
                             endif
                         endif
                     else
-                        if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001C() then
+                        if udg_IG_ItemEnchant[2] == 7 then
                             udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                            if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func003C() then
+                            if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                 udg_Point = GetUnitLoc(GetSpellTargetUnit())
                                 udg_Point2 = PolarProjectionBJ(udg_Point, GetRandomReal(300.00, 450.00), GetRandomDirectionDeg())
@@ -21205,9 +13407,9 @@ function Trig_Talisman_Use_Actions
                                 RemoveLocation(udg_Point2)
                             endif
                         else
-                            if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001C() then
+                            if udg_IG_ItemEnchant[2] == 8 then
                                 udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                                if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003C() then
+                                if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                     udg_Point = GetSpellTargetLoc()
                                     CreateNUnitsAtLoc(1, 0x68303035, Player(0), udg_Point, bj_UNIT_FACING)
@@ -21219,9 +13421,9 @@ function Trig_Talisman_Use_Actions
                                     DestroyGroup(udg_CO_UnitGroup)
                                 endif
                             else
-                                if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func001C() then
+                                if udg_IG_ItemEnchant[2] == 9 then
                                     udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
-                                    if Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func001Func002C() then
+                                    if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                                         SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                         udg_AbilityPower = I2R(GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true)) * 3.00
                                         UnitDamageTargetBJ(udg_Arct, GetSpellTargetUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
@@ -21247,27 +13449,15 @@ function InitTrig_Talisman_Use
     TriggerAddCondition(gg_trg_Talisman_Use, Condition(function Trig_Talisman_Use_Conditions))
     TriggerAddAction(gg_trg_Talisman_Use, function Trig_Talisman_Use_Actions)
 endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func004C returns boolean
-    if not (udg_SB_Spam[udg_SB] == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func006002003 returns boolean
     return GetBooleanAnd(GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_FLYING), not IsUnitDeadBJ(GetFilterUnit())), GetFilterUnit() != udg_SB_Hero[udg_SB])
 endfunction
 function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func005002003 returns boolean
     return GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_STRUCTURE), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_FLYING), GetBooleanAnd(not IsUnitDeadBJ(GetFilterUnit()), GetBooleanAnd(not IsUnitAlly(GetFilterUnit(), GetOwningPlayer(udg_SB_Hero[udg_SB])), GetBooleanAnd(not IsUnitType(GetFilterUnit(), UNIT_TYPE_MECHANICAL), not IsUnitType(GetFilterUnit(), UNIT_TYPE_MAGIC_IMMUNE))))))
 endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006Func002C returns boolean
-    if not (udg_KB_Skip == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006A
     UnitDamageTargetBJ(udg_SB_Hero[udg_SB], GetEnumUnit(), udg_SB_Damage[udg_SB], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE)
-    if Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006Func002C() then
+    if udg_KB_Skip == 0 then
         EnableTrigger(gg_trg_Knockback_System)
     endif
     udg_KB_Skip = udg_KB_Skip + 1
@@ -21283,68 +13473,29 @@ function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006A
     udg_KB_Spam[udg_KB_Times] = 10
     RemoveLocation(udg_KB_Point[1])
 endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007C returns boolean
-    if not (CountUnitsInGroup(udg_SB_Group[udg_SB]) > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func011C returns boolean
-    if IsUnitType(udg_SB_Hero[udg_SB], UNIT_TYPE_STUNNED) then
-        return true
-    endif
-    if IsUnitDeadBJ(udg_SB_Hero[udg_SB]) then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func001C returns boolean
-    if not Trig_Lightspeed_Loop_Func001Func001Func001Func001Func011C() then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001Func007C returns boolean
-    if not (udg_SB_Skip <= 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Lightspeed_Loop_Func001Func001Func001C returns boolean
-    if not (udg_SB_Distance[udg_SB] <= 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Lightspeed_Loop_Func001Func001C returns boolean
-    if not udg_SB_On[udg_SB] then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Lightspeed_Loop_Actions
     udg_SB = 1
     loop
         exitwhen udg_SB > udg_SB_Times
-        if Trig_Lightspeed_Loop_Func001Func001C() then
-            if Trig_Lightspeed_Loop_Func001Func001Func001C() then
+        if udg_SB_On[udg_SB] then
+            if udg_SB_Distance[udg_SB] <= 0.00 then
                 ResetUnitAnimation(udg_SB_Hero[udg_SB])
                 PauseUnitBJ(false, udg_SB_Hero[udg_SB])
                 DestroyEffectBJ(udg_SB_Effect)
                 udg_SB_On[udg_SB] = false
                 udg_SB_Skip = udg_SB_Skip - 1
-                if Trig_Lightspeed_Loop_Func001Func001Func001Func007C() then
+                if udg_SB_Skip <= 0 then
                     udg_SB_Times = 0
                     DisableTrigger(GetTriggeringTrigger())
                 endif
             else
-                if Trig_Lightspeed_Loop_Func001Func001Func001Func001C() then
+                if IsUnitType(udg_SB_Hero[udg_SB], UNIT_TYPE_STUNNED) or IsUnitDeadBJ(udg_SB_Hero[udg_SB]) then
                     udg_SB_Distance[udg_SB] = 0.00
                 else
                     udg_SB_Point[2] = GetUnitLoc(udg_SB_Hero[udg_SB])
                     udg_SB_Point[3] = PolarProjectionBJ(udg_SB_Point[2], udg_SB_Speed[udg_SB], udg_SB_Angle[udg_SB])
                     SetUnitPositionLocFacingBJ(udg_SB_Hero[udg_SB], udg_SB_Point[3], udg_SB_Angle[udg_SB])
-                    if Trig_Lightspeed_Loop_Func001Func001Func001Func001Func004C() then
+                    if udg_SB_Spam[udg_SB] == 0 then
                         udg_SB_Spam[udg_SB] = 50
                         AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "war3mapImported\\Holy_Penance.mdx")
                         udg_SB_Effect = GetLastCreatedEffectBJ()
@@ -21353,7 +13504,7 @@ function Trig_Lightspeed_Loop_Actions
                     endif
                     udg_SB_Distance[udg_SB] = udg_SB_Distance[udg_SB] - udg_SB_Speed[udg_SB]
                     udg_SB_Group[udg_SB] = GetUnitsInRangeOfLocMatching(100.00, udg_SB_Point[3], Condition(function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func006002003))
-                    if Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007C() then
+                    if CountUnitsInGroup(udg_SB_Group[udg_SB]) > 0 then
                         DestroyGroup(udg_SB_Group[udg_SB])
                         udg_SB_Distance[udg_SB] = 0.00
                         udg_KB_Point[0] = udg_SB_Point[3]
@@ -21377,71 +13528,20 @@ function InitTrig_Lightspeed_Loop
     TriggerRegisterTimerEventPeriodic(gg_trg_Lightspeed_Loop, 0.02)
     TriggerAddAction(gg_trg_Lightspeed_Loop, function Trig_Lightspeed_Loop_Actions)
 endfunction
-function Trig_Knockback_System_Func001Func001Func001Func005Func001Func001C returns boolean
-    if GetDestructableMaxLife(GetEnumDestructable()) == 10 then
-        return true
-    endif
-    if GetDestructableTypeId(GetEnumDestructable()) == 0x4230304A then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Knockback_System_Func001Func001Func001Func005Func001C returns boolean
-    if not Trig_Knockback_System_Func001Func001Func001Func005Func001Func001C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Knockback_System_Func001Func001Func001Func005A
-    if Trig_Knockback_System_Func001Func001Func001Func005Func001C() then
+    if GetDestructableMaxLife(GetEnumDestructable()) == 10 or GetDestructableTypeId(GetEnumDestructable()) == 0x4230304A then
         udg_KB_Bool = false
     endif
-endfunction
-function Trig_Knockback_System_Func001Func001Func001Func006C returns boolean
-    if not udg_KB_Bool then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Knockback_System_Func001Func001Func001Func009C returns boolean
-    if not (udg_KB_Spam[udg_KB] >= 5) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Knockback_System_Func001Func001Func001Func014C returns boolean
-    if not (udg_KB < udg_KB_Times) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Knockback_System_Func001Func001Func001Func018C returns boolean
-    if not (udg_KB_Times == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Knockback_System_Func001Func001Func001C returns boolean
-    if not (udg_KB_Distance[udg_KB] <= 0.00) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Knockback_System_Func001Func001C returns boolean
-    if not udg_KB_Off[udg_KB] then
-        return false
-    endif
-    return true
 endfunction
 function Trig_Knockback_System_Actions
     udg_KB = 1
     loop
         exitwhen udg_KB > udg_KB_Times
-        if Trig_Knockback_System_Func001Func001C() then
-            if Trig_Knockback_System_Func001Func001Func001C() then
+        if udg_KB_Off[udg_KB] then
+            if udg_KB_Distance[udg_KB] <= 0.00 then
                 PauseUnitBJ(false, udg_KB_Target[udg_KB])
                 udg_KB_Off[udg_KB] = false
-                if Trig_Knockback_System_Func001Func001Func001Func014C() then
+                if udg_KB < udg_KB_Times then
                     udg_KB_Off[udg_KB] = udg_KB_Off[udg_KB_Times]
                     udg_KB_Target[udg_KB] = udg_KB_Target[udg_KB_Times]
                     udg_KB_Distance[udg_KB] = udg_KB_Distance[udg_KB_Times]
@@ -21452,7 +13552,7 @@ function Trig_Knockback_System_Actions
                 udg_KB_Times = udg_KB_Times - 1
                 udg_KB = udg_KB - 1
                 udg_KB_Skip = udg_KB_Skip - 1
-                if Trig_Knockback_System_Func001Func001Func001Func018C() then
+                if udg_KB_Times == 0 then
                     DisableTrigger(GetTriggeringTrigger())
                 endif
             else
@@ -21460,7 +13560,7 @@ function Trig_Knockback_System_Actions
                 udg_KB_Point[3] = PolarProjectionBJ(udg_KB_Point[2], udg_KB_Speed[udg_KB], udg_KB_Angle[udg_KB])
                 udg_KB_Bool = true
                 EnumDestructablesInCircleBJ(250.00, udg_KB_Point[3], function Trig_Knockback_System_Func001Func001Func001Func005A)
-                if Trig_Knockback_System_Func001Func001Func001Func006C() then
+                if udg_KB_Bool then
                     SetUnitX(udg_KB_Target[udg_KB], GetLocationX(udg_KB_Point[3]))
                     SetUnitY(udg_KB_Target[udg_KB], GetLocationY(udg_KB_Point[3]))
                 else
@@ -21468,7 +13568,7 @@ function Trig_Knockback_System_Actions
                 endif
                 udg_KB_Distance[udg_KB] = udg_KB_Distance[udg_KB] - udg_KB_Speed[udg_KB]
                 udg_KB_Spam[udg_KB] = udg_KB_Spam[udg_KB] + 1
-                if Trig_Knockback_System_Func001Func001Func001Func009C() then
+                if udg_KB_Spam[udg_KB] >= 5 then
                     udg_KB_Spam[udg_KB] = 0
                     AddSpecialEffectLocBJ(udg_KB_Point[3], "Abilities\\Spells\\Human\\FlakCannons\\FlakTarget.mdl")
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
@@ -21562,20 +13662,8 @@ function InitTrig_Tutorial_Initialisation
     gg_trg_Tutorial_Initialisation = CreateTrigger()
     TriggerAddAction(gg_trg_Tutorial_Initialisation, function Trig_Tutorial_Initialisation_Actions)
 endfunction
-function Trig_Artefactorium_Damage_Func001C returns boolean
-    if udg_DamageEventTarget == gg_unit_H000_0004 then
-        return true
-    endif
-    if udg_DamageEventTarget == gg_unit_h007_0065 then
-        return true
-    endif
-    return false
-endfunction
 function Trig_Artefactorium_Damage_Conditions returns boolean
-    if not Trig_Artefactorium_Damage_Func001C() then
-        return false
-    endif
-    return true
+    return udg_DamageEventTarget == gg_unit_H000_0004 or udg_DamageEventTarget == gg_unit_h007_0065
 endfunction
 function Trig_Artefactorium_Damage_Actions
     udg_DamageEventAmount = 0.00
@@ -21587,16 +13675,7 @@ function InitTrig_Artefactorium_Damage
     TriggerAddAction(gg_trg_Artefactorium_Damage, function Trig_Artefactorium_Damage_Actions)
 endfunction
 function Trig_Artefactorium_Creep_Kill_Conditions returns boolean
-    if not (GetOwningPlayer(GetTriggerUnit()) == Player(11)) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Artefactorium_Creep_Kill_Func008C returns boolean
-    if not (GetTriggerUnit() == udg_TutorialCreep) then
-        return false
-    endif
-    return true
+    return GetOwningPlayer(GetTriggerUnit()) == Player(11)
 endfunction
 function Trig_Artefactorium_Creep_Kill_Actions
     GroupAddUnitSimple(GetTriggerUnit(), udg_FadeSystemGroup)
@@ -21606,7 +13685,7 @@ function Trig_Artefactorium_Creep_Kill_Actions
     SaveBooleanBJ(false, udg_FadeUnitKey, StringHashBJ("FadeIn"), udg_FadeSystemHash)
     EnableTrigger(gg_trg_Fade_Loop)
     RemoveUnit(udg_CO_OpportunityUnit[GetUnitUserData(GetDyingUnit())])
-    if Trig_Artefactorium_Creep_Kill_Func008C() then
+    if GetTriggerUnit() == udg_TutorialCreep then
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_hrif_0000, "TRIGSTR_4776", gg_snd_6F, "TRIGSTR_4777", bj_TIMETYPE_ADD, 0.00, true)
         EnableTrigger(gg_trg_Artefactorium_Spawn)
         EnableTrigger(gg_trg_Enter_Regions)
@@ -21638,20 +13717,11 @@ function InitTrig_Artefactorium_Creep_Kill
     TriggerAddAction(gg_trg_Artefactorium_Creep_Kill, function Trig_Artefactorium_Creep_Kill_Actions)
 endfunction
 function Trig_Artefactorium_Spawn_Conditions returns boolean
-    if not (GetOrderTargetUnit() == gg_unit_h007_0065) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Artefactorium_Spawn_Func002C returns boolean
-    if not (CountUnitsInGroup(udg_UnitGroup) < 5) then
-        return false
-    endif
-    return true
+    return GetOrderTargetUnit() == gg_unit_h007_0065
 endfunction
 function Trig_Artefactorium_Spawn_Actions
     udg_UnitGroup = GetUnitsInRectOfPlayer(gg_rct_Artefactorium_Pick, Player(11))
-    if Trig_Artefactorium_Spawn_Func002C() then
+    if CountUnitsInGroup(udg_UnitGroup) < 5 then
         udg_Point = GetRandomLocInRect(gg_rct_Artefactorium_Spawn)
         CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 5)], Player(11), udg_Point, bj_UNIT_FACING)
         IssueTargetOrderBJ(GetLastCreatedUnit(), "attack", udg_Arct)
@@ -21730,15 +13800,9 @@ function InitTrig_Cinematic_Transparent
     TriggerRegisterTimerEventPeriodic(gg_trg_Cinematic_Transparent, 0.10)
     TriggerAddAction(gg_trg_Cinematic_Transparent, function Trig_Cinematic_Transparent_Actions)
 endfunction
-function Trig_Orbs_Spawn_Func002C returns boolean
-    if not (udg_LightIterations > 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Orbs_Spawn_Actions
     udg_LightIterations = udg_LightIterations - 1
-    if Trig_Orbs_Spawn_Func002C() then
+    if udg_LightIterations > 0 then
         udg_Point = GetUnitLoc(udg_Arct)
         CreateNUnitsAtLoc(1, 0x68303034, Player(0), udg_Point, bj_UNIT_FACING)
         udg_Point2 = PolarProjectionBJ(udg_Point, GetRandomReal(100.00, 120.00), GetRandomReal(0, 360.00))
@@ -21756,10 +13820,7 @@ function InitTrig_Orbs_Spawn
     TriggerAddAction(gg_trg_Orbs_Spawn, function Trig_Orbs_Spawn_Actions)
 endfunction
 function Trig_Orb_Arc_Conditions returns boolean
-    if not (GetSpellAbilityId() == 0x4130334A) then
-        return false
-    endif
-    return true
+    return GetSpellAbilityId() == 0x4130334A
 endfunction
 function Trig_Orb_Arc_Actions
     udg_JDA_JumpHigh_Distance = 0.60
@@ -21777,14 +13838,8 @@ function InitTrig_Orb_Arc
     TriggerAddCondition(gg_trg_Orb_Arc, Condition(function Trig_Orb_Arc_Conditions))
     TriggerAddAction(gg_trg_Orb_Arc, function Trig_Orb_Arc_Actions)
 endfunction
-function Trig_Orbs_System_1_Func001C returns boolean
-    if not (udg_JD_Integers[1] == 0) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Orbs_System_1_Actions
-    if Trig_Orbs_System_1_Func001C() then
+    if udg_JD_Integers[1] == 0 then
         EnableTrigger(gg_trg_Orbs_System_2)
     endif
     udg_JD_Integers[1] = udg_JD_Integers[1] + 1
@@ -21810,60 +13865,18 @@ function InitTrig_Orbs_System_1
     gg_trg_Orbs_System_1 = CreateTrigger()
     TriggerAddAction(gg_trg_Orbs_System_1, function Trig_Orbs_System_1_Actions)
 endfunction
-function Trig_Orbs_System_2_Func001Func001Func001Func010Func002Func002C returns boolean
-    if not (udg_LightOrbs[1] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001Func001Func010Func002C returns boolean
-    if not (udg_LightOrbs[2] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001Func001Func010C returns boolean
-    if not (udg_LightOrbs[3] > 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001Func001Func014C returns boolean
-    if not (udg_JD_Integers[1] == 0) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001Func001Func019C returns boolean
-    if not (GetRandomInt(1, 5) == 1) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001Func001C returns boolean
-    if not (udg_JD_ReachedDistance[udg_JD_Integers[3]] < udg_JD_Distances[udg_JD_Integers[3]]) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Orbs_System_2_Func001Func001C returns boolean
-    if not IsUnitInGroup(udg_JD_Unit[udg_JD_Integers[3]], udg_JD_Group) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Orbs_System_2_Actions
     udg_JD_Integers[3] = 1
     loop
         exitwhen udg_JD_Integers[3] > udg_JD_Integers[2]
-        if Trig_Orbs_System_2_Func001Func001C() then
-            if Trig_Orbs_System_2_Func001Func001Func001C() then
+        if IsUnitInGroup(udg_JD_Unit[udg_JD_Integers[3]], udg_JD_Group) then
+            if udg_JD_ReachedDistance[udg_JD_Integers[3]] < udg_JD_Distances[udg_JD_Integers[3]] then
                 QueueUnitAnimationBJ(udg_JD_Unit[udg_JD_Integers[3]], udg_JD_Animations[udg_JD_Integers[3]])
                 udg_JD_TempPoint[1] = GetUnitLoc(udg_JD_Unit[udg_JD_Integers[3]])
                 udg_JD_TempPoint[2] = PolarProjectionBJ(udg_JD_TempPoint[1], udg_JD_SpeedUnits[udg_JD_Integers[3]], udg_JD_Angle[udg_JD_Integers[3]])
                 SetUnitPositionLoc(udg_JD_Unit[udg_JD_Integers[3]], udg_JD_TempPoint[2])
                 udg_JD_ReachedDistance[udg_JD_Integers[3]] = udg_JD_ReachedDistance[udg_JD_Integers[3]] + udg_JD_SpeedUnits[udg_JD_Integers[3]]
-                if Trig_Orbs_System_2_Func001Func001Func001Func019C() then
+                if GetRandomInt(1, 5) == 1 then
                     AddSpecialEffectTargetUnitBJ("chest", udg_JD_Unit[udg_JD_Integers[3]], udg_JD_Effect[udg_JD_Integers[3]])
                     DestroyEffectBJ(GetLastCreatedEffectBJ())
                 endif
@@ -21880,15 +13893,15 @@ function Trig_Orbs_System_2_Actions
                 udg_JD_RealTimer[udg_JD_Integers[3]] = 0.00
                 udg_JD_Integers[1] = udg_JD_Integers[1] - 1
                 udg_Point = GetUnitLoc(udg_JD_Unit[udg_JD_Integers[3]])
-                if Trig_Orbs_System_2_Func001Func001Func001Func010C() then
+                if udg_LightOrbs[3] > 0 then
                     udg_LightOrbs[3] = udg_LightOrbs[3] - 1
                     CreateItemLoc(0x49303059, udg_Point)
                 else
-                    if Trig_Orbs_System_2_Func001Func001Func001Func010Func002C() then
+                    if udg_LightOrbs[2] > 0 then
                         udg_LightOrbs[2] = udg_LightOrbs[2] - 1
                         CreateItemLoc(0x49303058, udg_Point)
                     else
-                        if Trig_Orbs_System_2_Func001Func001Func001Func010Func002Func002C() then
+                        if udg_LightOrbs[1] > 0 then
                             udg_LightOrbs[1] = udg_LightOrbs[1] - 1
                             CreateItemLoc(0x72686532, udg_Point)
                         endif
@@ -21896,7 +13909,7 @@ function Trig_Orbs_System_2_Actions
                 endif
                 RemoveUnit(udg_JD_Unit[udg_JD_Integers[3]])
                 RemoveLocation(udg_Point)
-                if Trig_Orbs_System_2_Func001Func001Func001Func014C() then
+                if udg_JD_Integers[1] == 0 then
                     udg_JD_Integers[2] = 0
                     DisableTrigger(GetTriggeringTrigger())
                 endif
@@ -21912,16 +13925,7 @@ function InitTrig_Orbs_System_2
     TriggerAddAction(gg_trg_Orbs_System_2, function Trig_Orbs_System_2_Actions)
 endfunction
 function ItemPickup_FilterItem takes unit picker, item whichItem returns boolean
-    if not (GetItemType(GetFilterItem()) == ITEM_TYPE_POWERUP) then
-        return false
-    endif
-    return true
-endfunction
-function Trig_____________________________________001_Func001C returns boolean
-    if not (udg_ART[1] > 0) then
-        return false
-    endif
-    return true
+    return GetItemType(GetFilterItem()) == ITEM_TYPE_POWERUP
 endfunction
 function ItemPickup_EnumItems
     item i = GetFilterItem()
@@ -21929,7 +13933,7 @@ function ItemPickup_EnumItems
         UnitAddItem(udg_Arct, i)
         SetUnitState(udg_Arct, UNIT_STATE_LIFE, GetUnitState(udg_Arct, UNIT_STATE_LIFE) + 10.00)
     endif
-    if Trig_____________________________________001_Func001C() then
+    if udg_ART[1] > 0 then
         udg_AbilityPower = I2R(udg_ART[1]) * 1.00
         SetUnitState(udg_Arct, UNIT_STATE_MANA, GetUnitState(udg_Arct, UNIT_STATE_MANA) + udg_AbilityPower)
     endif
@@ -22121,35 +14125,17 @@ function InitTrig_God_Mode
     TriggerRegisterPlayerChatEvent(gg_trg_God_Mode, Player(0), "5", true)
     TriggerAddAction(gg_trg_God_Mode, function Trig_God_Mode_Actions)
 endfunction
-function Trig_Boss_Func003Func001Func003C returns boolean
-    if not (GetEventPlayerChatString() == "boss3") then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Func003Func001C returns boolean
-    if not (GetEventPlayerChatString() == "boss2") then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Boss_Func003C returns boolean
-    if not (GetEventPlayerChatString() == "boss1") then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Boss_Actions
     udg_Difficulty_Unlocked[1] = true
     SuspendHeroXPBJ(true, gg_unit_H000_0004)
-    if Trig_Boss_Func003C() then
+    if GetEventPlayerChatString() == "boss1" then
         SetHeroLevelBJ(gg_unit_H000_0004, 10, false)
         AdjustPlayerStateBJ(100, Player(0), PLAYER_STATE_RESOURCE_GOLD)
         ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_ADD, 10)
         ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_ADD, 10)
         ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 10)
     else
-        if Trig_Boss_Func003Func001C() then
+        if GetEventPlayerChatString() == "boss2" then
             udg_EM_Boss[1] = true
             udg_EM_Generate = 2
             SetHeroLevelBJ(gg_unit_H000_0004, 20, false)
@@ -22159,7 +14145,7 @@ function Trig_Boss_Actions
             ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_ADD, 15)
             ConditionalTriggerExecute(gg_trg_Map_Generate)
         else
-            if Trig_Boss_Func003Func001Func003C() then
+            if GetEventPlayerChatString() == "boss3" then
                 udg_EM_Boss[1] = true
                 udg_EM_Boss[2] = true
                 udg_EM_Generate = 3
@@ -22195,32 +14181,14 @@ function InitTrig_Boss
     TriggerRegisterPlayerChatEvent(gg_trg_Boss, Player(0), "boss4", true)
     TriggerAddAction(gg_trg_Boss, function Trig_Boss_Actions)
 endfunction
-function Trig_Attributes_Func001C returns boolean
-    if not (SubStringBJ(GetEventPlayerChatString(), 2, 2) == "a") then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Attributes_Func002C returns boolean
-    if not (SubStringBJ(GetEventPlayerChatString(), 2, 2) == "f") then
-        return false
-    endif
-    return true
-endfunction
-function Trig_Attributes_Func003C returns boolean
-    if not (SubStringBJ(GetEventPlayerChatString(), 2, 2) == "w") then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Attributes_Actions
-    if Trig_Attributes_Func001C() then
+    if SubStringBJ(GetEventPlayerChatString(), 2, 2) == "a" then
         ModifyHeroStat(bj_HEROSTAT_AGI, udg_Arct, bj_MODIFYMETHOD_SET, S2I(SubStringBJ(GetEventPlayerChatString(), 4, 5)))
     endif
-    if Trig_Attributes_Func002C() then
+    if SubStringBJ(GetEventPlayerChatString(), 2, 2) == "f" then
         ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_SET, S2I(SubStringBJ(GetEventPlayerChatString(), 4, 5)))
     endif
-    if Trig_Attributes_Func003C() then
+    if SubStringBJ(GetEventPlayerChatString(), 2, 2) == "w" then
         ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_SET, S2I(SubStringBJ(GetEventPlayerChatString(), 4, 5)))
     endif
 endfunction
@@ -22359,26 +14327,8 @@ function InitTrig_Ending_Init
     gg_trg_Ending_Init = CreateTrigger()
     TriggerAddAction(gg_trg_Ending_Init, function Trig_Ending_Init_Actions)
 endfunction
-function Trig_Ending_Dialogue_1_Func001Func016C returns boolean
-    if GetClickedButtonBJ() == udg_DialogButton[1] then
-        return true
-    endif
-    if GetClickedButtonBJ() == udg_DialogButton[5] then
-        return true
-    endif
-    if GetClickedButtonBJ() == udg_DialogButton[6] then
-        return true
-    endif
-    return false
-endfunction
-function Trig_Ending_Dialogue_1_Func001C returns boolean
-    if not Trig_Ending_Dialogue_1_Func001Func016C() then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Ending_Dialogue_1_Actions
-    if Trig_Ending_Dialogue_1_Func001C() then
+    if GetClickedButtonBJ() == udg_DialogButton[1] or GetClickedButtonBJ() == udg_DialogButton[5] or GetClickedButtonBJ() == udg_DialogButton[6] then
         TriggerSleepAction(1.00)
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_h00V_0029, "TRIGSTR_6588", gg_snd_Edemor2, "TRIGSTR_6589", bj_TIMETYPE_ADD, 1.00, true)
         ConditionalTriggerExecute(gg_trg_Bad_Ending_Good_Job)
@@ -22403,14 +14353,8 @@ function InitTrig_Ending_Dialogue_1
     TriggerRegisterDialogEventBJ(gg_trg_Ending_Dialogue_1, udg_EndingDialog)
     TriggerAddAction(gg_trg_Ending_Dialogue_1, function Trig_Ending_Dialogue_1_Actions)
 endfunction
-function Trig_Ending_Dialogue_2_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[1]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Ending_Dialogue_2_Actions
-    if Trig_Ending_Dialogue_2_Func001C() then
+    if GetClickedButtonBJ() == udg_DialogButton[1] then
         TriggerSleepAction(1.00)
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_h00V_0029, "TRIGSTR_6604", gg_snd_Edemor4, "TRIGSTR_6605", bj_TIMETYPE_ADD, 1.00, true)
         DialogClearBJ(udg_EndingDialog)
@@ -22435,14 +14379,8 @@ function InitTrig_Ending_Dialogue_2
     TriggerRegisterDialogEventBJ(gg_trg_Ending_Dialogue_2, udg_EndingDialog)
     TriggerAddAction(gg_trg_Ending_Dialogue_2, function Trig_Ending_Dialogue_2_Actions)
 endfunction
-function Trig_Ending_Dialogue_3_Func001C returns boolean
-    if not (GetClickedButtonBJ() == udg_DialogButton[1]) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Ending_Dialogue_3_Actions
-    if Trig_Ending_Dialogue_3_Func001C() then
+    if GetClickedButtonBJ() == udg_DialogButton[1] then
         TriggerSleepAction(3.00)
         TransmissionFromUnitWithNameBJ(GetPlayersAll(), gg_unit_h00V_0029, "TRIGSTR_6630", gg_snd_Edemor6, "TRIGSTR_6631", bj_TIMETYPE_ADD, 1.00, true)
         udg_Transparent = 0.00
@@ -22488,17 +14426,11 @@ function InitTrig_Bad_Ending_Good_Job
     gg_trg_Bad_Ending_Good_Job = CreateTrigger()
     TriggerAddAction(gg_trg_Bad_Ending_Good_Job, function Trig_Bad_Ending_Good_Job_Actions)
 endfunction
-function Trig_Edemor_Transparent_2_Func004C returns boolean
-    if not (udg_Transparent >= 100.00) then
-        return false
-    endif
-    return true
-endfunction
 function Trig_Edemor_Transparent_2_Actions
     udg_Transparent = udg_Transparent + 3.00
     SetUnitVertexColorBJ(gg_unit_h00V_0029, 100, 100, 100, udg_Transparent)
     SetUnitVertexColorBJ(gg_unit_H000_0004, 100, 100, 100, udg_Transparent)
-    if Trig_Edemor_Transparent_2_Func004C() then
+    if udg_Transparent >= 100.00 then
         ShowUnitHide(gg_unit_h00V_0029)
         ShowUnitHide(gg_unit_H000_0004)
         udg_Transparent = 0.00
