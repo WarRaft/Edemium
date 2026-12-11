@@ -21,6 +21,8 @@ sources=src
 [build]
 out=build/map.w3x
 script=jvm
+// Once loaded, the game begun at once (wc3-run): no key waited for.
+press_key=0
 
 // Icons made from pictures (the image viewer's As Icon): their sources' folder,
 // never built into the map; BTN, DISBTN ... made when the map names them.
