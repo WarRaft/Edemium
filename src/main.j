@@ -1,49 +1,3 @@
-// The UI's frames (Reforged's natives; UjAPI's origin frames past
-// Reforged's): wc3-run's jvm gives them on 1.26a.
-type framehandle extends handle
-type originframetype extends handle
-type framepointtype extends handle
-native ConvertOriginFrameType takes integer i returns originframetype
-native ConvertFramePointType takes integer i returns framepointtype
-native BlzGetOriginFrame takes originframetype frameType, integer index returns framehandle
-native BlzGetFrameByName takes string name, integer createContext returns framehandle
-native BlzFrameSetPoint takes framehandle frame, framepointtype point, framehandle relative, framepointtype relativePoint, real x, real y returns nothing
-native BlzFrameSetAbsPoint takes framehandle frame, framepointtype point, real x, real y returns nothing
-native BlzFrameClearAllPoints takes framehandle frame returns nothing
-native BlzFrameSetAllPoints takes framehandle frame, framehandle relative returns nothing
-native BlzFrameSetSize takes framehandle frame, real width, real height returns nothing
-native BlzFrameGetWidth takes framehandle frame returns real
-native BlzFrameGetHeight takes framehandle frame returns real
-native BlzFrameSetVisible takes framehandle frame, boolean visible returns nothing
-native BlzGetLocalClientWidth takes nothing returns integer
-native BlzGetLocalClientHeight takes nothing returns integer
-native BlzEnableCursor takes boolean enable returns nothing
-constant originframetype ORIGIN_FRAME_GAME_UI = ConvertOriginFrameType(0)
-constant originframetype ORIGIN_FRAME_COMMAND_BUTTON = ConvertOriginFrameType(1)
-constant originframetype ORIGIN_FRAME_HERO_BAR = ConvertOriginFrameType(2)
-constant originframetype ORIGIN_FRAME_HERO_BUTTON = ConvertOriginFrameType(3)
-constant originframetype ORIGIN_FRAME_HERO_HP_BAR = ConvertOriginFrameType(4)
-constant originframetype ORIGIN_FRAME_HERO_MANA_BAR = ConvertOriginFrameType(5)
-constant originframetype ORIGIN_FRAME_ITEM_BUTTON = ConvertOriginFrameType(7)
-constant originframetype ORIGIN_FRAME_MINIMAP = ConvertOriginFrameType(8)
-constant originframetype ORIGIN_FRAME_MINIMAP_BUTTON = ConvertOriginFrameType(9)
-constant originframetype ORIGIN_FRAME_SYSTEM_BUTTON = ConvertOriginFrameType(10)
-constant originframetype ORIGIN_FRAME_PORTRAIT = ConvertOriginFrameType(16)
-constant originframetype ORIGIN_FRAME_WORLD_FRAME = ConvertOriginFrameType(17)
-constant originframetype ORIGIN_FRAME_TIME_OF_DAY_INDICATOR = ConvertOriginFrameType(23)
-constant originframetype ORIGIN_FRAME_INFO_BAR = ConvertOriginFrameType(26)
-constant originframetype ORIGIN_FRAME_RESOURCE_BAR = ConvertOriginFrameType(28)
-constant originframetype ORIGIN_FRAME_UPPERBUTTON_BAR = ConvertOriginFrameType(31)
-constant originframetype ORIGIN_FRAME_PEON_BAR = ConvertOriginFrameType(33)
-constant framepointtype FRAMEPOINT_TOPLEFT = ConvertFramePointType(0)
-constant framepointtype FRAMEPOINT_TOP = ConvertFramePointType(1)
-constant framepointtype FRAMEPOINT_TOPRIGHT = ConvertFramePointType(2)
-constant framepointtype FRAMEPOINT_LEFT = ConvertFramePointType(3)
-constant framepointtype FRAMEPOINT_CENTER = ConvertFramePointType(4)
-constant framepointtype FRAMEPOINT_RIGHT = ConvertFramePointType(5)
-constant framepointtype FRAMEPOINT_BOTTOMLEFT = ConvertFramePointType(6)
-constant framepointtype FRAMEPOINT_BOTTOM = ConvertFramePointType(7)
-constant framepointtype FRAMEPOINT_BOTTOMRIGHT = ConvertFramePointType(8)
 integer udg_CameraDistance = 0
 dialog udg_TeleportDialog = null
 button array udg_DialogButton
@@ -828,12 +782,9 @@ trigger gg_trg_Ending_Dialogue_2 = null
 trigger gg_trg_Ending_Dialogue_3 = null
 trigger gg_trg_Bad_Ending_Good_Job = null
 trigger gg_trg_Edemor_Transparent_2 = null
-function Root returns framehandle
-    return BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0)
-endfunction
 // Places a frame's point by the screen's (the root's) anchor.
 function Place takes framehandle f, framepointtype point, framepointtype anchor, real x, real y
-    BlzFrameSetPoint(f, point, Root(), anchor, x, y)
+    BlzFrameSetPoint(f, point, BlzGetOriginFrame(ORIGIN_FRAME_GAME_UI, 0), anchor, x, y)
 endfunction
 // A frame's size; a negative one kept as it is.
 function Resize takes framehandle f, real width, real height
@@ -1840,27 +1791,6 @@ function InitGlobals
     endloop
     udg_KB_Bool = false
     udg_IG_ItemRandom = 0
-endfunction
-function HandleCounter_Update
-    integer i = 0
-    integer id
-    location array P
-    real result = 0
-    loop
-        exitwhen i >= 50
-        i = i + 1
-        P[i] = Location(0, 0)
-        id = GetHandleId(P[i])
-        result = result + (id - 0x100000)
-    endloop
-    result = result / i - i / 2
-    loop
-        RemoveLocation(P[i])
-        P[i] = null
-        exitwhen i <= 1
-        i = i - 1
-    endloop
-    LeaderboardSetItemValue(udg_HandleBoard, 0, R2I(result))
 endfunction
 function Autosave
     TriggerExecute(gg_trg_CodeGen_Save)
@@ -22858,8 +22788,8 @@ function InitCustomTriggers
     InitTrig_Edemor_Transparent_2()
 endfunction
 function main
-    call InitGlobals()
-    call InitCustomTriggers()
+    InitGlobals()
+    InitCustomTriggers()
 
     gg_unit_n006_0028 = CreateUnit(Player(PLAYER_NEUTRAL_PASSIVE), 0x6E303036, -1350.2, -22409.8, 271.072)
     ExecuteFunc("GUI__Init")
