@@ -2,7 +2,7 @@ trigger gg_trg_IG_Take = null
 
 
 function Trig_IG_Take_Actions
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     udg_IG_ItemValue[1] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 1, 1))
     udg_IG_ItemValue[2] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 2, 2))
     udg_IG_ItemValue[3] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 3, 3))
@@ -44,9 +44,9 @@ function Trig_IG_Take_Actions
         if udg_IG_ItemValue[9] > 1 then
             udg_IG_ItemEnchant[2] = udg_IG_ItemValue[9]
             if udg_IG_ItemValue[9] == 2 or udg_IG_ItemValue[9] == 3 or udg_IG_ItemValue[9] == 8 then
-                UnitAddAbilityBJ(0x41303532, udg_Arct)
+                UnitAddAbility(udg_Arct, 0x41303532)
             else
-                UnitAddAbilityBJ(0x41303347, udg_Arct)
+                UnitAddAbility(udg_Arct, 0x41303347)
             endif
         endif
     else
@@ -70,9 +70,9 @@ function Trig_IG_Take_Actions
                 udg_CO_LeftWeapon = true
             endif
             if udg_IG_ItemValue[6] > 1 then
-                DestroyEffectBJ(udg_IG_ItemEnchantEffect[2])
+                DestroyEffect(udg_IG_ItemEnchantEffect[2])
                 AddSpecialEffectTargetUnitBJ("foot,left", GetManipulatingUnit(), udg_IG_ItemEnchantName[udg_IG_ItemValue[6]])
-                udg_IG_ItemEnchantEffect[2] = GetLastCreatedEffectBJ()
+                udg_IG_ItemEnchantEffect[2] = bj_lastCreatedEffect
                 udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] + 1
             endif
         else
@@ -95,9 +95,9 @@ function Trig_IG_Take_Actions
                     UnitAddAbilityBJ(udg_IG_ItemModelW_R[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 endif
                 if udg_IG_ItemValue[6] > 1 then
-                    DestroyEffectBJ(udg_IG_ItemEnchantEffect[1])
+                    DestroyEffect(udg_IG_ItemEnchantEffect[1])
                     AddSpecialEffectTargetUnitBJ("weapon", GetManipulatingUnit(), udg_IG_ItemEnchantName[udg_IG_ItemValue[6]])
-                    udg_IG_ItemEnchantEffect[1] = GetLastCreatedEffectBJ()
+                    udg_IG_ItemEnchantEffect[1] = bj_lastCreatedEffect
                     udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] + 1
                 endif
             else
@@ -119,23 +119,23 @@ function Trig_IG_Take_Actions
                     if udg_IG_ItemValue[5] > 1 then
                         UnitAddAbilityBJ(udg_IG_ItemModelA[udg_IG_ItemValue[5]], GetManipulatingUnit())
                         if udg_IG_ItemValue[5] == 5 then
-                            UnitAddAbilityBJ(0x41303354, udg_Arct)
+                            UnitAddAbility(udg_Arct, 0x41303354)
                             udg_IG_ItemEffect_Helmet = 0x41303354
                         endif
                         if udg_IG_ItemValue[5] == 6 then
-                            UnitAddAbilityBJ(0x4130334F, udg_Arct)
+                            UnitAddAbility(udg_Arct, 0x4130334F)
                             udg_IG_ItemEffect_Helmet = 0x4130334F
                         endif
                         if udg_IG_ItemValue[5] == 9 then
-                            UnitAddAbilityBJ(0x41303351, udg_Arct)
+                            UnitAddAbility(udg_Arct, 0x41303351)
                             udg_IG_ItemEffect_Helmet = 0x41303351
-                            UnitAddAbilityBJ(0x41303353, udg_Arct)
+                            UnitAddAbility(udg_Arct, 0x41303353)
                             udg_IG_ItemEffect_Pauldrons = 0x41303353
                         endif
                     endif
                     if udg_IG_ItemValue[6] > 1 then
                         udg_IG_ItemEnchant[1] = udg_IG_ItemValue[6]
-                        UnitAddAbilityBJ(0x4130334D, udg_Arct)
+                        UnitAddAbility(udg_Arct, 0x4130334D)
                     endif
                 endif
             endif

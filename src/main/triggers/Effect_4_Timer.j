@@ -6,6 +6,6 @@ endfunction
 
 function InitTrig_Effect_4_Timer
     gg_trg_Effect_4_Timer = CreateTrigger()
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_4_Timer, udg_AS_TimerEffect4)
+    TriggerRegisterTimerExpireEvent(gg_trg_Effect_4_Timer, udg_AS_TimerEffect4)
     TriggerAddAction(gg_trg_Effect_4_Timer, function Trig_Effect_4_Timer_Actions)
 endfunction

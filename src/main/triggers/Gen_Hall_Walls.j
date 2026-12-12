@@ -2,7 +2,7 @@ trigger gg_trg_Gen_Hall_Walls = null
 
 function Trig_Gen_Hall_Walls_Func002A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
-    udg_D_Pick2 = GetUnitsInRangeOfLocAll(1200.00, udg_D_Point1)
+    udg_D_Pick2 = GetUnitsInRangeOfLocMatching(1200.00, udg_D_Point1, null)
     udg_D_Pick3 = GetUnitsOfTypeIdAll(0x68303054)
     GroupRemoveGroup(udg_D_Pick3, udg_D_Pick2)
     DestroyGroup(udg_D_Pick3)

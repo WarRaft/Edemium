@@ -14,7 +14,7 @@ function Trig_CodeGen_Load_4_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_EM_LevelDiscovered[GetForLoopIndexB()] = udg_Load[udg_LoadCount]
+        udg_EM_LevelDiscovered[bj_forLoopBIndex] = udg_Load[udg_LoadCount]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -22,12 +22,12 @@ function Trig_CodeGen_Load_4_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_AS_Value[GetForLoopIndexB()] = udg_Load[udg_LoadCount]
+        udg_AS_Value[bj_forLoopBIndex] = udg_Load[udg_LoadCount]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     ConditionalTriggerExecute(gg_trg_CodeGen_Other)
     udg_LoadSucces = true
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     DestroyTrigger(GetTriggeringTrigger())
 endfunction
 

@@ -10,7 +10,7 @@ function Trig_Edemor_Exit_Actions
     bj_forLoopAIndexEnd = 2
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveUnit(udg_AntiCheatUnit[GetForLoopIndexA()])
+        RemoveUnit(udg_AntiCheatUnit[bj_forLoopAIndex])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     if udg_AS_Effect2 then
@@ -20,7 +20,7 @@ function Trig_Edemor_Exit_Actions
     if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
-        DestroyEffectBJ(udg_AS_Effect11SE)
+        DestroyEffect(udg_AS_Effect11SE)
         SetUnitVertexColorBJ(udg_Arct, 100.00, 100.00, 100, 0)
     endif
     if udg_Dead then
@@ -39,20 +39,20 @@ function Trig_Edemor_Exit_Actions
         ForGroupBJ(udg_UnitGroup, function RemoveEnumUnit)
         DestroyGroup(udg_UnitGroup)
         CreateItemLoc(0x4930304C, udg_Point)
-        UnitAddItemSwapped(GetLastCreatedItem(), udg_Arct)
+        UnitAddItemSwapped(bj_lastCreatedItem, udg_Arct)
     endif
     SetUnitLifePercentBJ(udg_Arct, 100)
     SetUnitManaPercentBJ(udg_Arct, 100)
     UnitRemoveBuffsBJ(bj_REMOVEBUFFS_ALL, udg_Arct)
     DisableTrigger(gg_trg_Edemium_Hero_Dies)
-    SetPlayerAbilityAvailableBJ(false, 0x41303138, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303537, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303530, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303147, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303555, Player(0))
+    SetPlayerAbilityAvailable(Player(0), 0x41303138, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303537, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303530, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303147, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303555, false)
     DisableTrigger(gg_trg_Combo_Ability_Use)
-    LeaderboardDisplayBJ(false, udg_CO_ComboBoard)
-    EnumItemsInRectBJ(gg_rct_Arena_Pick, function RemoveEnumItem)
+    LeaderboardDisplay(udg_CO_ComboBoard, false)
+    EnumItemsInRect(gg_rct_Arena_Pick, null, function RemoveEnumItem)
     DisableTrigger(gg_trg_Creep_Kill)
     DisableTrigger(gg_trg_Armor_Use)
     DisableTrigger(gg_trg_Talisman_Use)
@@ -63,10 +63,10 @@ function Trig_Edemor_Exit_Actions
     udg_Camera = gg_cam_Camera_Portal_Room
     DisableTrigger(gg_trg_Camera_Hero)
     DisableTrigger(gg_trg_Effect_6_Periodic)
-    DestroyEffectBJ(udg_CO_Effect6Sweep[1])
-    DestroyEffectBJ(udg_CO_Effect6Sweep[2])
+    DestroyEffect(udg_CO_Effect6Sweep[1])
+    DestroyEffect(udg_CO_Effect6Sweep[2])
     udg_CO_Effect6Power = 0
-    UnitRemoveAbilityBJ(0x4130334B, udg_Arct)
+    UnitRemoveAbility(udg_Arct, 0x4130334B)
     udg_Point = GetUnitLoc(gg_unit_h00V_0063)
     SetTerrainTypeBJ(udg_Point, 0x56737470, -1, 10, 1)
     RemoveLocation(udg_Point)
@@ -84,7 +84,7 @@ function Trig_Edemor_Exit_Actions
     bj_forLoopAIndexEnd = 4
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_ER_Creeps[GetForLoopIndexA()] = 0
+        udg_ER_Creeps[bj_forLoopAIndex] = 0
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_AS_Effect10 = false

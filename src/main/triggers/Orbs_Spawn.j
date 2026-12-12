@@ -6,7 +6,7 @@ function Trig_Orbs_Spawn_Actions
         udg_Point = GetUnitLoc(udg_Arct)
         CreateNUnitsAtLoc(1, 0x68303034, Player(0), udg_Point, bj_UNIT_FACING)
         udg_Point2 = PolarProjectionBJ(udg_Point, GetRandomReal(100.00, 120.00), GetRandomReal(0, 360.00))
-        IssuePointOrderLocBJ(GetLastCreatedUnit(), "breathoffire", udg_Point2)
+        IssuePointOrderLoc( bj_lastCreatedUnit, "breathoffire", udg_Point2 )
         RemoveLocation(udg_Point)
         RemoveLocation(udg_Point2)
     else
@@ -17,6 +17,6 @@ endfunction
 function InitTrig_Orbs_Spawn
     gg_trg_Orbs_Spawn = CreateTrigger()
     DisableTrigger(gg_trg_Orbs_Spawn)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Orbs_Spawn, 0.25)
+    TriggerRegisterTimerEvent(gg_trg_Orbs_Spawn, 0.25, true)
     TriggerAddAction(gg_trg_Orbs_Spawn, function Trig_Orbs_Spawn_Actions)
 endfunction

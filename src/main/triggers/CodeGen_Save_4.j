@@ -9,7 +9,7 @@ function Trig_CodeGen_Save_4_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_EM_LevelDiscovered[GetForLoopIndexB()]
+        udg_Save[udg_SaveCount] = udg_EM_LevelDiscovered[bj_forLoopBIndex]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -17,7 +17,7 @@ function Trig_CodeGen_Save_4_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_AS_Value[GetForLoopIndexB()]
+        udg_Save[udg_SaveCount] = udg_AS_Value[bj_forLoopBIndex]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     udg_Code = CodeGen_Compile()

@@ -5,7 +5,7 @@ function Trig_Onkie_List_Actions
     bj_forLoopAIndexEnd = 20
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveItemFromStockBJ(udg_SecretsList[GetForLoopIndexA()], gg_unit_n009_0061)
+        RemoveItemFromStockBJ(udg_SecretsList[bj_forLoopAIndex], gg_unit_n009_0061)
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_RandomNumber = GetRandomInt(1, 20)
@@ -16,6 +16,6 @@ endfunction
 
 function InitTrig_Onkie_List
     gg_trg_Onkie_List = CreateTrigger()
-    TriggerRegisterTimerEventPeriodic(gg_trg_Onkie_List, 300.00)
+    TriggerRegisterTimerEvent(gg_trg_Onkie_List, 300.00, true)
     TriggerAddAction(gg_trg_Onkie_List, function Trig_Onkie_List_Actions)
 endfunction

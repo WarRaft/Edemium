@@ -2,17 +2,17 @@ trigger gg_trg_Escape_Dialog = null
 
 function Trig_Escape_Dialog_Actions
     DestroyGroup(udg_UnitGroup)
-    DialogClearBJ(udg_LeaveDialog)
-    DialogSetMessageBJ(udg_LeaveDialog, "TRIGSTR_3868")
+    DialogClear(udg_LeaveDialog)
+    DialogSetMessage(udg_LeaveDialog, "TRIGSTR_3868")
     DialogAddButtonBJ(udg_LeaveDialog, "TRIGSTR_3869")
     if not udg_EnchantingRoom and not udg_ER_Logic and not udg_OnkieRoom and not udg_CS_Bool then
-        udg_LeaveButton = GetLastCreatedButtonBJ()
+        udg_LeaveButton = bj_lastCreatedButton
     else
-        udg_LeaveButton2 = GetLastCreatedButtonBJ()
+        udg_LeaveButton2 = bj_lastCreatedButton
     endif
     DialogAddButtonBJ(udg_LeaveDialog, "TRIGSTR_3870")
     BlzEnableCursor(true)
-    DialogDisplayBJ(true, udg_LeaveDialog, Player(0))
+    DialogDisplay(Player(0), udg_LeaveDialog, true)
 endfunction
 
 function InitTrig_Escape_Dialog

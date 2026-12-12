@@ -5,8 +5,8 @@ function Trig_CodeGen_Save_Actions
     bj_forLoopAIndexEnd = 20
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if udg_CC_SecretUnlocked[GetForLoopIndexA()] then
-            udg_SecretUnlocked[GetForLoopIndexA()] = 1
+        if udg_CC_SecretUnlocked[bj_forLoopAIndex] then
+            udg_SecretUnlocked[bj_forLoopAIndex] = 1
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
@@ -20,7 +20,7 @@ function Trig_CodeGen_Save_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_AugmentLevel[GetForLoopIndexA()]
+        udg_Save[udg_SaveCount] = udg_AugmentLevel[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
@@ -28,7 +28,7 @@ function Trig_CodeGen_Save_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_SecretUnlocked[GetForLoopIndexA()]
+        udg_Save[udg_SaveCount] = udg_SecretUnlocked[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_SaveCount = udg_SaveCount + 1
@@ -44,7 +44,7 @@ function Trig_CodeGen_Save_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_CC_Ingredient[GetForLoopIndexA()]
+        udg_Save[udg_SaveCount] = udg_CC_Ingredient[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
@@ -52,7 +52,7 @@ function Trig_CodeGen_Save_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_ART[GetForLoopIndexA()]
+        udg_Save[udg_SaveCount] = udg_ART[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_Code = CodeGen_Compile()

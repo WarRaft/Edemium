@@ -11,38 +11,38 @@ function Trig_Creep_Skills_Cast_Actions
     if GetSpellAbilityId() == 0x41303139 or GetSpellAbilityId() == 0x41303456 then
         RemoveLocation(udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())])
         udg_Creep_Cast_Point[GetUnitUserData(GetTriggerUnit())] = GetUnitLoc(GetSpellTargetUnit())
-        DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
+        DestroyEffect(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
         AddSpecialEffectTargetUnitBJ("hand right", GetTriggerUnit(), "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
-        udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = GetLastCreatedEffectBJ()
+        udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = bj_lastCreatedEffect
     else
         if GetSpellAbilityId() == 0x41303232 then
             RemoveLocation(udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())])
             udg_Creep_Strike_Point[GetUnitUserData(GetTriggerUnit())] = GetUnitLoc(GetSpellTargetUnit())
-            DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
+            DestroyEffect(udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())])
             AddSpecialEffectTargetUnitBJ("hand right", GetTriggerUnit(), "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
-            udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = GetLastCreatedEffectBJ()
+            udg_CreepCastEffect[GetUnitUserData(GetTriggerUnit())] = bj_lastCreatedEffect
         else
             if GetSpellAbilityId() == 0x4130354A then
-                IssueImmediateOrderBJ(GetTriggerUnit(), "whirlwind")
-                IssueTargetOrderBJ(GetTriggerUnit(), "smart", udg_Arct)
+                IssueImmediateOrder( GetTriggerUnit(), "whirlwind" )
+                IssueTargetOrder( GetTriggerUnit(), "smart", udg_Arct )
             else
                 if GetSpellAbilityId() == 0x41303639 then
                     udg_Point = GetUnitLoc(GetTriggerUnit())
-                    udg_Point2 = PolarProjectionBJ(udg_Point, 350.00, GetRandomDirectionDeg())
+                    udg_Point2 = PolarProjectionBJ(udg_Point, 350.00, GetRandomReal(0, 360))
                     if GetTerrainTypeBJ(udg_Point2) != 0x4972626B and GetTerrainTypeBJ(udg_Point2) != 0x58626C6D and GetTerrainTypeBJ(udg_Point2) != 0x56737470 then
                         SetUnitPositionLoc(GetTriggerUnit(), udg_Point2)
                         AddSpecialEffectLocBJ(udg_Point2, "Abilities\\Spells\\NightElf\\Blink\\BlinkCaster.mdl")
-                        DestroyEffectBJ(GetLastCreatedEffectBJ())
+                        DestroyEffect(bj_lastCreatedEffect)
                         if GetUnitTypeId(GetTriggerUnit()) == 0x6E30305A then
                             CreateNUnitsAtLoc(1, 0x6830314B, Player(11), udg_Point, bj_UNIT_FACING)
                         else
                             CreateNUnitsAtLoc(1, 0x6830314C, Player(11), udg_Point, bj_UNIT_FACING)
                         endif
-                        UnitApplyTimedLifeBJ(1.50, 0x42544C46, GetLastCreatedUnit())
-                        IssueImmediateOrderBJ(GetLastCreatedUnit(), "stomp")
+                        UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.50)
+                        IssueImmediateOrder( bj_lastCreatedUnit, "stomp" )
                     else
                         UnitResetCooldown(GetTriggerUnit())
-                        IssuePointOrderLocBJ(GetTriggerUnit(), "move", udg_Point)
+                        IssuePointOrderLoc( GetTriggerUnit(), "move", udg_Point )
                     endif
                     RemoveLocation(udg_Point)
                     RemoveLocation(udg_Point2)
@@ -53,13 +53,13 @@ function Trig_Creep_Skills_Cast_Actions
                     else
                         if GetSpellAbilityId() == 0x41303551 then
                             udg_CO_Point = GetUnitLoc(GetSpellAbilityUnit())
-                            udg_CO_Point2 = PolarProjectionBJ(udg_CO_Point, 70.00, GetRandomDirectionDeg())
+                            udg_CO_Point2 = PolarProjectionBJ(udg_CO_Point, 70.00, GetRandomReal(0, 360))
                             CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 3)], Player(11), udg_CO_Point2, bj_UNIT_FACING)
-                            UnitAddAbilityBJ(0x41303345, GetLastCreatedUnit())
+                            UnitAddAbility(bj_lastCreatedUnit, 0x41303345)
                             RemoveLocation(udg_CO_Point)
                             RemoveLocation(udg_CO_Point2)
                             if GetUnitTypeId(GetTriggerUnit()) == 0x6E303054 then
-                                SetUnitManaBJ(GetTriggerUnit(), GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) + 15.00)
+                                SetUnitManaBJ(GetTriggerUnit(), GetUnitState(GetTriggerUnit(), UNIT_STATE_MANA) + 15.00)
                             endif
                         endif
                     endif
@@ -68,10 +68,10 @@ function Trig_Creep_Skills_Cast_Actions
         endif
     endif
     CreateTextTagUnitBJ("TRIGSTR_6394", GetTriggerUnit(), 0, 16.00, 100.00, 0.00, 0.00, 0)
-    SetTextTagVelocityBJ(GetLastCreatedTextTag(), 30.00, 90.00)
-    SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-    SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.00)
-    SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.80)
+    SetTextTagVelocityBJ(bj_lastCreatedTextTag, 30.00, 90.00)
+    SetTextTagPermanent(bj_lastCreatedTextTag, false)
+    SetTextTagLifespan(bj_lastCreatedTextTag, 1.00)
+    SetTextTagFadepoint(bj_lastCreatedTextTag, 0.80)
 endfunction
 
 function InitTrig_Creep_Skills_Cast

@@ -3,8 +3,8 @@ trigger gg_trg_QG_Change_Text = null
 function Trig_QG_Change_Text_Actions
     udg_QG_Objective[1] = udg_QG_ObjectiveName[1] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[1]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[1]])))
     udg_QG_Objective[2] = udg_QG_ObjectiveName[2] + (I2S(udg_QG_Count[udg_QG_ObjectiveState[2]]) + ("/" + I2S(udg_QG_CountMax[udg_QG_ObjectiveState[2]])))
-    QuestItemSetDescriptionBJ(udg_QG_Requirement[1], udg_QG_Objective[1])
-    QuestItemSetDescriptionBJ(udg_QG_Requirement[2], udg_QG_Objective[2])
+    QuestItemSetDescription(udg_QG_Requirement[1], udg_QG_Objective[1])
+    QuestItemSetDescription(udg_QG_Requirement[2], udg_QG_Objective[2])
 endfunction
 
 function InitTrig_QG_Change_Text

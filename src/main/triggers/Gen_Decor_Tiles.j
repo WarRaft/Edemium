@@ -115,7 +115,7 @@ function Trig_Gen_Decor_Tiles_Actions
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     DestroyGroup(udg_D_Pick)
-    EnumDestructablesInRectAll(gg_rct_Dungeon, function Trig_Gen_Decor_Tiles_Func004A)
+    EnumDestructablesInRect(gg_rct_Dungeon, null, function Trig_Gen_Decor_Tiles_Func004A)
     ConditionalTriggerExecute(gg_trg_Gen_Creeps_List)
 endfunction
 

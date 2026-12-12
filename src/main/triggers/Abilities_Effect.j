@@ -3,9 +3,9 @@ trigger gg_trg_Abilities_Effect = null
 
 function Trig_Abilities_Effect_Actions
     udg_Point = GetUnitLoc(udg_Target)
-    DestroyEffectBJ(udg_Starfall)
+    DestroyEffect(udg_Starfall)
     AddSpecialEffectLocBJ(udg_Point, "StarfallTarget.mdx")
-    udg_Starfall = GetLastCreatedEffectBJ()
+    udg_Starfall = bj_lastCreatedEffect
     RemoveLocation(udg_Point)
 endfunction
 

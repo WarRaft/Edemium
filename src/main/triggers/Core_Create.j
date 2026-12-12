@@ -5,7 +5,7 @@ function Trig_Core_Create_Conditions returns boolean
 endfunction
 
 function Trig_Core_Create_Actions
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     if udg_CC_IngredientAdded[1] == 3 and udg_CC_IngredientAdded[2] == 3 then
         ConditionalTriggerExecute(gg_trg_Core_Start_Timer)
         udg_CC_SecretNumber = GetUnitUserData(gg_unit_h00Y_0005)
@@ -87,10 +87,10 @@ function Trig_Core_Create_Actions
                                                                                     udg_CC_SecretNumber = GetUnitUserData(gg_unit_h01G_0027)
                                                                                 else
                                                                                     CreateTextTagUnitBJ("TRIGSTR_6047", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
-                                                                                    SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-                                                                                    SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-                                                                                    SetTextTagLifespanBJ(GetLastCreatedTextTag(), 3.00)
-                                                                                    SetTextTagFadepointBJ(GetLastCreatedTextTag(), 2.50)
+                                                                                    SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+                                                                                    SetTextTagPermanent(bj_lastCreatedTextTag, false)
+                                                                                    SetTextTagLifespan(bj_lastCreatedTextTag, 3.00)
+                                                                                    SetTextTagFadepoint(bj_lastCreatedTextTag, 2.50)
                                                                                 endif
                                                                             endif
                                                                         endif
@@ -115,7 +115,7 @@ function Trig_Core_Create_Actions
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_CC_IngredientAdded[GetForLoopIndexA()] = 0
+        udg_CC_IngredientAdded[bj_forLoopAIndex] = 0
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     if not udg_CC_SecretUnlocked[udg_CC_SecretNumber] then

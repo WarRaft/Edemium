@@ -24,13 +24,13 @@ function Trig_Item_Disperse_Actions
     endif
     udg_QG_Count[6] = udg_QG_Count[6] + 1
     ConditionalTriggerExecute(gg_trg_QG_Change_Text)
-    SetTextTagVelocityBJ(GetLastCreatedTextTag(), 75.00, 90.00)
-    SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-    SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
-    SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.00)
+    SetTextTagVelocityBJ(bj_lastCreatedTextTag, 75.00, 90.00)
+    SetTextTagPermanent(bj_lastCreatedTextTag, false)
+    SetTextTagLifespan(bj_lastCreatedTextTag, 1.50)
+    SetTextTagFadepoint(bj_lastCreatedTextTag, 1.00)
     udg_Point = GetItemLoc(GetSpellTargetItem())
     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Holy_Heal_Small.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     RemoveLocation(udg_Point)
     RemoveItem(GetSpellTargetItem())
 endfunction

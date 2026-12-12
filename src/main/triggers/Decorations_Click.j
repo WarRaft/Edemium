@@ -24,28 +24,28 @@ function Trig_Decorations_Click_Actions
                 CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 3)], Player(11), udg_D_Point2, GetRandomReal(0, 360.00))
             endif
         else
-            IssuePointOrderLocBJ(udg_Arct, "move", udg_D_Point2)
+            IssuePointOrderLoc( udg_Arct, "move", udg_D_Point2 )
             CreateTextTagUnitBJ("TRIGSTR_5370", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
-            SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-            SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-            SetTextTagLifespanBJ(GetLastCreatedTextTag(), 2.00)
-            SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
+            SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+            SetTextTagPermanent(bj_lastCreatedTextTag, false)
+            SetTextTagLifespan(bj_lastCreatedTextTag, 2.00)
+            SetTextTagFadepoint(bj_lastCreatedTextTag, 1.50)
         endif
     else
         if DistanceBetweenPoints(udg_D_Point1, udg_D_Point2) < 300.00 then
             ModifyGateBJ(bj_GATEOPERATION_OPEN, GetOrderTargetDestructable())
             if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x4230315A or GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303159 then
                 CreateTextTagUnitBJ("TRIGSTR_5514", udg_Arct, 0, 11.00, 100.00, 100.00, 100.00, 0)
-                SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-                SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-                SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
-                SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.30)
+                SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+                SetTextTagPermanent(bj_lastCreatedTextTag, false)
+                SetTextTagLifespan(bj_lastCreatedTextTag, 1.50)
+                SetTextTagFadepoint(bj_lastCreatedTextTag, 1.30)
                 udg_Point = GetDestructableLoc(GetOrderTargetDestructable())
                 CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
                 RemoveLocation(udg_Point)
-                UnitAddAbilityBJ(0x4130344C, GetLastCreatedUnit())
-                UnitApplyTimedLifeBJ(2.50, 0x42544C46, GetLastCreatedUnit())
-                IssueImmediateOrderBJ(GetLastCreatedUnit(), "stomp")
+                UnitAddAbility(bj_lastCreatedUnit, 0x4130344C)
+                UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 2.50)
+                IssueImmediateOrder( bj_lastCreatedUnit, "stomp" )
             else
                 if GetDestructableTypeId(GetOrderTargetDestructable()) == 0x42303231 then
                     udg_Point = GetUnitLoc(udg_Arct)
@@ -64,16 +64,16 @@ function Trig_Decorations_Click_Actions
                 endif
             endif
         else
-            IssuePointOrderLocBJ(udg_Arct, "move", udg_D_Point2)
+            IssuePointOrderLoc( udg_Arct, "move", udg_D_Point2 )
             if GetRandomInt(1, 2) == 1 then
                 CreateTextTagUnitBJ("TRIGSTR_6500", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
             else
                 CreateTextTagUnitBJ("TRIGSTR_6502", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
             endif
-            SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-            SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-            SetTextTagLifespanBJ(GetLastCreatedTextTag(), 2.00)
-            SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
+            SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+            SetTextTagPermanent(bj_lastCreatedTextTag, false)
+            SetTextTagLifespan(bj_lastCreatedTextTag, 2.00)
+            SetTextTagFadepoint(bj_lastCreatedTextTag, 1.50)
         endif
     endif
     RemoveLocation(udg_D_Point1)

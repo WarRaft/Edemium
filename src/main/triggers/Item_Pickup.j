@@ -14,14 +14,14 @@ function Trig_Item_Pickup_Actions
                 udg_CC_SecretUnlocked[GetItemLevel(GetManipulatedItem())] = true
                 RemoveItem(GetManipulatedItem())
                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Human\\Slow\\SlowCaster.mdl")
-                DestroyEffectBJ(GetLastCreatedEffectBJ())
+                DestroyEffect(bj_lastCreatedEffect)
                 AddSpecialEffectTargetUnitBJ("overhead", gg_unit_H000_0004, "war3mapImported\\SoundEffect3.mdx")
-                DestroyEffectBJ(GetLastCreatedEffectBJ())
+                DestroyEffect(bj_lastCreatedEffect)
                 CreateTextTagUnitBJ("TRIGSTR_5638", udg_Arct, 0, 11.00, 100.00, 100.00, 100.00, 0)
-                SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-                SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-                SetTextTagLifespanBJ(GetLastCreatedTextTag(), 1.50)
-                SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.30)
+                SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+                SetTextTagPermanent(bj_lastCreatedTextTag, false)
+                SetTextTagLifespan(bj_lastCreatedTextTag, 1.50)
+                SetTextTagFadepoint(bj_lastCreatedTextTag, 1.30)
             else
                 if GetItemType(GetManipulatedItem()) == ITEM_TYPE_POWERUP then
                     RemoveItem(GetManipulatedItem())

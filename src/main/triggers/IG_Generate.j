@@ -12,7 +12,7 @@ function Trig_IG_Generate_Actions
             bj_forLoopBIndexEnd = 9
             loop
                 exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
-                udg_IG_ItemAtt[GetForLoopIndexB()] = "1"
+                udg_IG_ItemAtt[bj_forLoopBIndex] = "1"
                 bj_forLoopBIndex = bj_forLoopBIndex + 1
             endloop
             udg_IG_ItemAtt[GetRandomInt(1, 8)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
@@ -24,7 +24,7 @@ function Trig_IG_Generate_Actions
             bj_forLoopAIndexEnd = 4
             loop
                 exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                udg_IG_ItemAtt[GetForLoopIndexA()] = "1"
+                udg_IG_ItemAtt[bj_forLoopAIndex] = "1"
                 bj_forLoopAIndex = bj_forLoopAIndex + 1
             endloop
             udg_IG_RandomNumber = GetRandomInt(2, udg_IG_ItemLVL_Max)
@@ -73,7 +73,7 @@ function Trig_IG_Generate_Actions
                 bj_forLoopAIndexEnd = 4
                 loop
                     exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                    udg_IG_ItemAtt[GetForLoopIndexA()] = "1"
+                    udg_IG_ItemAtt[bj_forLoopAIndex] = "1"
                     bj_forLoopAIndex = bj_forLoopAIndex + 1
                 endloop
                 udg_IG_ItemAtt[GetRandomInt(2, 4)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
@@ -82,7 +82,7 @@ function Trig_IG_Generate_Actions
                 bj_forLoopAIndexEnd = 9
                 loop
                     exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                    udg_IG_ItemAtt[GetForLoopIndexA()] = "1"
+                    udg_IG_ItemAtt[bj_forLoopAIndex] = "1"
                     bj_forLoopAIndex = bj_forLoopAIndex + 1
                 endloop
                 udg_IG_ItemAtt[GetRandomInt(1, 4)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
@@ -120,7 +120,7 @@ function Trig_IG_Generate_Actions
                     bj_forLoopAIndexEnd = 4
                     loop
                         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                        udg_IG_ItemAtt[GetForLoopIndexA()] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
+                        udg_IG_ItemAtt[bj_forLoopAIndex] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
                         bj_forLoopAIndex = bj_forLoopAIndex + 1
                     endloop
                     udg_IG_ItemAtt[GetRandomInt(2, 4)] = "1"
@@ -129,7 +129,7 @@ function Trig_IG_Generate_Actions
                     bj_forLoopAIndexEnd = 9
                     loop
                         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                        udg_IG_ItemAtt[GetForLoopIndexA()] = "1"
+                        udg_IG_ItemAtt[bj_forLoopAIndex] = "1"
                         bj_forLoopAIndex = bj_forLoopAIndex + 1
                     endloop
                     udg_IG_ItemAtt[GetRandomInt(1, 2)] = I2S(GetRandomInt(2, udg_IG_ItemLVL_Max))
@@ -145,7 +145,7 @@ function Trig_IG_Generate_Actions
     endif
     RemoveLocation(udg_IG_Point)
     udg_IG_ItemCode = udg_IG_ItemAtt[1] + udg_IG_ItemAtt[2] + udg_IG_ItemAtt[3] + udg_IG_ItemAtt[4] + udg_IG_ItemAtt[5] + udg_IG_ItemAtt[6] + udg_IG_ItemAtt[7] + udg_IG_ItemAtt[8] + udg_IG_ItemAtt[9]
-    SetItemUserData(GetLastCreatedItem(), S2I(udg_IG_ItemCode))
+    SetItemUserData(bj_lastCreatedItem, S2I(udg_IG_ItemCode))
 endfunction
 
 function InitTrig_IG_Generate

@@ -10,10 +10,10 @@ function Trig_Effect_4_Vampirism_Actions
     if udg_AbilityPower > 1.00 then
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
         CreateTextTagUnitBJ("+" + I2S(R2I(udg_AbilityPower)), udg_Arct, 0, 7.50, 0.00, 100.00, 0.00, 0)
-        SetTextTagVelocityBJ(GetLastCreatedTextTag(), 90.00, GetRandomReal(80.00, 100.00))
-        SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-        SetTextTagLifespanBJ(GetLastCreatedTextTag(), 0.70)
-        SetTextTagFadepointBJ(GetLastCreatedTextTag(), 0.40)
+        SetTextTagVelocityBJ(bj_lastCreatedTextTag, 90.00, GetRandomReal(80.00, 100.00))
+        SetTextTagPermanent(bj_lastCreatedTextTag, false)
+        SetTextTagLifespan(bj_lastCreatedTextTag, 0.70)
+        SetTextTagFadepoint(bj_lastCreatedTextTag, 0.40)
     endif
 endfunction
 

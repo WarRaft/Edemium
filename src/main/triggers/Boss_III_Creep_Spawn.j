@@ -13,16 +13,16 @@ function Trig_Boss_III_Creep_Spawn_Actions
         endif
     endif
     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 4)], Player(11), udg_CO_Point, bj_UNIT_FACING)
-    IssueTargetOrderBJ(GetLastCreatedUnit(), "attack", udg_Arct)
-    SetUnitUserData(GetLastCreatedUnit(), udg_CustomValues)
+    IssueTargetOrder( bj_lastCreatedUnit, "attack", udg_Arct )
+    SetUnitUserData(bj_lastCreatedUnit, udg_CustomValues)
     AddSpecialEffectLocBJ(udg_CO_Point, "war3mapImported\\Holy_Heal_Small.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     RemoveLocation(udg_CO_Point)
 endfunction
 
 function InitTrig_Boss_III_Creep_Spawn
     gg_trg_Boss_III_Creep_Spawn = CreateTrigger()
     DisableTrigger(gg_trg_Boss_III_Creep_Spawn)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Boss_III_Creep_Spawn, 6.00)
+    TriggerRegisterTimerEvent(gg_trg_Boss_III_Creep_Spawn, 6.00, true)
     TriggerAddAction(gg_trg_Boss_III_Creep_Spawn, function Trig_Boss_III_Creep_Spawn_Actions)
 endfunction

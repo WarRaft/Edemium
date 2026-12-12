@@ -1,7 +1,7 @@
 trigger gg_trg_Dungeon_Room_Leave = null
 
 function Trig_Dungeon_Room_Leave_Conditions returns boolean
-    return GetClickedButtonBJ() == udg_LeaveButton2
+    return GetClickedButton() == udg_LeaveButton2
 endfunction
 
 
@@ -12,7 +12,7 @@ function Trig_Dungeon_Room_Leave_Actions
     if udg_ER_Logic or udg_CS_Bool then
         udg_ER_Logic = false
         udg_CS_Bool = false
-        udg_D_Pick = GetUnitsInRectAll(gg_rct_Coliseum)
+        udg_D_Pick = GetUnitsInRectMatching(gg_rct_Coliseum, null)
         GroupRemoveUnitSimple(gg_unit_n006_0028, udg_D_Pick)
         ForGroupBJ(udg_D_Pick, function RemoveEnumUnit)
         GroupClear(udg_D_Pick)
@@ -43,9 +43,9 @@ function Trig_Dungeon_Room_Leave_Actions
             udg_AugmentValue = GetUnitUserData(udg_Target)
             udg_AugmentLevel[udg_AugmentValue] = udg_AugmentLevel[udg_AugmentValue] + 1
             udg_Point = GetUnitLoc(udg_Target)
-            DestroyTextTagBJ(udg_GiftText[udg_AugmentValue])
+            DestroyTextTag(udg_GiftText[udg_AugmentValue])
             CreateTextTagLocBJ(I2S(udg_AugmentLevel[udg_AugmentValue]), udg_Point, 150.00, 10, 100, 100, 100, 0)
-            udg_GiftText[udg_AugmentValue] = GetLastCreatedTextTag()
+            udg_GiftText[udg_AugmentValue] = bj_lastCreatedTextTag
             RemoveLocation(udg_Point)
             udg_AugmentPrice = udg_AugmentCost[udg_AugmentValue]
             udg_AugmentCost[udg_AugmentValue] = udg_AugmentCost[udg_AugmentValue] + 10
@@ -58,7 +58,7 @@ endfunction
 
 function InitTrig_Dungeon_Room_Leave
     gg_trg_Dungeon_Room_Leave = CreateTrigger()
-    TriggerRegisterDialogEventBJ(gg_trg_Dungeon_Room_Leave, udg_LeaveDialog)
+    TriggerRegisterDialogEvent(gg_trg_Dungeon_Room_Leave, udg_LeaveDialog)
     TriggerAddCondition(gg_trg_Dungeon_Room_Leave, Condition(function Trig_Dungeon_Room_Leave_Conditions))
     TriggerAddAction(gg_trg_Dungeon_Room_Leave, function Trig_Dungeon_Room_Leave_Actions)
 endfunction

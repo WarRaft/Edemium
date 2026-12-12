@@ -14,7 +14,7 @@ function Trig_Gen_Rooms_Walls_Func002A
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func004A)
     if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[3], udg_D_PointOffset, 0.00, 1.40, 0)
-        SetDestructableOccluderHeight(GetLastCreatedDestructable(), 1.00)
+        SetDestructableOccluderHeight(bj_lastCreatedDestructable, 1.00)
     endif
     udg_RandomNumber = 0
     RemoveLocation(udg_D_PointOffset)
@@ -29,7 +29,7 @@ function Trig_Gen_Rooms_Walls_Func002A
     EnumDestructablesInCircleBJ(256.00, udg_D_PointOffset, function Trig_Gen_Rooms_Walls_Func002Func004A)
     if udg_RandomNumber == 0 then
         CreateDestructableLoc(udg_D_WallTierTypeRoom[4], udg_D_PointOffset, 0.00, 1.40, 0)
-        SetDestructableOccluderHeight(GetLastCreatedDestructable(), 1.00)
+        SetDestructableOccluderHeight(bj_lastCreatedDestructable, 1.00)
     endif
     udg_RandomNumber = 0
     RemoveLocation(udg_D_PointOffset)
@@ -53,8 +53,8 @@ function Trig_Gen_Rooms_Walls_Actions
     udg_D_Pick = GetUnitsOfTypeIdAll(0x68303054)
     ForGroupBJ(udg_D_Pick, function Trig_Gen_Rooms_Walls_Func002A)
     DestroyGroup(udg_D_Pick)
-    EnumDestructablesInRectAll(gg_rct_Cell3_Delete_1, function Trig_Gen_Rooms_Walls_Func004A)
-    EnumDestructablesInRectAll(gg_rct_Cell3_Delete_2, function Trig_Gen_Rooms_Walls_Func004A)
+    EnumDestructablesInRect(gg_rct_Cell3_Delete_1, null, function Trig_Gen_Rooms_Walls_Func004A)
+    EnumDestructablesInRect(gg_rct_Cell3_Delete_2, null, function Trig_Gen_Rooms_Walls_Func004A)
     ConditionalTriggerExecute(gg_trg_Gen_Rooms_Doors)
 endfunction
 

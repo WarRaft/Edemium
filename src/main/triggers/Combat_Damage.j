@@ -6,7 +6,7 @@ function Trig_Combat_Damage_Actions
         udg_CO_Power = GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) + GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)
         udg_CO_Power = udg_CO_Power / 3
         udg_AbilityPower = I2R(udg_CO_Power) + I2R(udg_CO_Combo)
-        UnitDamageTargetBJ(udg_Arct, udg_AS_EnemyTarget, udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
+        UnitDamageTarget(udg_Arct, udg_AS_EnemyTarget, udg_AbilityPower, true, false, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS)
         udg_AbilityPower = udg_AbilityPower / 2.00
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
     endif

@@ -6,35 +6,35 @@ function Trig_Initialisation_Elapsed_Func006A
         SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
     else
         if GetUnitTypeId(GetEnumUnit()) == 0x68303132 then
-            AddItemToStockBJ(0x49303047, GetEnumUnit(), 1, 1)
+            AddItemToStock(GetEnumUnit(), 0x49303047, 1, 1)
             SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
-            UnitAddAbilityBJ(0x416E6575, GetEnumUnit())
+            UnitAddAbility(GetEnumUnit(), 0x416E6575)
         else
             if GetUnitTypeId(GetEnumUnit()) == 0x68303036 then
                 SetUnitVertexColorBJ(GetEnumUnit(), 100, 100, 100, 100.00)
-                UnitAddAbilityBJ(0x416E6575, GetEnumUnit())
-                UnitAddAbilityBJ(0x41303241, GetEnumUnit())
+                UnitAddAbility(GetEnumUnit(), 0x416E6575)
+                UnitAddAbility(GetEnumUnit(), 0x41303241)
             endif
         endif
     endif
 endfunction
 
 function Trig_Initialisation_Elapsed_Func140A
-    ShowUnitHide(GetEnumUnit())
+    ShowUnit(GetEnumUnit(), false)
     GroupAddUnitSimple(GetEnumUnit(), udg_SecretGroup)
 endfunction
 
 function Trig_Initialisation_Elapsed_Func144A
     if GetDestructableTypeId(GetEnumDestructable()) == 0x42303042 then
-        ShowDestructableBJ(false, GetEnumDestructable())
+        ShowDestructable(GetEnumDestructable(), false)
     endif
 endfunction
 
 function Trig_Initialisation_Elapsed_Actions
     CreateLeaderboardBJ(bj_FORCE_PLAYER[0], "|cFFFFFFFFСерия ударов:|r |cFF449EFF" + I2S(udg_CO_Combo))
-    udg_CO_ComboBoard = GetLastCreatedLeaderboard()
-    LeaderboardDisplayBJ(false, GetLastCreatedLeaderboard())
-    udg_UnitGroup = GetUnitsOfPlayerAll(Player(PLAYER_NEUTRAL_PASSIVE))
+    udg_CO_ComboBoard = bj_lastCreatedLeaderboard
+    LeaderboardDisplay(bj_lastCreatedLeaderboard, false)
+    udg_UnitGroup = GetUnitsOfPlayerMatching(Player(PLAYER_NEUTRAL_PASSIVE), null)
     GroupRemoveUnitSimple(gg_unit_h006_0035, udg_UnitGroup)
     ForGroupBJ(udg_UnitGroup, function Trig_Initialisation_Elapsed_Func006A)
     DestroyGroup(udg_UnitGroup)
@@ -156,37 +156,37 @@ function Trig_Initialisation_Elapsed_Actions
     SetUnitVertexColorBJ(gg_unit_h00V_0063, 100, 100, 100, 100.00)
     SetUnitVertexColorBJ(gg_unit_h006_0035, 100, 100, 100, 100.00)
     SetUnitVertexColorBJ(gg_unit_h00F_0003, 100, 100, 100, 100.00)
-    ShowUnitHide(gg_unit_h00V_0029)
+    ShowUnit(gg_unit_h00V_0029, false)
     udg_RandomNumber = 0
     udg_UnitGroup = GetUnitsInRectOfPlayer(gg_rct_Secrets, Player(PLAYER_NEUTRAL_PASSIVE))
     ForGroupBJ(udg_UnitGroup, function Trig_Initialisation_Elapsed_Func140A)
     DestroyGroup(udg_UnitGroup)
     SetUnitVertexColorBJ(gg_unit_h007_0065, 100, 100, 100, 100.00)
-    EnumDestructablesInRectAll(gg_rct_Abilities, function Trig_Initialisation_Elapsed_Func144A)
+    EnumDestructablesInRect(gg_rct_Abilities, null, function Trig_Initialisation_Elapsed_Func144A)
     EnableSelect(true, false)
     EnableMinimapFilterButtons(false, false)
     SetMusicVolumeBJ(100.00)
     VolumeGroupSetVolumeBJ(SOUND_VOLUMEGROUP_MUSIC, 100)
     CreateTextTagUnitBJ("TRIGSTR_6666", udg_Arct, 0.00, 11.00, 100, 100, 100, 0)
-    udg_DungeonColdText = GetLastCreatedTextTag()
+    udg_DungeonColdText = bj_lastCreatedTextTag
     ShowTextTagForceBJ(false, udg_DungeonColdText, bj_FORCE_PLAYER[0])
     ConditionalTriggerExecute(gg_trg_Music_Castle)
-    DialogClearBJ(udg_InitDialog)
-    DialogSetMessageBJ(udg_InitDialog, "TRIGSTR_6212")
+    DialogClear(udg_InitDialog)
+    DialogSetMessage(udg_InitDialog, "TRIGSTR_6212")
     DialogAddButtonBJ(udg_InitDialog, "TRIGSTR_6213")
-    udg_DialogButton[1] = GetLastCreatedButtonBJ()
+    udg_DialogButton[1] = bj_lastCreatedButton
     DialogAddButtonBJ(udg_InitDialog, "TRIGSTR_6214")
-    udg_DialogButton[2] = GetLastCreatedButtonBJ()
+    udg_DialogButton[2] = bj_lastCreatedButton
     DialogAddButtonBJ(udg_InitDialog, "TRIGSTR_6215")
-    udg_DialogButton[3] = GetLastCreatedButtonBJ()
+    udg_DialogButton[3] = bj_lastCreatedButton
     // A dialog in cinematic mode: the game draws no cursor.
     BlzEnableCursor(true)
-    DialogDisplayBJ(true, udg_InitDialog, Player(0))
+    DialogDisplay(Player(0), udg_InitDialog, true)
     DestroyTrigger(GetTriggeringTrigger())
 endfunction
 
 function InitTrig_Initialisation_Elapsed
     gg_trg_Initialisation_Elapsed = CreateTrigger()
-    TriggerRegisterTimerEventSingle(gg_trg_Initialisation_Elapsed, 0.00)
+    TriggerRegisterTimerEvent(gg_trg_Initialisation_Elapsed, 0.00, false)
     TriggerAddAction(gg_trg_Initialisation_Elapsed, function Trig_Initialisation_Elapsed_Actions)
 endfunction

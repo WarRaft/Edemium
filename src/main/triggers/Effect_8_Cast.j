@@ -13,15 +13,15 @@ function Trig_Effect_8_Cast_Actions
     udg_BE_MaxIndex = udg_BE_MaxIndex + 1
     udg_BE_Caster[udg_BE_MaxIndex] = udg_Arct
     udg_Point = GetUnitLoc(udg_Arct)
-    udg_UnitGroup = GetUnitsInRangeOfLocAll(400.00, udg_Point)
+    udg_UnitGroup = GetUnitsInRangeOfLocMatching(400.00, udg_Point, null)
     RemoveLocation(udg_Point)
-    udg_D_Pick = GetUnitsOfPlayerAll(Player(0))
+    udg_D_Pick = GetUnitsOfPlayerMatching(Player(0), null)
     GroupRemoveGroup(udg_D_Pick, udg_UnitGroup)
     DestroyGroup(udg_D_Pick)
-    udg_D_Pick = GetUnitsOfPlayerAll(Player(1))
+    udg_D_Pick = GetUnitsOfPlayerMatching(Player(1), null)
     GroupRemoveGroup(udg_D_Pick, udg_UnitGroup)
     DestroyGroup(udg_D_Pick)
-    udg_D_Pick = GetUnitsOfPlayerAll(Player(PLAYER_NEUTRAL_PASSIVE))
+    udg_D_Pick = GetUnitsOfPlayerMatching(Player(PLAYER_NEUTRAL_PASSIVE), null)
     GroupRemoveGroup(udg_D_Pick, udg_UnitGroup)
     DestroyGroup(udg_D_Pick)
     ForGroupBJ(GetRandomSubGroup(1, udg_UnitGroup), function Trig_Effect_8_Cast_Func018A)
@@ -39,9 +39,9 @@ function Trig_Effect_8_Cast_Actions
     udg_BE_TempPoint3 = GetUnitLoc(udg_BE_Target[udg_BE_MaxIndex])
     udg_BE_Angle[udg_BE_MaxIndex] = AngleBetweenPoints(udg_BE_TempPoint2, udg_BE_TempPoint3)
     CreateNUnitsAtLoc(1, udg_BE_DummyType, udg_BE_Player[udg_BE_MaxIndex], udg_BE_TempPoint2, udg_BE_Angle[udg_BE_MaxIndex])
-    udg_BE_Dummy[udg_BE_MaxIndex] = GetLastCreatedUnit()
+    udg_BE_Dummy[udg_BE_MaxIndex] = bj_lastCreatedUnit
     AddSpecialEffectTargetUnitBJ("origin", udg_BE_Dummy[udg_BE_MaxIndex], udg_BE_Model)
-    udg_BE_FX[udg_BE_MaxIndex] = GetLastCreatedEffectBJ()
+    udg_BE_FX[udg_BE_MaxIndex] = bj_lastCreatedEffect
     RemoveLocation(udg_BE_TempPoint2)
     RemoveLocation(udg_BE_TempPoint3)
 endfunction

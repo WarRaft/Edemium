@@ -6,12 +6,12 @@ endfunction
 
 function Trig_Combo_Spawn_Creeps_Actions
     udg_CO_Point = GetUnitLoc(GetAttacker())
-    udg_CO_Point2 = GetUnitLoc(GetAttackedUnitBJ())
+    udg_CO_Point2 = GetUnitLoc(GetTriggerUnit())
     if DistanceBetweenPoints(udg_CO_Point, udg_CO_Point2) <= 300.00 then
         RemoveLocation(udg_CO_Point)
         RemoveLocation(udg_CO_Point2)
         udg_CO_Point = GetUnitLoc(GetAttacker())
-        if GetUnitAbilityLevelSwapped(0x41303559, GetAttacker()) == 1 then
+        if GetUnitAbilityLevel(GetAttacker(), 0x41303559) == 1 then
             udg_RandomNumber = GetRandomInt(2, 3)
         else
             udg_RandomNumber = GetRandomInt(1, 2)
@@ -26,10 +26,10 @@ function Trig_Combo_Spawn_Creeps_Actions
         if udg_RandomNumber == 3 then
             CreateNUnitsAtLoc(1, 0x68303051, Player(9), udg_CO_Point, bj_UNIT_FACING)
         endif
-        SetUnitUserData(GetLastCreatedUnit(), GetUnitUserData(GetAttacker()))
-        UnitApplyTimedLifeBJ(udg_CO_Time, 0x42544C46, GetLastCreatedUnit())
-        udg_CO_AttackingUnit[GetUnitUserData(GetLastCreatedUnit())] = GetAttacker()
-        udg_CO_OpportunityUnit[GetUnitUserData(GetLastCreatedUnit())] = GetLastCreatedUnit()
+        SetUnitUserData(bj_lastCreatedUnit, GetUnitUserData(GetAttacker()))
+        UnitApplyTimedLifeBJ(udg_CO_Time, 0x42544C46, bj_lastCreatedUnit)
+        udg_CO_AttackingUnit[GetUnitUserData(bj_lastCreatedUnit)] = GetAttacker()
+        udg_CO_OpportunityUnit[GetUnitUserData(bj_lastCreatedUnit)] = bj_lastCreatedUnit
         RemoveLocation(udg_CO_Point)
     endif
 endfunction

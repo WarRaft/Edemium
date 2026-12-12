@@ -3,7 +3,7 @@ trigger gg_trg_Trees_Specialeffects = null
 function Trig_Trees_Specialeffects_Actions
     TriggerSleepAction(0.05)
     AddSpecialEffectTargetUnitBJ("chest", gg_unit_h001_0037, "Stomp.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
 endfunction
 
 function InitTrig_Trees_Specialeffects

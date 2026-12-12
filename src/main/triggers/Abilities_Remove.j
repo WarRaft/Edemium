@@ -2,12 +2,12 @@ trigger gg_trg_Abilities_Remove = null
 
 function Trig_Abilities_Remove_Actions
     AddSpecialEffectTargetUnitBJ("origin", udg_Target, "Abilities\\Spells\\Undead\\ReplenishMana\\ReplenishManaCasterOverhead.mdl")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
-    UnitRemoveAbilityBJ(0x4130364A, udg_Target)
-    UnitRemoveAbilityBJ(0x4130364B, udg_Target)
-    UnitRemoveAbilityBJ(0x4130364C, udg_Target)
-    UnitRemoveAbilityBJ(0x4130364D, udg_Target)
-    UnitAddAbilityBJ(0x41303649, udg_Target)
+    DestroyEffect(bj_lastCreatedEffect)
+    UnitRemoveAbility(udg_Target, 0x4130364A)
+    UnitRemoveAbility(udg_Target, 0x4130364B)
+    UnitRemoveAbility(udg_Target, 0x4130364C)
+    UnitRemoveAbility(udg_Target, 0x4130364D)
+    UnitAddAbility(udg_Target, 0x41303649)
 endfunction
 
 function InitTrig_Abilities_Remove

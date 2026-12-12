@@ -5,7 +5,7 @@ function Trig_Unlock_Difficulties_Actions
     bj_forLoopAIndexEnd = 3
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_Difficulty_Unlocked[GetForLoopIndexA()] = true
+        udg_Difficulty_Unlocked[bj_forLoopAIndex] = true
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
 endfunction

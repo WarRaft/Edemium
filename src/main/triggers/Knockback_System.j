@@ -14,7 +14,7 @@ function Trig_Knockback_System_Actions
         exitwhen udg_KB > udg_KB_Times
         if udg_KB_Off[udg_KB] then
             if udg_KB_Distance[udg_KB] <= 0.00 then
-                PauseUnitBJ(false, udg_KB_Target[udg_KB])
+                PauseUnit(udg_KB_Target[udg_KB], false)
                 udg_KB_Off[udg_KB] = false
                 if udg_KB < udg_KB_Times then
                     udg_KB_Off[udg_KB] = udg_KB_Off[udg_KB_Times]
@@ -46,7 +46,7 @@ function Trig_Knockback_System_Actions
                 if udg_KB_Spam[udg_KB] >= 5 then
                     udg_KB_Spam[udg_KB] = 0
                     AddSpecialEffectLocBJ(udg_KB_Point[3], "Abilities\\Spells\\Human\\FlakCannons\\FlakTarget.mdl")
-                    DestroyEffectBJ(GetLastCreatedEffectBJ())
+                    DestroyEffect(bj_lastCreatedEffect)
                 endif
                 RemoveLocation(udg_KB_Point[2])
                 RemoveLocation(udg_KB_Point[3])
@@ -59,6 +59,6 @@ endfunction
 function InitTrig_Knockback_System
     gg_trg_Knockback_System = CreateTrigger()
     DisableTrigger(gg_trg_Knockback_System)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Knockback_System, 0.02)
+    TriggerRegisterTimerEvent(gg_trg_Knockback_System, 0.02, true)
     TriggerAddAction(gg_trg_Knockback_System, function Trig_Knockback_System_Actions)
 endfunction

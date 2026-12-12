@@ -3,7 +3,7 @@ trigger gg_trg_Leave_Hero_Regions = null
 
 function Trig_Leave_Hero_Regions_Actions
     SetCameraBoundsToRect(gg_rct_Camera_Bound_Portal)
-    AddUnitAnimationPropertiesBJ(false, "gold", gg_unit_H000_0004)
+    AddUnitAnimationProperties(gg_unit_H000_0004, "gold", false)
     udg_Camera = gg_cam_Camera_Portal_Room
     CameraSetupApplyForceDuration(udg_Camera, true, 0.00)
     DisableTrigger(gg_trg_Trees_Choose_ESC)

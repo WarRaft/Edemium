@@ -20,57 +20,57 @@ function Trig_Flying_Missile_Setings_Actions
     udg_BL_AoE[udg_BL_Times] = 100.00
     udg_BL_Collision[udg_BL_Times] = 50.00
     CreateNUnitsAtLoc(1, 0x6E303053, GetOwningPlayer(udg_BL_Hero[udg_BL_Times]), udg_BL_Point[0], udg_BL_Angle[udg_BL_Times])
-    udg_BL_Missile[udg_BL_Times] = GetLastCreatedUnit()
-    SetUnitFlyHeightBJ(udg_BL_Missile[udg_BL_Times], 30.00, 0.00)
+    udg_BL_Missile[udg_BL_Times] = bj_lastCreatedUnit
+    SetUnitFlyHeight(udg_BL_Missile[udg_BL_Times], 30.00, 0.00)
     if GetUnitTypeId(GetTriggerUnit()) == 0x68303133 then
         udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\LordofFlameMissile\\LordofFlameMissile.mdl")
-        udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+        udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
-        udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+        udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
     else
         if GetUnitTypeId(GetTriggerUnit()) == 0x68303134 and GetUnitUserData(GetTriggerUnit()) != 22 then
             udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl")
-            udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+            udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AvengerMissile\\AvengerMissile.mdl")
-            udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+            udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
         else
             if GetUnitTypeId(GetTriggerUnit()) == 0x68303134 and GetUnitUserData(GetTriggerUnit()) == 22 then
                 udg_BL_Dmg[udg_BL_Times] = 120.00 * I2R(udg_Difficulty)
                 AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\GreenDragonMissile\\GreenDragonMissile.mdl")
-                udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+                udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
                 AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\ChimaeraAcidMissile\\ChimaeraAcidMissile.mdl")
-                udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+                udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
             else
                 if GetUnitTypeId(GetTriggerUnit()) == 0x68303039 and GetUnitUserData(GetTriggerUnit()) == 33 then
                     udg_BL_Dmg[udg_BL_Times] = 200.00 * I2R(udg_Difficulty)
                     AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "war3mapImported\\Black Missile.mdx")
-                    udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+                    udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
                     AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
-                    udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+                    udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
                     udg_BL_Speed[udg_BL_Times] = 14.00 + I2R(udg_Difficulty)
                 else
                     if udg_BL_Idol then
                         udg_BL_Dmg[udg_BL_Times] = 50.00 * I2R(udg_Difficulty)
                         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\AncestralGuardianMissile\\AncestralGuardianMissile.mdl")
-                        udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+                        udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
                         AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\VengeanceMissile\\VengeanceMissile.mdl")
-                        udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+                        udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
                     else
                         if GetUnitTypeId(GetTriggerUnit()) == 0x68303149 then
                             udg_BL_Dmg[udg_BL_Times] = I2R(udg_CO_Power) * 3.00
                             udg_BL_Dmg[udg_BL_Times] = udg_BL_Dmg[udg_BL_Times] + I2R(udg_CO_Combo)
                             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\PriestMissile\\PriestMissile.mdl")
-                            udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+                            udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
                             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\FaerieDragonMissile\\FaerieDragonMissile.mdl")
-                            udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+                            udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
                         else
                             udg_BL_Dmg[udg_BL_Times] = 100.00 * I2R(udg_Difficulty)
                             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Weapons\\CryptFiendMissile\\CryptFiendMissile.mdl")
-                            udg_BL_Effect1[udg_BL_Times] = GetLastCreatedEffectBJ()
+                            udg_BL_Effect1[udg_BL_Times] = bj_lastCreatedEffect
                             AddSpecialEffectTargetUnitBJ("chest", udg_BL_Missile[udg_BL_Times], "Abilities\\Spells\\Undead\\DeathCoil\\DeathCoilMissile.mdl")
-                            udg_BL_Effect2[udg_BL_Times] = GetLastCreatedEffectBJ()
+                            udg_BL_Effect2[udg_BL_Times] = bj_lastCreatedEffect
                         endif
                     endif
                 endif

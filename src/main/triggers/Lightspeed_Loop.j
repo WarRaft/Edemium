@@ -11,7 +11,7 @@ function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func005002003 r
 endfunction
 
 function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006A
-    UnitDamageTargetBJ(udg_SB_Hero[udg_SB], GetEnumUnit(), udg_SB_Damage[udg_SB], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE)
+    UnitDamageTarget(udg_SB_Hero[udg_SB], GetEnumUnit(), udg_SB_Damage[udg_SB], true, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE, WEAPON_TYPE_WHOKNOWS)
     if udg_KB_Skip == 0 then
         EnableTrigger(gg_trg_Knockback_System)
     endif
@@ -19,8 +19,8 @@ function Trig_Lightspeed_Loop_Func001Func001Func001Func001Func007Func006A
     udg_KB_Times = udg_KB_Times + 1
     udg_KB_Off[udg_KB_Times] = true
     udg_KB_Target[udg_KB_Times] = GetEnumUnit()
-    DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(udg_KB_Target[udg_KB_Times])])
-    PauseUnitBJ(true, udg_KB_Target[udg_KB_Times])
+    DestroyEffect(udg_CreepCastEffect[GetUnitUserData(udg_KB_Target[udg_KB_Times])])
+    PauseUnit(udg_KB_Target[udg_KB_Times], true)
     udg_KB_Point[1] = GetUnitLoc(udg_KB_Target[udg_KB_Times])
     udg_KB_Angle[udg_KB_Times] = AngleBetweenPoints(udg_KB_Point[0], udg_KB_Point[1])
     udg_KB_Distance[udg_KB_Times] = 200.00
@@ -35,9 +35,9 @@ function Trig_Lightspeed_Loop_Actions
         exitwhen udg_SB > udg_SB_Times
         if udg_SB_On[udg_SB] then
             if udg_SB_Distance[udg_SB] <= 0.00 then
-                ResetUnitAnimation(udg_SB_Hero[udg_SB])
-                PauseUnitBJ(false, udg_SB_Hero[udg_SB])
-                DestroyEffectBJ(udg_SB_Effect)
+                SetUnitAnimation(udg_SB_Hero[udg_SB], "stand")
+                PauseUnit(udg_SB_Hero[udg_SB], false)
+                DestroyEffect(udg_SB_Effect)
                 udg_SB_On[udg_SB] = false
                 udg_SB_Skip = udg_SB_Skip - 1
                 if udg_SB_Skip <= 0 then
@@ -54,7 +54,7 @@ function Trig_Lightspeed_Loop_Actions
                     if udg_SB_Spam[udg_SB] == 0 then
                         udg_SB_Spam[udg_SB] = 50
                         AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "war3mapImported\\Holy_Penance.mdx")
-                        udg_SB_Effect = GetLastCreatedEffectBJ()
+                        udg_SB_Effect = bj_lastCreatedEffect
                     else
                         udg_SB_Spam[udg_SB] = udg_SB_Spam[udg_SB] - 1
                     endif
@@ -82,6 +82,6 @@ endfunction
 function InitTrig_Lightspeed_Loop
     gg_trg_Lightspeed_Loop = CreateTrigger()
     DisableTrigger(gg_trg_Lightspeed_Loop)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Lightspeed_Loop, 0.02)
+    TriggerRegisterTimerEvent(gg_trg_Lightspeed_Loop, 0.02, true)
     TriggerAddAction(gg_trg_Lightspeed_Loop, function Trig_Lightspeed_Loop_Actions)
 endfunction

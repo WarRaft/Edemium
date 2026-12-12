@@ -10,6 +10,6 @@ endfunction
 function InitTrig_Camera_Tree
     gg_trg_Camera_Tree = CreateTrigger()
     DisableTrigger(gg_trg_Camera_Tree)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Camera_Tree, 0.04)
+    TriggerRegisterTimerEvent(gg_trg_Camera_Tree, 0.04, true)
     TriggerAddAction(gg_trg_Camera_Tree, function Trig_Camera_Tree_Actions)
 endfunction

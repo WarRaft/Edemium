@@ -1,13 +1,13 @@
 trigger gg_trg_Core_Start_Timer = null
 
 function Trig_Core_Start_Timer_Actions
-    ShowUnitHide(gg_unit_h00F_0003)
+    ShowUnit(gg_unit_h00F_0003, false)
     StartTimerBJ(udg_CC_Timer, false, 3.00)
     udg_Point = GetUnitLoc(gg_unit_h00F_0003)
     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\CoreCraft.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\LaserStrike.mdx")
-    udg_CC_Effect = GetLastCreatedEffectBJ()
+    udg_CC_Effect = bj_lastCreatedEffect
     RemoveLocation(udg_Point)
 endfunction
 

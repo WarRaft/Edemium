@@ -14,6 +14,6 @@ endfunction
 function InitTrig_Camera_Boss
     gg_trg_Camera_Boss = CreateTrigger()
     DisableTrigger(gg_trg_Camera_Boss)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Camera_Boss, 0.04)
+    TriggerRegisterTimerEvent(gg_trg_Camera_Boss, 0.04, true)
     TriggerAddAction(gg_trg_Camera_Boss, function Trig_Camera_Boss_Actions)
 endfunction

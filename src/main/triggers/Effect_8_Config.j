@@ -15,7 +15,7 @@ function Trig_Effect_8_Config_Actions
     bj_forLoopAIndexEnd = 5
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_BE_SearchAoE[GetForLoopIndexA()] = 400.00
+        udg_BE_SearchAoE[bj_forLoopAIndex] = 400.00
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_BE_CDamage[1] = 0.00
@@ -24,38 +24,38 @@ function Trig_Effect_8_Config_Actions
     bj_forLoopAIndexEnd = 5
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_BE_DamageAddition[GetForLoopIndexA()] = 3.00
+        udg_BE_DamageAddition[bj_forLoopAIndex] = 3.00
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 5
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_BE_HealAddition[GetForLoopIndexA()] = 0.00
+        udg_BE_HealAddition[bj_forLoopAIndex] = 0.00
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 5
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_BE_Speed[GetForLoopIndexA()] = 400.00 * 0.03
+        udg_BE_Speed[bj_forLoopAIndex] = 400.00 * 0.03
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 5
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_BE_Height[GetForLoopIndexA()] = 300.00
+        udg_BE_Height[bj_forLoopAIndex] = 300.00
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_BE_CSizeIncrement = 10.00
     udg_BE_PosSpecialEffect = "war3mapImported\\HolySmiteMissileNew.mdx"
     udg_BE_DamageType = DAMAGE_TYPE_MAGIC
     udg_BE_AttackType = ATTACK_TYPE_NORMAL
-    udg_BE_TempPoint = GetRectCenter(GetPlayableMapRect())
+    udg_BE_TempPoint = GetRectCenter(bj_mapInitialPlayableArea)
     CreateNUnitsAtLoc(1, 0x6E303053, Player(PLAYER_NEUTRAL_PASSIVE), udg_BE_TempPoint, bj_UNIT_FACING)
-    udg_BE_PreloadUnit = GetLastCreatedUnit()
-    RemoveUnit(GetLastCreatedUnit())
+    udg_BE_PreloadUnit = bj_lastCreatedUnit
+    RemoveUnit(bj_lastCreatedUnit)
     RemoveLocation(udg_BE_TempPoint)
 endfunction
 

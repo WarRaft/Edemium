@@ -2,7 +2,7 @@ trigger gg_trg_Gen_Rooms = null
 
 function Trig_Gen_Rooms_Func002A
     if GetRandomInt(1, 2) == 1 then
-        udg_D_Pick2 = GetUnitsInRangeOfLocAll(800.00, GetUnitLoc(GetEnumUnit()))
+        udg_D_Pick2 = GetUnitsInRangeOfLocMatching(800.00, GetUnitLoc(GetEnumUnit()), null)
         udg_D_Pick3 = GetUnitsOfTypeIdAll(0x6830304D)
         GroupRemoveGroup(udg_D_Pick3, udg_D_Pick2)
         DestroyGroup(udg_D_Pick3)

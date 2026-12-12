@@ -21,6 +21,6 @@ endfunction
 function InitTrig_Follower_Movement
     gg_trg_Follower_Movement = CreateTrigger()
     DisableTrigger(gg_trg_Follower_Movement)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Follower_Movement, 1.00)
+    TriggerRegisterTimerEvent(gg_trg_Follower_Movement, 1.00, true)
     TriggerAddAction(gg_trg_Follower_Movement, function Trig_Follower_Movement_Actions)
 endfunction

@@ -1,9 +1,9 @@
 trigger gg_trg_Gen_Final = null
 
 function Trig_Gen_Final_Func003Func001A
-    udg_ChestKeyOwner[GetForLoopIndexB()] = GetEnumUnit()
+    udg_ChestKeyOwner[bj_forLoopBIndex] = GetEnumUnit()
     AddSpecialEffectTargetUnitBJ("chest", GetEnumUnit(), "war3mapImported\\LootEFFECT.mdx")
-    udg_ChestKeyEffect[GetForLoopIndexB()] = GetLastCreatedEffectBJ()
+    udg_ChestKeyEffect[bj_forLoopBIndex] = bj_lastCreatedEffect
     GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
 endfunction
 
@@ -11,27 +11,28 @@ function Trig_Gen_Final_Func007Func001A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
     udg_D_Point2 = OffsetLocation(udg_D_Point1, GetRandomReal(0, 150.00), GetRandomReal(0, 150.00))
     CreateNUnitsAtLoc(1, 0x68303044, Player(0), udg_D_Point2, bj_UNIT_FACING)
-    udg_Secrets_Rune[GetForLoopIndexA()] = GetLastCreatedUnit()
+    udg_Secrets_Rune[bj_forLoopAIndex] = bj_lastCreatedUnit
     RemoveLocation(udg_D_Point1)
     RemoveLocation(udg_D_Point2)
     GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
 endfunction
 
 function Trig_Gen_Final_Func011A
-    if GetDestructableTypeId(GetEnumDestructable()) != 0x42303156 or GetDestructableTypeId(GetEnumDestructable()) != 0x42303053 or GetDestructableTypeId(GetEnumDestructable()) != 0x4230314B or GetDestructableTypeId(GetEnumDestructable()) != 0x4230314C or GetDestructableTypeId(GetEnumDestructable()) != 0x4230315A or GetDestructableTypeId(GetEnumDestructable()) != 0x42303159 or GetDestructableTypeId(GetEnumDestructable()) != 0x42303231 then
-        SetDestructableInvulnerableBJ(GetEnumDestructable(), true)
-        if GetDestructableTypeId(GetEnumDestructable()) == 0x42303134 then
-            udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
-            RemoveDestructable(GetEnumDestructable())
-            CreateNUnitsAtLoc(1, 0x6E303049, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_Point1, bj_UNIT_FACING)
-            RemoveLocation(udg_D_Point1)
-        endif
+    //integer i = GetDestructableTypeId(GetEnumDestructable())
+    //if i != 0x42303156 or i != 0x42303053 or i != 0x4230314B or i != 0x4230314C or i != 0x4230315A or i != 0x42303159 or i != 0x42303231 then
+    SetDestructableInvulnerable(GetEnumDestructable(), true)
+    if GetDestructableTypeId(GetEnumDestructable()) == 0x42303134 then
+        udg_D_Point1 = GetDestructableLoc(GetEnumDestructable())
+        RemoveDestructable(GetEnumDestructable())
+        CreateNUnitsAtLoc(1, 0x6E303049, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_Point1, bj_UNIT_FACING)
+        RemoveLocation(udg_D_Point1)
     endif
+    //endif
 endfunction
 
 function Trig_Gen_Final_Func012A
     if GetDestructableTypeId(GetEnumDestructable()) == 0x42303156 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303053 or GetDestructableTypeId(GetEnumDestructable()) == 0x4230314B or GetDestructableTypeId(GetEnumDestructable()) == 0x4230314C or GetDestructableTypeId(GetEnumDestructable()) == 0x4230315A or GetDestructableTypeId(GetEnumDestructable()) == 0x42303159 or GetDestructableTypeId(GetEnumDestructable()) == 0x42303231 then
-        SetDestructableInvulnerableBJ(GetEnumDestructable(), false)
+        SetDestructableInvulnerable(GetEnumDestructable(), false)
     endif
 endfunction
 
@@ -57,8 +58,8 @@ function Trig_Gen_Final_Actions
     endloop
     DestroyGroup(udg_D_Pick)
     EnableTrigger(gg_trg_Secret_Search)
-    EnumDestructablesInRectAll(gg_rct_Dungeon, function Trig_Gen_Final_Func011A)
-    EnumDestructablesInRectAll(gg_rct_Dungeon, function Trig_Gen_Final_Func012A)
+    EnumDestructablesInRect(gg_rct_Dungeon, null, function Trig_Gen_Final_Func011A)
+    EnumDestructablesInRect(gg_rct_Dungeon, null, function Trig_Gen_Final_Func012A)
     udg_D_Point1 = GetUnitLoc(udg_D_CellNumber[0])
     SetUnitPositionLoc(udg_Arct, udg_D_Point1)
     RemoveLocation(udg_D_Point1)
@@ -91,35 +92,35 @@ function Trig_Gen_Final_Actions
     DisableTrigger(gg_trg_Artefactorium_Damage)
     ConditionalTriggerExecute(gg_trg_Gen_Creeps_Skills)
     SetDayNightModels("DNCLordaeronTerrain.mdx", "DNCLordaeronUnit.mdx")
-    DestroyFogModifier(GetLastCreatedFogModifier())
-    FogEnableOn()
-    FogMaskEnableOn()
+    DestroyFogModifier(bj_lastCreatedFogModifier)
+    FogEnable(true)
+    FogMaskEnable(true)
     CreateFogModifierRectBJ(false, Player(0), FOG_OF_WAR_MASKED, gg_rct_Dungeon)
-    LeaderboardDisplayBJ(true, udg_CO_ComboBoard)
-    ClearTextMessagesBJ(GetPlayersAll())
-    SetPlayerAbilityAvailableBJ(true, 0x41303138, Player(0))
-    SetPlayerAbilityAvailableBJ(true, 0x41303537, Player(0))
-    SetPlayerAbilityAvailableBJ(true, 0x41303530, Player(0))
-    SetPlayerAbilityAvailableBJ(true, 0x41303147, Player(0))
-    SetPlayerAbilityAvailableBJ(true, 0x41303555, Player(0))
+    LeaderboardDisplay(udg_CO_ComboBoard, true)
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+    SetPlayerAbilityAvailable(Player(0), 0x41303138, true)
+    SetPlayerAbilityAvailable(Player(0), 0x41303537, true)
+    SetPlayerAbilityAvailable(Player(0), 0x41303530, true)
+    SetPlayerAbilityAvailable(Player(0), 0x41303147, true)
+    SetPlayerAbilityAvailable(Player(0), 0x41303555, true)
     EnableTrigger(gg_trg_Meditation_Cast)
     udg_Point = GetRectCenter(gg_rct_WhosYourDaddy)
     CreateNUnitsAtLoc(1, 0x68666F6F, Player(0), udg_Point, bj_UNIT_FACING)
-    udg_AntiCheatUnit[1] = GetLastCreatedUnit()
+    udg_AntiCheatUnit[1] = bj_lastCreatedUnit
     CreateNUnitsAtLoc(1, 0x686B6E69, Player(10), udg_Point, bj_UNIT_FACING)
-    udg_AntiCheatUnit[2] = GetLastCreatedUnit()
+    udg_AntiCheatUnit[2] = bj_lastCreatedUnit
     RemoveLocation(udg_Point)
     udg_Point = GetRectCenter(gg_rct_Artefactorium_Spawn)
     CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
-    UnitAddAbilityBJ(udg_DifficultyDamage[udg_Difficulty], GetLastCreatedUnit())
-    UnitAddAbilityBJ(udg_DifficultySpeed[udg_Difficulty], GetLastCreatedUnit())
+    UnitAddAbilityBJ(udg_DifficultyDamage[udg_Difficulty], bj_lastCreatedUnit)
+    UnitAddAbilityBJ(udg_DifficultySpeed[udg_Difficulty], bj_lastCreatedUnit)
     RemoveLocation(udg_Point)
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 24
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_AS_AbilityEXP_Base[GetForLoopIndexA()] = udg_AS_AbilityEXP[GetForLoopIndexA()]
-        udg_AS_AbilityLVL_Base[GetForLoopIndexA()] = udg_AS_AbilityLVL[GetForLoopIndexA()]
+        udg_AS_AbilityEXP_Base[bj_forLoopAIndex] = udg_AS_AbilityEXP[bj_forLoopAIndex]
+        udg_AS_AbilityLVL_Base[bj_forLoopAIndex] = udg_AS_AbilityLVL[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_AS_AbilityCountLVL_Base = udg_AS_AbilityCountLVL

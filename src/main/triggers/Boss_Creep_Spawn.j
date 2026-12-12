@@ -27,8 +27,8 @@ function Trig_Boss_Creep_Spawn_Actions
         endif
     endif
     CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 5)], Player(11), udg_CO_Point, bj_UNIT_FACING)
-    SetUnitUserData(GetLastCreatedUnit(), udg_CustomValues)
-    IssueTargetOrderBJ(GetLastCreatedUnit(), "attack", udg_Arct)
+    SetUnitUserData(bj_lastCreatedUnit, udg_CustomValues)
+    IssueTargetOrder( bj_lastCreatedUnit, "attack", udg_Arct )
     RemoveLocation(udg_CO_Point)
     ConditionalTriggerExecute(gg_trg_Gen_Creeps_Skills)
 endfunction
@@ -36,6 +36,6 @@ endfunction
 function InitTrig_Boss_Creep_Spawn
     gg_trg_Boss_Creep_Spawn = CreateTrigger()
     DisableTrigger(gg_trg_Boss_Creep_Spawn)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Boss_Creep_Spawn, 6.00)
+    TriggerRegisterTimerEvent(gg_trg_Boss_Creep_Spawn, 6.00, true)
     TriggerAddAction(gg_trg_Boss_Creep_Spawn, function Trig_Boss_Creep_Spawn_Actions)
 endfunction

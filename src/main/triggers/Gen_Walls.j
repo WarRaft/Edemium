@@ -32,15 +32,15 @@ endfunction
 function Trig_Gen_Walls_Actions
     udg_D_Pick = GetUnitsOfTypeIdAll(0x6830304D)
     udg_D_Walls = CountUnitsInGroup(udg_D_Pick)
-    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Ячеек: " + I2S(udg_D_Walls))
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Ячеек: " + I2S(udg_D_Walls))
     DestroyGroup(udg_D_Pick)
     bj_forLoopBIndex = 0
     bj_forLoopBIndexEnd = udg_D_Rooms
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
-        udg_D_Pick = GetUnitsInRangeOfLocAll(800.00, GetUnitLoc(udg_D_CellNumber[GetForLoopIndexB()]))
+        udg_D_Pick = GetUnitsInRangeOfLocMatching(800.00, GetUnitLoc(udg_D_CellNumber[bj_forLoopBIndex]), null)
         udg_D_Pick2 = GetUnitsOfTypeIdAll(0x6830304D)
-        udg_D_Point1 = GetUnitLoc(udg_D_CellNumber[GetForLoopIndexB()])
+        udg_D_Point1 = GetUnitLoc(udg_D_CellNumber[bj_forLoopBIndex])
         GroupRemoveGroup(udg_D_Pick2, udg_D_Pick)
         DestroyGroup(udg_D_Pick2)
         udg_D_Pick2 = GetUnitsOfTypeIdAll(0x68303054)
@@ -48,10 +48,10 @@ function Trig_Gen_Walls_Actions
         DestroyGroup(udg_D_Pick2)
         ForGroupBJ(udg_D_Pick, function Trig_Gen_Walls_Func005Func009A)
         RemoveUnit(GetEnumUnit())
-        if GetForLoopIndexB() == udg_D_Rooms then
+        if bj_forLoopBIndex == udg_D_Rooms then
             udg_D_Pick = GetUnitsOfTypeIdAll(0x6830304C)
             ForGroupBJ(udg_D_Pick, function RemoveEnumUnit)
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Количество порталов: " + I2S(udg_D_Portals))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Количество порталов: " + I2S(udg_D_Portals))
             DestroyGroup(udg_D_Pick)
             ConditionalTriggerExecute(gg_trg_Gen_Hall_Walls)
         endif
@@ -63,6 +63,6 @@ endfunction
 
 function InitTrig_Gen_Walls
     gg_trg_Gen_Walls = CreateTrigger()
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Gen_Walls, udg_D_Timer)
+    TriggerRegisterTimerExpireEvent(gg_trg_Gen_Walls, udg_D_Timer)
     TriggerAddAction(gg_trg_Gen_Walls, function Trig_Gen_Walls_Actions)
 endfunction

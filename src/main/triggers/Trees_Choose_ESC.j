@@ -1,11 +1,11 @@
 trigger gg_trg_Trees_Choose_ESC = null
 
 function Trig_Trees_Choose_ESC_Actions
-    CameraSetSmoothingFactorBJ(10.00)
+    CameraSetSmoothingFactor(10.00)
     CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 1.50, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     SetDayNightModels("Environment\\DNC\\DNCLordaeron\\DNCLordaeronTerrain\\DNCLordaeronTerrain.mdl", "Environment\\DNC\\DNCLordaeron\\DNCLordaeronUnit\\DNCLordaeronUnit.mdl")
-    ResetTerrainFogBJ()
+    ResetTerrainFog()
     EnableTrigger(gg_trg_Trees_Camera_Off)
     DisableTrigger(gg_trg_Camera_Fix)
     udg_Point = GetRectCenter(gg_rct_Stop_Unit)
@@ -34,6 +34,6 @@ endfunction
 function InitTrig_Trees_Choose_ESC
     gg_trg_Trees_Choose_ESC = CreateTrigger()
     DisableTrigger(gg_trg_Trees_Choose_ESC)
-    TriggerRegisterPlayerEventEndCinematic(gg_trg_Trees_Choose_ESC, Player(0))
+    TriggerRegisterPlayerEvent(gg_trg_Trees_Choose_ESC, Player(0), EVENT_PLAYER_END_CINEMATIC)
     TriggerAddAction(gg_trg_Trees_Choose_ESC, function Trig_Trees_Choose_ESC_Actions)
 endfunction

@@ -10,7 +10,7 @@ endfunction
 
 function InitTrig_GreedIsGood
     gg_trg_GreedIsGood = CreateTrigger()
-    TriggerRegisterTimerEventPeriodic(gg_trg_GreedIsGood, 2.00)
+    TriggerRegisterTimerEvent(gg_trg_GreedIsGood, 2.00, true)
     TriggerAddCondition(gg_trg_GreedIsGood, Condition(function Trig_GreedIsGood_Conditions))
     TriggerAddAction(gg_trg_GreedIsGood, function Trig_GreedIsGood_Actions)
 endfunction

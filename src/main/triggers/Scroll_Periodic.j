@@ -5,25 +5,25 @@ function Trig_Scroll_Periodic_Func017A
         udg_AbilityPower = I2R(udg_CO_Power) * 1.00 + I2R(udg_CO_Combo)
         udg_AbilityPower = udg_AbilityPower + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true))
         udg_AbilityPower = udg_AbilityPower * 3.00
-        UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
+        UnitDamageTarget(udg_Arct, GetEnumUnit(), udg_AbilityPower, true, false, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS)
         udg_CO_Point = GetUnitLoc(GetEnumUnit())
         AddSpecialEffectLocBJ(udg_CO_Point, "war3mapImported\\Blue Lightning.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
         RemoveLocation(udg_CO_Point)
     endif
 endfunction
 
 function Trig_Scroll_Periodic_Actions
     udg_CO_Point = GetUnitLoc(udg_Arct)
-    udg_CO_UnitGroup = GetUnitsInRangeOfLocAll(400.00, udg_CO_Point)
+    udg_CO_UnitGroup = GetUnitsInRangeOfLocMatching(400.00, udg_CO_Point, null)
     RemoveLocation(udg_CO_Point)
-    udg_CO_UnitGroup2 = GetUnitsOfPlayerAll(Player(0))
+    udg_CO_UnitGroup2 = GetUnitsOfPlayerMatching(Player(0), null)
     GroupRemoveGroup(udg_CO_UnitGroup2, udg_CO_UnitGroup)
     DestroyGroup(udg_CO_UnitGroup2)
-    udg_CO_UnitGroup2 = GetUnitsOfPlayerAll(Player(1))
+    udg_CO_UnitGroup2 = GetUnitsOfPlayerMatching(Player(1), null)
     GroupRemoveGroup(udg_CO_UnitGroup2, udg_CO_UnitGroup)
     DestroyGroup(udg_CO_UnitGroup2)
-    udg_CO_UnitGroup2 = GetUnitsOfPlayerAll(Player(9))
+    udg_CO_UnitGroup2 = GetUnitsOfPlayerMatching(Player(9), null)
     GroupRemoveGroup(udg_CO_UnitGroup2, udg_CO_UnitGroup)
     DestroyGroup(udg_CO_UnitGroup2)
     ForGroupBJ(GetRandomSubGroup(1, udg_CO_UnitGroup), function Trig_Scroll_Periodic_Func017A)
@@ -34,6 +34,6 @@ endfunction
 function InitTrig_Scroll_Periodic
     gg_trg_Scroll_Periodic = CreateTrigger()
     DisableTrigger(gg_trg_Scroll_Periodic)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Scroll_Periodic, 3.00)
+    TriggerRegisterTimerEvent(gg_trg_Scroll_Periodic, 3.00, true)
     TriggerAddAction(gg_trg_Scroll_Periodic, function Trig_Scroll_Periodic_Actions)
 endfunction

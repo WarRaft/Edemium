@@ -76,7 +76,7 @@ endfunction
 
 function Trig_Gen_Rooms_Doors_Func002A
     udg_D_Point1 = GetUnitLoc(GetEnumUnit())
-    udg_D_Pick2 = GetUnitsInRangeOfLocAll(800.00, GetUnitLoc(GetEnumUnit()))
+    udg_D_Pick2 = GetUnitsInRangeOfLocMatching(800.00, GetUnitLoc(GetEnumUnit()), null)
     udg_D_Pick3 = GetUnitsOfTypeIdAll(0x6830304C)
     GroupRemoveGroup(udg_D_Pick3, udg_D_Pick2)
     DestroyGroup(udg_D_Pick3)

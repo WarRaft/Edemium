@@ -2,18 +2,18 @@ trigger gg_trg_Izurods_Damage = null
 
 function Trig_Izurods_Damage_Actions
     if GetUnitTypeId(udg_DamageEventTarget) == 0x6E30304F then
-        udg_RandomNumber = R2I(GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetTriggerUnit())) * 85
+        udg_RandomNumber = R2I(GetUnitState(GetTriggerUnit(), UNIT_STATE_MAX_LIFE)) * 85
         udg_RandomNumber = udg_RandomNumber / 100
-        if GetUnitStateSwap(UNIT_STATE_LIFE, GetTriggerUnit()) <= I2R(udg_RandomNumber) and GetUnitUserData(GetTriggerUnit()) == 70 then
+        if GetUnitState(GetTriggerUnit(), UNIT_STATE_LIFE) <= I2R(udg_RandomNumber) and GetUnitUserData(GetTriggerUnit()) == 70 then
             SetUnitUserData(GetTriggerUnit(), 71)
-            UnitRemoveBuffBJ(0x42303045, GetTriggerUnit())
-            ResetUnitAnimation(GetTriggerUnit())
+            UnitRemoveAbility(GetTriggerUnit(), 0x42303045)
+            SetUnitAnimation(GetTriggerUnit(), "stand")
             AddSpecialEffectTargetUnitBJ("chest", GetTriggerUnit(), "war3mapImported\\StompRed.mdx")
-            DestroyEffectBJ(GetLastCreatedEffectBJ())
+            DestroyEffect(bj_lastCreatedEffect)
         endif
     endif
     if UnitHasBuffBJ(GetTriggerUnit(), 0x42486162) then
-        SetUnitManaBJ(GetTriggerUnit(), GetUnitStateSwap(UNIT_STATE_MANA, GetTriggerUnit()) + 10.00)
+        SetUnitManaBJ(GetTriggerUnit(), GetUnitState(GetTriggerUnit(), UNIT_STATE_MANA) + 10.00)
     endif
 endfunction
 

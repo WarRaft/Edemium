@@ -1,8 +1,8 @@
 trigger gg_trg_Boss_III_Portal_Abort = null
 
 function Trig_Boss_III_Portal_Abort_Actions
-    UnitRemoveAbilityBJ(0x41303631, gg_unit_H000_0004)
-    DestroyLightningBJ(udg_Boss3PortalEffect)
+    UnitRemoveAbility(gg_unit_H000_0004, 0x41303631)
+    DestroyLightning(udg_Boss3PortalEffect)
     DisableTrigger(gg_trg_Boss_III_Portal_Timer)
     DisableTrigger(GetTriggeringTrigger())
 endfunction

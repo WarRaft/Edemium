@@ -9,7 +9,7 @@ function Trig_Armor_Use_Func002Func003Func001Func001Func002Func008002003 returns
 endfunction
 
 function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009A
-    UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_SB_Damage[1], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE)
+    UnitDamageTarget(udg_Arct, GetEnumUnit(), udg_SB_Damage[1], true, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_FORCE, WEAPON_TYPE_WHOKNOWS)
     if udg_KB_Skip == 0 then
         EnableTrigger(gg_trg_Knockback_System)
     endif
@@ -17,8 +17,8 @@ function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009A
     udg_KB_Times = udg_KB_Times + 1
     udg_KB_Off[udg_KB_Times] = true
     udg_KB_Target[udg_KB_Times] = GetEnumUnit()
-    PauseUnitBJ(true, udg_KB_Target[udg_KB_Times])
-    DestroyEffectBJ(udg_CreepCastEffect[GetUnitUserData(udg_KB_Target[udg_KB_Times])])
+    PauseUnit(udg_KB_Target[udg_KB_Times], true)
+    DestroyEffect(udg_CreepCastEffect[GetUnitUserData(udg_KB_Target[udg_KB_Times])])
     udg_KB_Point[1] = GetUnitLoc(udg_KB_Target[udg_KB_Times])
     udg_KB_Angle[udg_KB_Times] = AngleBetweenPoints(udg_KB_Point[0], udg_KB_Point[1])
     udg_KB_Distance[udg_KB_Times] = 200.00
@@ -35,7 +35,7 @@ function Trig_Armor_Use_Actions
             udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 10.00 / 100.00
             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) + udg_AbilityPower)
             AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\Mana Burn Red.mdx")
-            DestroyEffectBJ(GetLastCreatedEffectBJ())
+            DestroyEffect(bj_lastCreatedEffect)
         endif
     else
         if udg_IG_ItemEnchant[1] == 3 then
@@ -45,7 +45,7 @@ function Trig_Armor_Use_Actions
                 udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * 20.00 / 100.00
                 SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\Mana Burn.mdx")
-                DestroyEffectBJ(GetLastCreatedEffectBJ())
+                DestroyEffect(bj_lastCreatedEffect)
             endif
         else
             if udg_IG_ItemEnchant[1] == 4 then
@@ -66,7 +66,7 @@ function Trig_Armor_Use_Actions
                     PlaySoundAtPointBJ(gg_snd_FrogWhat1, 100.00, udg_Point, 150.00)
                     RemoveLocation(udg_Point)
                     AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "war3mapImported\\Holy_Heal_Small.mdx")
-                    DestroyEffectBJ(GetLastCreatedEffectBJ())
+                    DestroyEffect(bj_lastCreatedEffect)
                 endif
             else
                 if udg_IG_ItemEnchant[1] == 5 then
@@ -76,7 +76,7 @@ function Trig_Armor_Use_Actions
                         udg_SB_Damage[1] = 30.00 + (I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true)) + I2R(GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true)))
                         udg_KB_Point[3] = GetUnitLoc(udg_Arct)
                         AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "war3mapImported\\ArcaneExplosion.mdx")
-                        DestroyEffectBJ(GetLastCreatedEffectBJ())
+                        DestroyEffect(bj_lastCreatedEffect)
                         udg_KB_Point[0] = udg_KB_Point[3]
                         udg_SB_Group[1] = GetUnitsInRangeOfLocMatching(300.00, udg_KB_Point[3], Condition(function Trig_Armor_Use_Func002Func003Func001Func001Func002Func008002003))
                         ForGroupBJ(udg_SB_Group[1], function Trig_Armor_Use_Func002Func003Func001Func001Func002Func009A)

@@ -23,7 +23,7 @@ function Trig_Creep_Kill_Reward_Actions
             endif
         endif
         AddSpecialEffectLocBJ(udg_IG_Point, "war3mapImported\\Holy_Heal_Small.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
     endif
 endfunction
 

@@ -7,7 +7,7 @@ function Trig_CodeGen_Load_2_Actions
     bj_forLoopAIndexEnd = 4
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveItem(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()))
+        RemoveItem(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex))
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_Code = udg_ImportCode2
@@ -30,7 +30,7 @@ function Trig_CodeGen_Load_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_AS_AbilityLVL[GetForLoopIndexB()] = udg_Load[udg_LoadCount]
+        udg_AS_AbilityLVL[bj_forLoopBIndex] = udg_Load[udg_LoadCount]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -38,7 +38,7 @@ function Trig_CodeGen_Load_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_AS_AbilityEXP[GetForLoopIndexB()] = udg_Load[udg_LoadCount]
+        udg_AS_AbilityEXP[bj_forLoopBIndex] = udg_Load[udg_LoadCount]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -46,7 +46,7 @@ function Trig_CodeGen_Load_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_AS_AbilityStudied[GetForLoopIndexB()] = udg_Load[udg_LoadCount]
+        udg_AS_AbilityStudied[bj_forLoopBIndex] = udg_Load[udg_LoadCount]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     udg_Point = GetRectCenter(gg_rct_Trees_Leave)
@@ -56,7 +56,7 @@ function Trig_CodeGen_Load_2_Actions
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
         CreateItemLoc(udg_SaveLoad_Item[udg_Load[udg_LoadCount]], udg_Point)
-        udg_LoadedItem[GetForLoopIndexA()] = GetLastCreatedItem()
+        udg_LoadedItem[bj_forLoopAIndex] = bj_lastCreatedItem
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     RemoveLocation(udg_Point)
@@ -65,8 +65,8 @@ function Trig_CodeGen_Load_2_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        SetItemUserData(udg_LoadedItem[GetForLoopIndexA()], udg_Load[udg_LoadCount])
-        UnitAddItemSwapped(udg_LoadedItem[GetForLoopIndexA()], udg_Hero)
+        SetItemUserData(udg_LoadedItem[bj_forLoopAIndex], udg_Load[udg_LoadCount])
+        UnitAddItemSwapped(udg_LoadedItem[bj_forLoopAIndex], udg_Hero)
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_LoadCount = udg_LoadCount + 1

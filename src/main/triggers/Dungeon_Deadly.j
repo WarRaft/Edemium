@@ -8,7 +8,7 @@ endfunction
 function Trig_Dungeon_Deadly_Actions
     udg_DungeonDeadlyCleansing = udg_DungeonDeadlyCleansing - 1
     if udg_DungeonDeadlyCleansing == 0 then
-        UnitRemoveAbilityBJ(0x41303348, GetTriggerUnit())
+        UnitRemoveAbility(GetTriggerUnit(), 0x41303348)
     endif
     udg_PointCleansing = GetSpellTargetLoc()
     TriggerSleepAction(0.70)

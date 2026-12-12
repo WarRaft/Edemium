@@ -2,7 +2,7 @@ trigger gg_trg_IG_Drop = null
 
 
 function Trig_IG_Drop_Actions
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     udg_IG_ItemValue[1] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 1, 1))
     udg_IG_ItemValue[2] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 2, 2))
     udg_IG_ItemValue[3] = S2I(SubStringBJ(I2S(GetItemUserData(GetManipulatedItem())), 3, 3))
@@ -43,8 +43,8 @@ function Trig_IG_Drop_Actions
         endif
         if udg_IG_ItemValue[9] > 1 then
             udg_IG_ItemEnchant[2] = 0
-            UnitRemoveAbilityBJ(0x41303532, udg_Arct)
-            UnitRemoveAbilityBJ(0x41303347, udg_Arct)
+            UnitRemoveAbility(udg_Arct, 0x41303532)
+            UnitRemoveAbility(udg_Arct, 0x41303347)
         endif
     else
         if GetItemLevel(GetManipulatedItem()) == 2 then
@@ -67,7 +67,7 @@ function Trig_IG_Drop_Actions
                 udg_CO_LeftWeapon = false
             endif
             if udg_IG_ItemValue[6] > 1 then
-                DestroyEffectBJ(udg_IG_ItemEnchantEffect[2])
+                DestroyEffect(udg_IG_ItemEnchantEffect[2])
                 udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] - 1
             endif
         else
@@ -90,7 +90,7 @@ function Trig_IG_Drop_Actions
                     UnitRemoveAbilityBJ(udg_IG_ItemModelW_R[udg_IG_ItemValue[5]], GetManipulatingUnit())
                 endif
                 if udg_IG_ItemValue[6] > 1 then
-                    DestroyEffectBJ(udg_IG_ItemEnchantEffect[1])
+                    DestroyEffect(udg_IG_ItemEnchantEffect[1])
                     udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] = udg_IG_ItemEnchantInt[udg_IG_ItemValue[6]] - 1
                 endif
             else
@@ -116,7 +116,7 @@ function Trig_IG_Drop_Actions
                     endif
                     if udg_IG_ItemValue[6] > 1 then
                         udg_IG_ItemEnchant[1] = 0
-                        UnitRemoveAbilityBJ(0x4130334D, udg_Arct)
+                        UnitRemoveAbility(udg_Arct, 0x4130334D)
                     endif
                 endif
             endif

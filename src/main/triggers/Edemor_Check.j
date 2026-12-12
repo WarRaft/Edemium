@@ -11,10 +11,10 @@ function Trig_Edemor_Check_Actions
         udg_ER_RewardReal = udg_ER_RewardReal * udg_DifficultyRate
         udg_ER_RewardReal = udg_ER_RewardReal * udg_EX_Rate
         AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\Holy_Heal.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
         udg_ER_Reward = R2I(udg_ER_RewardReal)
         AdjustPlayerStateBJ(udg_ER_Reward, Player(0), PLAYER_STATE_RESOURCE_GOLD)
-        DisplayTimedTextToForce(GetPlayersAll(), 5.00, "Получено: |cFFFFFF89" + (I2S(udg_ER_Reward) + " |rСвета."))
+        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 5.00, "Получено: |cFFFFFF89" + (I2S(udg_ER_Reward) + " |rСвета."))
         udg_ER_Reward = 0
         EnableTrigger(gg_trg_Escape_Dialog_Dummy)
         EnableTrigger(gg_trg_Escape_Dialog)
@@ -26,6 +26,6 @@ endfunction
 function InitTrig_Edemor_Check
     gg_trg_Edemor_Check = CreateTrigger()
     DisableTrigger(gg_trg_Edemor_Check)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Edemor_Check, 1.00)
+    TriggerRegisterTimerEvent(gg_trg_Edemor_Check, 1.00, true)
     TriggerAddAction(gg_trg_Edemor_Check, function Trig_Edemor_Check_Actions)
 endfunction

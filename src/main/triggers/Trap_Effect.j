@@ -7,13 +7,13 @@ endfunction
 function Trig_Trap_Effect_Actions
     udg_Point = GetUnitLoc(GetTriggerUnit())
     AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Thunder Slam.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     RemoveLocation(udg_Point)
 endfunction
 
 function InitTrig_Trap_Effect
     gg_trg_Trap_Effect = CreateTrigger()
-    TriggerRegisterPlayerUnitEventSimple(gg_trg_Trap_Effect, Player(11), EVENT_PLAYER_UNIT_SPELL_EFFECT)
+    TriggerRegisterPlayerUnitEvent(gg_trg_Trap_Effect, Player(11), EVENT_PLAYER_UNIT_SPELL_EFFECT, null)
     TriggerAddCondition(gg_trg_Trap_Effect, Condition(function Trig_Trap_Effect_Conditions))
     TriggerAddAction(gg_trg_Trap_Effect, function Trig_Trap_Effect_Actions)
 endfunction

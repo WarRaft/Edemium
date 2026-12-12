@@ -13,7 +13,7 @@ function Trig_Leave_Core_Actions
         udg_Autosave = GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD)
         SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_GOLD, 15000)
     endif
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
 endfunction
 
 function InitTrig_Leave_Core

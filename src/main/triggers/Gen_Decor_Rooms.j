@@ -21,7 +21,7 @@ function Trig_Gen_Decor_Rooms_Actions
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 180.00)
                 RemoveLocation(udg_D_PointChest)
                 if GetRandomInt(1, 20) == 1 then
-                    SetUnitUserData(GetLastCreatedUnit(), 10)
+                    SetUnitUserData(bj_lastCreatedUnit, 10)
                 endif
             endif
         else
@@ -77,7 +77,7 @@ function Trig_Gen_Decor_Rooms_Actions
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 90.00)
                 RemoveLocation(udg_D_PointChest)
                 if GetRandomInt(1, 20) == 1 then
-                    SetUnitUserData(GetLastCreatedUnit(), 10)
+                    SetUnitUserData(bj_lastCreatedUnit, 10)
                 endif
             endif
         else
@@ -133,7 +133,7 @@ function Trig_Gen_Decor_Rooms_Actions
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 0.00)
                 RemoveLocation(udg_D_PointChest)
                 if GetRandomInt(1, 20) == 1 then
-                    SetUnitUserData(GetLastCreatedUnit(), 10)
+                    SetUnitUserData(bj_lastCreatedUnit, 10)
                 endif
             endif
         else
@@ -189,7 +189,7 @@ function Trig_Gen_Decor_Rooms_Actions
                 CreateNUnitsAtLoc(1, udg_D_ChestType, Player(PLAYER_NEUTRAL_PASSIVE), udg_D_PointChest, 270.00)
                 RemoveLocation(udg_D_PointChest)
                 if GetRandomInt(1, 20) == 1 then
-                    SetUnitUserData(GetLastCreatedUnit(), 10)
+                    SetUnitUserData(bj_lastCreatedUnit, 10)
                 endif
             endif
         else

@@ -6,10 +6,10 @@ endfunction
 
 function Trig_Enter_Dialog_Actions
     if not udg_Tutorial[5] then
-        DialogClearBJ(udg_TeleportDialog)
-        DialogSetMessageBJ(udg_TeleportDialog, "TRIGSTR_4885")
+        DialogClear(udg_TeleportDialog)
+        DialogSetMessage(udg_TeleportDialog, "TRIGSTR_4885")
         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4886")
-        udg_DialogButton[1] = GetLastCreatedButtonBJ()
+        udg_DialogButton[1] = bj_lastCreatedButton
         if udg_Difficulty == 1 then
             DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4891")
         else
@@ -27,10 +27,10 @@ function Trig_Enter_Dialog_Actions
                 endif
             endif
         endif
-        udg_DialogButton[2] = GetLastCreatedButtonBJ()
+        udg_DialogButton[2] = bj_lastCreatedButton
         DialogAddButtonBJ(udg_TeleportDialog, "TRIGSTR_4892")
         BlzEnableCursor(true)
-        DialogDisplayBJ(true, udg_TeleportDialog, Player(0))
+        DialogDisplay(Player(0), udg_TeleportDialog, true)
     else
         udg_Tutorial[5] = false
         DisableTrigger(gg_trg_Camera_Fix)

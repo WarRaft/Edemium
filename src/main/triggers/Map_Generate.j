@@ -65,7 +65,7 @@ endfunction
 
 function Trig_Map_Generate_Actions
     if udg_EM_Generate == 1 then
-        udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_1)
+        udg_UnitGroup = GetUnitsInRectMatching(gg_rct_Tier_1, null)
         GroupRemoveUnitSimple(gg_unit_h00K_0105, udg_UnitGroup)
         GroupRemoveUnitSimple(gg_unit_h00K_0095, udg_UnitGroup)
         SetUnitUserData(gg_unit_h00K_0105, 6)
@@ -79,8 +79,8 @@ function Trig_Map_Generate_Actions
         DestroyGroup(udg_UnitGroup)
     else
         if udg_EM_Generate == 2 then
-            EnumDestructablesInRectAll(gg_rct_Tier_2, function Trig_Map_Generate_Func014Func002Func001A)
-            udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_2)
+            EnumDestructablesInRect(gg_rct_Tier_2, null, function Trig_Map_Generate_Func014Func002Func001A)
+            udg_UnitGroup = GetUnitsInRectMatching(gg_rct_Tier_2, null)
             GroupRemoveUnitSimple(gg_unit_h00K_0123, udg_UnitGroup)
             SetUnitUserData(gg_unit_h00K_0123, 6)
             ForGroupBJ(udg_UnitGroup, function Trig_Map_Generate_Func014Func002Func003Func003A)
@@ -94,8 +94,8 @@ function Trig_Map_Generate_Actions
             DestroyGroup(udg_UnitGroup)
         else
             if udg_EM_Generate == 3 then
-                EnumDestructablesInRectAll(gg_rct_Tier_3, function Trig_Map_Generate_Func014Func002Func001A)
-                udg_UnitGroup = GetUnitsInRectAll(gg_rct_Tier_3)
+                EnumDestructablesInRect(gg_rct_Tier_3, null, function Trig_Map_Generate_Func014Func002Func001A)
+                udg_UnitGroup = GetUnitsInRectMatching(gg_rct_Tier_3, null)
                 ForGroupBJ(udg_UnitGroup, function Trig_Map_Generate_Func014Func002Func003Func003A)
                 GroupRemoveUnitSimple(gg_unit_h00K_0142, udg_UnitGroup)
                 GroupRemoveUnitSimple(gg_unit_h00K_0100, udg_UnitGroup)

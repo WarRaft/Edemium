@@ -2,18 +2,18 @@ trigger gg_trg_Scroll_Pickup = null
 
 function Trig_Scroll_Pickup_Actions
     if GetItemTypeId(GetManipulatedItem()) == 0x49303055 then
-        UnitAddAbilityBJ(0x41303648, GetTriggerUnit())
-        IssueTargetOrderBJ(GetTriggerUnit(), "lightningshield", GetTriggerUnit())
+        UnitAddAbility(GetTriggerUnit(), 0x41303648)
+        IssueTargetOrder( GetTriggerUnit(), "lightningshield", GetTriggerUnit() )
         RemoveItem(GetManipulatedItem())
     else
         if GetItemTypeId(GetManipulatedItem()) == 0x49303131 then
-            UnitAddAbilityBJ(0x41303645, GetTriggerUnit())
-            IssueTargetOrderBJ(GetTriggerUnit(), "unholyfrenzy", GetTriggerUnit())
+            UnitAddAbility(GetTriggerUnit(), 0x41303645)
+            IssueTargetOrder( GetTriggerUnit(), "unholyfrenzy", GetTriggerUnit() )
             RemoveItem(GetManipulatedItem())
         else
             if GetItemTypeId(GetManipulatedItem()) == 0x49303143 then
-                UnitAddAbilityBJ(0x41303646, GetTriggerUnit())
-                IssueTargetOrderBJ(GetTriggerUnit(), "bloodlust", GetTriggerUnit())
+                UnitAddAbility(GetTriggerUnit(), 0x41303646)
+                IssueTargetOrder( GetTriggerUnit(), "bloodlust", GetTriggerUnit() )
                 StartTimerBJ(udg_ScrollTimer, false, 40.00)
                 EnableTrigger(gg_trg_Scroll_Periodic)
                 RemoveItem(GetManipulatedItem())

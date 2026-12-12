@@ -4,12 +4,12 @@ trigger gg_trg_Map_Buttons = null
 
 function Trig_Map_Buttons_Actions
     if GetSpellAbilityId() == 0x4130345A then
-        ClearTextMessagesBJ(GetPlayersAll())
+        ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
         if udg_EM_EncounterChance < 75 then
             udg_EM_EncounterChance = udg_EM_EncounterChance + 4
         endif
         if GetRandomInt(1, 100) <= udg_EM_EncounterChance then
-            UnitAddAbilityBJ(0x4130345A, GetTriggerUnit())
+            UnitAddAbility(GetTriggerUnit(), 0x4130345A)
             udg_EM_Bool = false
             udg_EM_Encounter = true
             udg_EM_EncounterChance = -4
@@ -30,10 +30,10 @@ function Trig_Map_Buttons_Actions
                 SetPlayerStateBJ(Player(0), PLAYER_STATE_RESOURCE_GOLD, GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_GOLD) - udg_EM_Cost)
             else
                 udg_EM_Bool = false
-                UnitRemoveAbilityBJ(0x4130354E, GetTriggerUnit())
-                UnitAddAbilityBJ(0x4130354E, GetTriggerUnit())
-                ClearTextMessagesBJ(GetPlayersAll())
-                DisplayTimedTextToForce(GetPlayersAll(), 1.00, "Понадобится Света: " + I2S(udg_EM_Cost))
+                UnitRemoveAbility(GetTriggerUnit(), 0x4130354E)
+                UnitAddAbility(GetTriggerUnit(), 0x4130354E)
+                ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 1.00, "Понадобится Света: " + I2S(udg_EM_Cost))
             endif
         else
             if GetSpellAbilityId() == 0x4130354D then
@@ -44,7 +44,7 @@ function Trig_Map_Buttons_Actions
                     bj_forLoopAIndexEnd = 4
                     loop
                         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                        udg_EM_BossDead[GetForLoopIndexA()] = true
+                        udg_EM_BossDead[bj_forLoopAIndex] = true
                         bj_forLoopAIndex = bj_forLoopAIndex + 1
                     endloop
                     ConditionalTriggerExecute(gg_trg_Trees_Camera_Off)
@@ -78,52 +78,52 @@ function Trig_Map_Buttons_Actions
                                         CinematicFadeBJ(bj_CINEFADETYPE_FADEOUT, 0.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
                                         ConditionalTriggerExecute(gg_trg_Edemor_Start)
                                     else
-                                        ClearTextMessagesBJ(GetPlayersAll())
-                                        DisplayTimedTextToForce(GetPlayersAll(), 1.00, "TRIGSTR_5280")
+                                        ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+                                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 1.00, "TRIGSTR_5280")
                                     endif
                                 else
                                     if GetTriggerUnit() == gg_unit_h00K_0105 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 1 then
                                         udg_EM_BossEnterDialog = 1
-                                        DialogClearBJ(udg_MapBossDialog)
-                                        DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6466")
+                                        DialogClear(udg_MapBossDialog)
+                                        DialogSetMessage(udg_MapBossDialog, "TRIGSTR_6466")
                                         DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6469")
-                                        udg_MapBossButton[1] = GetLastCreatedButtonBJ()
+                                        udg_MapBossButton[1] = bj_lastCreatedButton
                                         DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6470")
-                                        udg_MapBossButton[2] = GetLastCreatedButtonBJ()
+                                        udg_MapBossButton[2] = bj_lastCreatedButton
                                         BlzEnableCursor(true)
-                                        DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
+                                        DialogDisplay(Player(0), udg_MapBossDialog, true)
                                     else
                                         if GetTriggerUnit() == gg_unit_h00K_0123 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 2 then
                                             udg_EM_BossEnterDialog = 2
-                                            DialogClearBJ(udg_MapBossDialog)
-                                            DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6472")
+                                            DialogClear(udg_MapBossDialog)
+                                            DialogSetMessage(udg_MapBossDialog, "TRIGSTR_6472")
                                             DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6474")
-                                            udg_MapBossButton[1] = GetLastCreatedButtonBJ()
+                                            udg_MapBossButton[1] = bj_lastCreatedButton
                                             DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6475")
-                                            udg_MapBossButton[2] = GetLastCreatedButtonBJ()
+                                            udg_MapBossButton[2] = bj_lastCreatedButton
                                             BlzEnableCursor(true)
-                                            DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
+                                            DialogDisplay(Player(0), udg_MapBossDialog, true)
                                         else
                                             if GetTriggerUnit() == gg_unit_h00K_0142 and GetPlayerState(Player(0), PLAYER_STATE_RESOURCE_LUMBER) >= 3 then
                                                 udg_EM_BossEnterDialog = 3
-                                                DialogClearBJ(udg_MapBossDialog)
-                                                DialogSetMessageBJ(udg_MapBossDialog, "TRIGSTR_6478")
+                                                DialogClear(udg_MapBossDialog)
+                                                DialogSetMessage(udg_MapBossDialog, "TRIGSTR_6478")
                                                 DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6479")
-                                                udg_MapBossButton[1] = GetLastCreatedButtonBJ()
+                                                udg_MapBossButton[1] = bj_lastCreatedButton
                                                 DialogAddButtonBJ(udg_MapBossDialog, "TRIGSTR_6480")
-                                                udg_MapBossButton[2] = GetLastCreatedButtonBJ()
+                                                udg_MapBossButton[2] = bj_lastCreatedButton
                                                 BlzEnableCursor(true)
-                                                DialogDisplayBJ(true, udg_MapBossDialog, Player(0))
+                                                DialogDisplay(Player(0), udg_MapBossDialog, true)
                                             else
-                                                ClearTextMessagesBJ(GetPlayersAll())
+                                                ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
                                                 if GetTriggerUnit() == gg_unit_h00K_0105 then
-                                                    DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6427")
+                                                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 3.00, "TRIGSTR_6427")
                                                 else
                                                     if GetTriggerUnit() == gg_unit_h00K_0123 then
-                                                        DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6426")
+                                                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 3.00, "TRIGSTR_6426")
                                                     else
                                                         if GetTriggerUnit() == gg_unit_h00K_0142 then
-                                                            DisplayTimedTextToForce(GetPlayersAll(), 3.00, "TRIGSTR_6425")
+                                                            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 3.00, "TRIGSTR_6425")
                                                         endif
                                                     endif
                                                 endif

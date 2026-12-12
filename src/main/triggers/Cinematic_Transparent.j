@@ -8,6 +8,6 @@ endfunction
 function InitTrig_Cinematic_Transparent
     gg_trg_Cinematic_Transparent = CreateTrigger()
     DisableTrigger(gg_trg_Cinematic_Transparent)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Cinematic_Transparent, 0.10)
+    TriggerRegisterTimerEvent(gg_trg_Cinematic_Transparent, 0.10, true)
     TriggerAddAction(gg_trg_Cinematic_Transparent, function Trig_Cinematic_Transparent_Actions)
 endfunction

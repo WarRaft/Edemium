@@ -10,6 +10,6 @@ endfunction
 
 function InitTrig_Effect_2_Timer
     gg_trg_Effect_2_Timer = CreateTrigger()
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Effect_2_Timer, udg_AS_TimerEffect2)
+    TriggerRegisterTimerExpireEvent(gg_trg_Effect_2_Timer, udg_AS_TimerEffect2)
     TriggerAddAction(gg_trg_Effect_2_Timer, function Trig_Effect_2_Timer_Actions)
 endfunction

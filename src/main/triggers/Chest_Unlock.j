@@ -20,21 +20,21 @@ function Trig_Chest_Unlock_Actions
             endif
         endif
         udg_Chest = GetOrderTargetUnit()
-        DialogClearBJ(udg_ChestDialog)
-        DialogSetMessageBJ(udg_ChestDialog, GetUnitName(udg_Chest))
+        DialogClear(udg_ChestDialog)
+        DialogSetMessage(udg_ChestDialog, GetUnitName(udg_Chest))
         DialogAddButtonBJ(udg_ChestDialog, "Открыть потратив |cFF449EFF" + (I2S(udg_ChestEnergy) + " |rэнергии."))
-        udg_ChestButtonEnergy = GetLastCreatedButtonBJ()
+        udg_ChestButtonEnergy = bj_lastCreatedButton
         DialogAddButtonBJ(udg_ChestDialog, "TRIGSTR_5267")
-        udg_ChestButtonKey = GetLastCreatedButtonBJ()
+        udg_ChestButtonKey = bj_lastCreatedButton
         DialogAddButtonBJ(udg_ChestDialog, "TRIGSTR_5268")
         BlzEnableCursor(true)
-        DialogDisplayBJ(true, udg_ChestDialog, Player(0))
+        DialogDisplay(Player(0), udg_ChestDialog, true)
     else
         CreateTextTagUnitBJ("TRIGSTR_5269", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
-        SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-        SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-        SetTextTagLifespanBJ(GetLastCreatedTextTag(), 2.00)
-        SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
+        SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+        SetTextTagPermanent(bj_lastCreatedTextTag, false)
+        SetTextTagLifespan(bj_lastCreatedTextTag, 2.00)
+        SetTextTagFadepoint(bj_lastCreatedTextTag, 1.50)
     endif
     RemoveLocation(udg_D_Point1)
     RemoveLocation(udg_D_Point2)

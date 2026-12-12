@@ -1,8 +1,8 @@
 trigger gg_trg_ChanceCrit = null
 
 function Trig_ChanceCrit_Actions
-    ClearTextMessagesBJ(GetPlayersAll())
-    DisplayTimedTextToForce(GetPlayersAll(), 1.00, R2S(udg_ChanceCrit))
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 1.00, R2S(udg_ChanceCrit))
 endfunction
 
 function InitTrig_ChanceCrit

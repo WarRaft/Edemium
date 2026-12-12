@@ -6,11 +6,11 @@ function Trig_Gen_Tiles_Func003A
         if GetTerrainTypeBJ(udg_D_Point1) != 0x4F616279 then
             udg_RandomNumber = GetRandomInt(1, 2)
             CreateNUnitsAtLoc(1, 0x68303057, Player(1), udg_D_Point1, bj_UNIT_FACING)
-            SetUnitVertexColorBJ(GetLastCreatedUnit(), 100, 100, 100, 100.00)
+            SetUnitVertexColorBJ(bj_lastCreatedUnit, 100, 100, 100, 100.00)
             if udg_RandomNumber == 1 then
-                UnitAddAbilityBJ(0x41303051, GetLastCreatedUnit())
+                UnitAddAbility(bj_lastCreatedUnit, 0x41303051)
             else
-                UnitAddAbilityBJ(0x41303052, GetLastCreatedUnit())
+                UnitAddAbility(bj_lastCreatedUnit, 0x41303052)
             endif
             GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
         endif

@@ -1,7 +1,7 @@
 trigger gg_trg_Map_Boss_Button = null
 
 function Trig_Map_Boss_Button_Actions
-    if GetClickedButtonBJ() == udg_MapBossButton[1] then
+    if GetClickedButton() == udg_MapBossButton[1] then
         udg_EM_BossRoom = true
         udg_EM_Bool = false
         udg_EM_Encounter = true
@@ -18,7 +18,7 @@ function Trig_Map_Boss_Button_Actions
             udg_D_CreepType[5] = 0x6E30304B
             udg_CC_IngredientDrop = 3
             SetTerrainFogExBJ(0, 500.00, 10000.00, 0.50, 0.00, 100.00, 0.00)
-            TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6462", gg_snd_HeroAlchemistYes2, "TRIGSTR_6463", bj_TIMETYPE_ADD, 0, false)
+            TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, udg_EM_BossUnit, "TRIGSTR_6462", gg_snd_HeroAlchemistYes2, "TRIGSTR_6463", bj_TIMETYPE_ADD, 0, false)
         else
             if udg_EM_BossEnterDialog == 2 then
                 udg_EM_BossLevel = gg_unit_h00K_0123
@@ -33,7 +33,7 @@ function Trig_Map_Boss_Button_Actions
                 udg_D_CreepType[5] = 0x6E303050
                 udg_CC_IngredientDrop = 5
                 SetTerrainFogExBJ(0, 1500.00, 6000.00, 0.50, 70.00, 50.00, 0.00)
-                TransmissionFromUnitWithNameBJ(GetPlayersAll(), udg_EM_BossUnit, "TRIGSTR_6460", gg_snd_O04Mannoroth38, "TRIGSTR_6461", bj_TIMETYPE_ADD, 0, false)
+                TransmissionFromUnitWithNameBJ(bj_FORCE_ALL_PLAYERS, udg_EM_BossUnit, "TRIGSTR_6460", gg_snd_O04Mannoroth38, "TRIGSTR_6461", bj_TIMETYPE_ADD, 0, false)
             else
                 udg_EM_BossLevel = gg_unit_h00K_0142
                 udg_EM_BossCreate[3] = true
@@ -56,6 +56,6 @@ endfunction
 
 function InitTrig_Map_Boss_Button
     gg_trg_Map_Boss_Button = CreateTrigger()
-    TriggerRegisterDialogEventBJ(gg_trg_Map_Boss_Button, udg_MapBossDialog)
+    TriggerRegisterDialogEvent(gg_trg_Map_Boss_Button, udg_MapBossDialog)
     TriggerAddAction(gg_trg_Map_Boss_Button, function Trig_Map_Boss_Button_Actions)
 endfunction

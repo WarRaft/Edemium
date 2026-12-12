@@ -11,6 +11,6 @@ endfunction
 function InitTrig_Keeper_Transparent
     gg_trg_Keeper_Transparent = CreateTrigger()
     DisableTrigger(gg_trg_Keeper_Transparent)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Keeper_Transparent, 0.10)
+    TriggerRegisterTimerEvent(gg_trg_Keeper_Transparent, 0.10, true)
     TriggerAddAction(gg_trg_Keeper_Transparent, function Trig_Keeper_Transparent_Actions)
 endfunction

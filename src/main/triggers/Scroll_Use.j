@@ -5,7 +5,7 @@ function Trig_Scroll_Use_Conditions returns boolean
 endfunction
 
 function Trig_Scroll_Use_Actions
-    UnitRemoveAbilityBJ(GetSpellAbilityId(), GetTriggerUnit())
+    UnitRemoveAbility(GetTriggerUnit(), GetSpellAbilityId())
 endfunction
 
 function InitTrig_Scroll_Use

@@ -8,6 +8,6 @@ endfunction
 function InitTrig_Boss_III_Puke_Rain_Init
     gg_trg_Boss_III_Puke_Rain_Init = CreateTrigger()
     DisableTrigger(gg_trg_Boss_III_Puke_Rain_Init)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Boss_III_Puke_Rain_Init, 20.00)
+    TriggerRegisterTimerEvent(gg_trg_Boss_III_Puke_Rain_Init, 20.00, true)
     TriggerAddAction(gg_trg_Boss_III_Puke_Rain_Init, function Trig_Boss_III_Puke_Rain_Init_Actions)
 endfunction

@@ -8,7 +8,7 @@ function Trig_Edemium_Hero_Dies_Actions
     DisableTrigger(gg_trg_Escape_Dialog_Dummy)
     DisableTrigger(gg_trg_Edemor_Check)
     DisableTrigger(gg_trg_Boss_II_Phase_2_Init)
-    StopMusicBJ(true)
+    StopMusic(true)
     RemoveUnit(udg_AS_Effect10Unit)
     udg_AS_Effect10 = false
     AdjustPlayerStateBJ(1, Player(0), PLAYER_STATE_RESOURCE_FOOD_USED)
@@ -20,7 +20,7 @@ function Trig_Edemium_Hero_Dies_Actions
     if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
-        DestroyEffectBJ(udg_AS_Effect11SE)
+        DestroyEffect(udg_AS_Effect11SE)
         SetUnitVertexColorBJ(udg_Arct, 100.00, 100.00, 100, 0)
     endif
     ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_SUB, udg_AS_Effect9Count2)
@@ -31,8 +31,8 @@ function Trig_Edemium_Hero_Dies_Actions
     bj_forLoopAIndexEnd = 24
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_AS_AbilityLVL[GetForLoopIndexA()] = udg_AS_AbilityLVL_Base[GetForLoopIndexA()]
-        udg_AS_AbilityEXP[GetForLoopIndexA()] = udg_AS_AbilityEXP_Base[GetForLoopIndexA()]
+        udg_AS_AbilityLVL[bj_forLoopAIndex] = udg_AS_AbilityLVL_Base[bj_forLoopAIndex]
+        udg_AS_AbilityEXP[bj_forLoopAIndex] = udg_AS_AbilityEXP_Base[bj_forLoopAIndex]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_AS_AbilityCountLVL = udg_AS_AbilityCountLVL_Base
@@ -42,10 +42,10 @@ function Trig_Edemium_Hero_Dies_Actions
     udg_EX_LevelUp = 0
     if udg_MeditationLogic then
         udg_MeditationLogic = false
-        AddUnitAnimationPropertiesBJ(false, "gold", gg_unit_H000_0004)
+        AddUnitAnimationProperties(gg_unit_H000_0004, "gold", false)
         SetUnitMoveSpeed(gg_unit_H000_0004, GetUnitDefaultMoveSpeed(gg_unit_H000_0004))
-        SetUnitTurnSpeedBJ(gg_unit_H000_0004, 1.00)
-        DestroyEffectBJ(udg_MeditationEffect)
+        SetUnitTurnSpeed(gg_unit_H000_0004, 1.00)
+        DestroyEffect(udg_MeditationEffect)
         DisableTrigger(gg_trg_Meditation_Heal)
         DisableTrigger(gg_trg_Meditation_Cast)
         DisableTrigger(gg_trg_Meditation_Turn_Off)

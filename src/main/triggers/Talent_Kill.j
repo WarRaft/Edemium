@@ -9,7 +9,7 @@ function Trig_Talent_Kill_Actions
         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_LIFE, udg_Arct) * (2.00 * I2R(udg_ART[4]))
         udg_AbilityPower = udg_AbilityPower / 100.00
         AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Undead\\VampiricAura\\VampiricAuraTarget.mdl")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
     endif
     if udg_ART[5] > 0 then

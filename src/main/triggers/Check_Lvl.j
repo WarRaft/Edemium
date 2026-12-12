@@ -1,7 +1,7 @@
 trigger gg_trg_Check_Lvl = null
 
 function Trig_Check_Lvl_Actions
-    DisplayTimedTextToForce(GetPlayersAll(), 1.00, I2S(GetHeroLevel(udg_Arct)))
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 1.00, I2S(GetHeroLevel(udg_Arct)))
 endfunction
 
 function InitTrig_Check_Lvl

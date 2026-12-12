@@ -71,7 +71,7 @@ function FireDmgEv
             SetUnitLifeBJ(udg_DamageEventTarget, RMaxBJ(0.41, udg_DmgEvLife))
             if udg_DmgEvLife <= .405 then
                 if udg_DamageEventExplodesUnit then
-                    SetUnitExplodedBJ(udg_DamageEventTarget, true)
+                    SetUnitExploded(udg_DamageEventTarget, true)
                 endif
                 DisableTrigger(udg_DamageEventTrigger)
                 UnitDamageTarget(udg_DamageEventSource, udg_DamageEventTarget, 999, false, false, null, null, null)
@@ -105,8 +105,8 @@ function FireRecursiveDmgEv
         udg_DamageModifierEvent = 0.00
         FireDmgEv()
     else
-        ClearTextMessagesBJ(GetPlayersAll())
-        DisplayTimedTextToForce(GetPlayersAll(), 999.00, "TRIGSTR_064")
+        ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 999.00, "TRIGSTR_064")
     endif
     udg_DamageEventOverride = override
     udg_DamageEventExplodesUnit = explode

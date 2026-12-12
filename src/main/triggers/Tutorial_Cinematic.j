@@ -1,14 +1,14 @@
 trigger gg_trg_Tutorial_Cinematic = null
 
 function Trig_Tutorial_Cinematic_Actions
-    StopMusicBJ(false)
-    ClearMapMusicBJ()
+    StopMusic(false)
+    ClearMapMusic()
     udg_Transparent = 0.00
     SetUnitPositionLocFacingBJ(gg_unit_H000_0004, udg_CinematicPosition, 90.00)
-    CameraSetSmoothingFactorBJ(0.00)
-    CinematicModeBJ(true, GetPlayersAll())
+    CameraSetSmoothingFactor(0.00)
+    CinematicModeExBJ(true, bj_FORCE_ALL_PLAYERS, bj_CINEMODE_INTERFACEFADE)
     TriggerSleepAction(3.00)
-    SetCameraBoundsToRect(GetPlayableMapRect())
+    SetCameraBoundsToRect(bj_mapInitialPlayableArea)
     CameraSetupApplyForceDuration(gg_cam_Camera02, true, 0.00)
     PlaySoundBJ(gg_snd_EdemiumHit)
     TriggerSleepAction(0.25)
@@ -18,7 +18,7 @@ function Trig_Tutorial_Cinematic_Actions
     TriggerSleepAction(4.00)
     SetUnitTimeScalePercent(udg_Arct, 25.00)
     udg_Point = GetRectCenter(gg_rct_Edemium)
-    IssuePointOrderLocBJ(udg_Arct, "move", udg_Point)
+    IssuePointOrderLoc( udg_Arct, "move", udg_Point )
     RemoveLocation(udg_Point)
     TriggerSleepAction(1.60)
     CameraSetupApplyForceDuration(gg_cam_Camera01, true, 0.00)
@@ -37,15 +37,15 @@ function Trig_Tutorial_Cinematic_Actions
     DestroyTrigger(gg_trg_Cinematic_Transparent)
     TriggerSleepAction(3.00)
     ConditionalTriggerExecute(gg_trg_Music_Edemium)
-    DestroyFogModifier(GetLastCreatedFogModifier())
-    FogEnableOn()
-    FogMaskEnableOn()
+    DestroyFogModifier(bj_lastCreatedFogModifier)
+    FogEnable(true)
+    FogMaskEnable(true)
     SetUnitVertexColorBJ(udg_Arct, 100, 100, 100, 0.00)
     SetUnitTimeScalePercent(udg_Arct, 100.00)
     TriggerExecute(gg_trg_Map_Enter)
     EnableTrigger(gg_trg_Enter_Dialog)
     EnableTrigger(gg_trg_Enter_Regions)
-    CinematicModeBJ(false, bj_FORCE_PLAYER[0])
+    CinematicModeExBJ(false, bj_FORCE_PLAYER[0], bj_CINEMODE_INTERFACEFADE)
     udg_TutorialHint[1] = false
     DestroyTrigger(GetTriggeringTrigger())
 endfunction

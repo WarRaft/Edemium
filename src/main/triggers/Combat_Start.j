@@ -3,14 +3,14 @@ trigger gg_trg_Combat_Start = null
 function Trig_Combat_Start_Actions
     if not udg_Combat and udg_ART[20] > 0 then
         udg_Point = GetUnitLoc(udg_Arct)
-        udg_Point2 = PolarProjectionBJ(udg_Point, 200.00, GetRandomDirectionDeg())
+        udg_Point2 = PolarProjectionBJ(udg_Point, 200.00, GetRandomReal(0, 360))
         CreateNUnitsAtLoc(1, 0x48303053, Player(1), udg_Point2, bj_UNIT_FACING)
-        UnitApplyTimedLifeBJ(15.00, 0x42544C46, GetLastCreatedUnit())
-        SetHeroLevelBJ(GetLastCreatedUnit(), udg_ART[20], false)
-        SuspendHeroXPBJ(false, GetLastCreatedUnit())
-        AddSpecialEffectTargetUnitBJ("origin", GetLastCreatedUnit(), "war3mapImported\\Flash.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
-        SetUnitVertexColorBJ(GetLastCreatedUnit(), 100, 100, 100, 40.00)
+        UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 15.00)
+        SetHeroLevelBJ(bj_lastCreatedUnit, udg_ART[20], false)
+        SuspendHeroXPBJ(false, bj_lastCreatedUnit)
+        AddSpecialEffectTargetUnitBJ("origin", bj_lastCreatedUnit, "war3mapImported\\Flash.mdx")
+        DestroyEffect(bj_lastCreatedEffect)
+        SetUnitVertexColorBJ(bj_lastCreatedUnit, 100, 100, 100, 40.00)
         RemoveLocation(udg_Point)
         RemoveLocation(udg_Point2)
     endif

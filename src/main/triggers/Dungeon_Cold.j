@@ -5,19 +5,19 @@ function Trig_Dungeon_Cold_Actions
         udg_DungeonColdLevel = udg_DungeonColdLevel + 1
         udg_Point = GetUnitLoc(udg_Arct)
         CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
-        UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
+        UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
         RemoveLocation(udg_Point)
         if udg_DungeonColdLevel == 1 then
-            UnitAddAbilityBJ(0x41303146, GetLastCreatedUnit())
-            IssueTargetOrderBJ(GetLastCreatedUnit(), "faeriefire", udg_Arct)
+            UnitAddAbility(bj_lastCreatedUnit, 0x41303146)
+            IssueTargetOrder( bj_lastCreatedUnit, "faeriefire", udg_Arct )
         else
             if udg_DungeonColdLevel == 2 then
-                UnitAddAbilityBJ(0x41303337, GetLastCreatedUnit())
-                IssueTargetOrderBJ(GetLastCreatedUnit(), "slow", udg_Arct)
+                UnitAddAbility(bj_lastCreatedUnit, 0x41303337)
+                IssueTargetOrder( bj_lastCreatedUnit, "slow", udg_Arct )
             else
                 if udg_DungeonColdLevel == 3 then
-                    UnitAddAbilityBJ(0x41303339, GetLastCreatedUnit())
-                    IssueTargetOrderBJ(GetLastCreatedUnit(), "acidbomb", udg_Arct)
+                    UnitAddAbility(bj_lastCreatedUnit, 0x41303339)
+                    IssueTargetOrder( bj_lastCreatedUnit, "acidbomb", udg_Arct )
                 endif
             endif
         endif
@@ -28,6 +28,6 @@ endfunction
 function InitTrig_Dungeon_Cold
     gg_trg_Dungeon_Cold = CreateTrigger()
     DisableTrigger(gg_trg_Dungeon_Cold)
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Dungeon_Cold, udg_DungeonColdTimer)
+    TriggerRegisterTimerExpireEvent(gg_trg_Dungeon_Cold, udg_DungeonColdTimer)
     TriggerAddAction(gg_trg_Dungeon_Cold, function Trig_Dungeon_Cold_Actions)
 endfunction

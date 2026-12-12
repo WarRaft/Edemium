@@ -2,7 +2,7 @@ trigger gg_trg_Item_Clear = null
 
 
 function Trig_Item_Clear_Actions
-    EnumItemsInRectBJ(gg_rct_Ambient_Portal_Room, function RemoveEnumItem)
+    EnumItemsInRect(gg_rct_Ambient_Portal_Room, null, function RemoveEnumItem)
 endfunction
 
 function InitTrig_Item_Clear

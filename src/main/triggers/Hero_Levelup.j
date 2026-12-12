@@ -3,7 +3,7 @@ trigger gg_trg_Hero_Levelup = null
 function Trig_Hero_Levelup_Actions
     udg_EX_LevelUp = udg_EX_LevelUp + 1
     AddSpecialEffectTargetUnitBJ("origin", GetTriggerUnit(), "war3mapImported\\Holy_Retribution.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     SetUnitManaPercentBJ(GetTriggerUnit(), 100)
     SetUnitLifePercentBJ(GetTriggerUnit(), 100)
 endfunction

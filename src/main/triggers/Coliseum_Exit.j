@@ -9,16 +9,16 @@ function Trig_Coliseum_Exit_Actions
     EnableTrigger(gg_trg_Escape_Dialog_Dummy)
     EnableTrigger(gg_trg_Escape_Dialog)
     udg_CS_Bool = false
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\Holy_Heal.mdx")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     udg_CS_RewardReal = udg_CS_RewardReal * udg_EX_Rate
     AdjustPlayerStateBJ(R2I(udg_CS_RewardReal), Player(0), PLAYER_STATE_RESOURCE_GOLD)
     udg_CS_Reward = R2I(udg_CS_RewardReal)
-    DisplayTimedTextToForce(GetPlayersAll(), 5.00, "Получено: |cFFFFFF89" + (I2S(udg_CS_Reward) + " |rСвета."))
-    UnitRemoveAbilityBJ(0x41303643, GetTriggerUnit())
-    UnitRemoveAbilityBJ(GetSpellAbilityId(), GetTriggerUnit())
-    EnumItemsInRectBJ(gg_rct_Coliseum, function RemoveEnumItem)
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 5.00, "Получено: |cFFFFFF89" + (I2S(udg_CS_Reward) + " |rСвета."))
+    UnitRemoveAbility(GetTriggerUnit(), 0x41303643)
+    UnitRemoveAbility(GetTriggerUnit(), GetSpellAbilityId())
+    EnumItemsInRect(gg_rct_Coliseum, null, function RemoveEnumItem)
 endfunction
 
 function InitTrig_Coliseum_Exit

@@ -1,36 +1,36 @@
 trigger gg_trg_Gen_Creeps_Skills = null
 
 function Trig_Gen_Creeps_Skills_Func002A
-    UnitAddAbilityBJ(0x4177616E, GetEnumUnit())
+    UnitAddAbility(GetEnumUnit(), 0x4177616E)
     if udg_Difficulty != 1 then
         if GetUnitTypeId(GetEnumUnit()) == 0x6E303032 or GetUnitTypeId(GetEnumUnit()) == 0x6E303030 or GetUnitTypeId(GetEnumUnit()) == 0x6E303034 or GetUnitTypeId(GetEnumUnit()) == 0x6E30304B then
-            UnitAddAbilityBJ(0x41303232, GetEnumUnit())
+            UnitAddAbility(GetEnumUnit(), 0x41303232)
         else
             if GetUnitTypeId(GetEnumUnit()) == 0x6E303033 or GetUnitTypeId(GetEnumUnit()) == 0x6E303035 or GetUnitTypeId(GetEnumUnit()) == 0x6E30304A or GetUnitTypeId(GetEnumUnit()) == 0x6E30304E or GetUnitTypeId(GetEnumUnit()) == 0x6E303041 then
-                UnitAddAbilityBJ(0x41303139, GetEnumUnit())
+                UnitAddAbility(GetEnumUnit(), 0x41303139)
             else
                 if GetUnitTypeId(GetEnumUnit()) == 0x6E303043 then
-                    UnitAddAbilityBJ(0x41303456, GetEnumUnit())
+                    UnitAddAbility(GetEnumUnit(), 0x41303456)
                 else
                     if GetUnitTypeId(GetEnumUnit()) == 0x6E30304F then
-                        UnitAddAbilityBJ(0x41303541, GetEnumUnit())
+                        UnitAddAbility(GetEnumUnit(), 0x41303541)
                     else
                         if GetUnitTypeId(GetEnumUnit()) == 0x6E303050 then
-                            UnitAddAbilityBJ(0x41303544, GetEnumUnit())
+                            UnitAddAbility(GetEnumUnit(), 0x41303544)
                         else
                             if GetUnitTypeId(GetEnumUnit()) == 0x6E303051 then
-                                UnitAddAbilityBJ(0x4130354C, GetEnumUnit())
+                                UnitAddAbility(GetEnumUnit(), 0x4130354C)
                             else
                                 if GetUnitTypeId(GetEnumUnit()) == 0x6E303052 then
-                                    UnitAddAbilityBJ(0x41303232, GetEnumUnit())
-                                    UnitAddAbilityBJ(0x4130354A, GetEnumUnit())
+                                    UnitAddAbility(GetEnumUnit(), 0x41303232)
+                                    UnitAddAbility(GetEnumUnit(), 0x4130354A)
                                 else
                                     if GetUnitTypeId(GetEnumUnit()) == 0x6E303054 then
-                                        UnitAddAbilityBJ(0x41303546, GetEnumUnit())
-                                        UnitAddAbilityBJ(0x41303551, GetEnumUnit())
+                                        UnitAddAbility(GetEnumUnit(), 0x41303546)
+                                        UnitAddAbility(GetEnumUnit(), 0x41303551)
                                     else
                                         if GetUnitTypeId(GetEnumUnit()) == 0x6E303055 then
-                                            UnitAddAbilityBJ(0x4130354A, GetEnumUnit())
+                                            UnitAddAbility(GetEnumUnit(), 0x4130354A)
                                         endif
                                     endif
                                 endif
@@ -44,7 +44,7 @@ function Trig_Gen_Creeps_Skills_Func002A
 endfunction
 
 function Trig_Gen_Creeps_Skills_Actions
-    udg_UnitGroup = GetUnitsOfPlayerAll(Player(11))
+    udg_UnitGroup = GetUnitsOfPlayerMatching(Player(11), null)
     ForGroupBJ(udg_UnitGroup, function Trig_Gen_Creeps_Skills_Func002A)
     DestroyGroup(udg_UnitGroup)
 endfunction

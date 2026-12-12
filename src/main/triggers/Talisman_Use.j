@@ -8,7 +8,7 @@ endfunction
 
 function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003Func007A
     if GetOwningPlayer(GetEnumUnit()) == Player(11) then
-        IssueTargetOrderBJ(GetEnumUnit(), "attack", GetLastCreatedUnit())
+        IssueTargetOrder( GetEnumUnit(), "attack", bj_lastCreatedUnit )
     endif
 endfunction
 
@@ -33,7 +33,7 @@ function Trig_Talisman_Use_Actions
             udg_SB_Speed[udg_SB_Times] = 15.00
             udg_SB_Damage[udg_SB_Times] = 30.00 + I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true))
             udg_SB_Spam[udg_SB_Times] = 0
-            PauseUnitBJ(true, GetTriggerUnit())
+            PauseUnit(GetTriggerUnit(), true)
             SetUnitAnimation(GetTriggerUnit(), "Attack Slam")
             RemoveLocation(udg_SB_Point[0])
             RemoveLocation(udg_SB_Point[1])
@@ -47,13 +47,13 @@ function Trig_Talisman_Use_Actions
                 udg_PointTalisman = GetSpellTargetLoc()
                 CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
                 RemoveLocation(udg_Point)
-                UnitAddAbilityBJ(0x4130364E, GetLastCreatedUnit())
-                UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-                IssuePointOrderLocBJ(GetLastCreatedUnit(), "clusterrockets", udg_PointTalisman)
+                UnitAddAbility(bj_lastCreatedUnit, 0x4130364E)
+                UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
+                IssuePointOrderLoc( bj_lastCreatedUnit, "clusterrockets", udg_PointTalisman )
                 PolledWait(0.60)
                 udg_AbilityPower = 2.00 * (I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true)) + I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)))
                 udg_AbilityPower = udg_AbilityPower + 30.00
-                udg_UnitGroup = GetUnitsInRangeOfLocAll(300.00, udg_PointTalisman)
+                udg_UnitGroup = GetUnitsInRangeOfLocMatching(300.00, udg_PointTalisman, null)
                 ForGroupBJ(udg_UnitGroup, function ArctDamageEnumCreep)
                 RemoveLocation(udg_PointTalisman)
                 GroupClear(udg_UnitGroup)
@@ -67,33 +67,33 @@ function Trig_Talisman_Use_Actions
                     udg_Point = GetUnitLoc(GetSpellTargetUnit())
                     CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
                     RemoveLocation(udg_Point)
-                    UnitAddAbilityBJ(0x53303030, GetLastCreatedUnit())
-                    UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-                    IssueTargetOrderBJ(GetLastCreatedUnit(), "cripple", GetSpellTargetUnit())
+                    UnitAddAbility(bj_lastCreatedUnit, 0x53303030)
+                    UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
+                    IssueTargetOrder( bj_lastCreatedUnit, "cripple", GetSpellTargetUnit() )
                 endif
             else
                 if udg_IG_ItemEnchant[2] == 5 then
                     udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
                     if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
-                        if GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1 then
+                        if GetUnitAbilityLevel(GetSpellTargetUnit(), 0x41303345) == 1 then
                             SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                             SetUnitOwner(GetSpellTargetUnit(), Player(1), true)
                             GroupAddUnitSimple(GetSpellTargetUnit(), udg_FollowersGroup)
                             UnitApplyTimedLifeBJ(I2R(GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true)), 0x42544C46, GetSpellTargetUnit())
                             EnableTrigger(gg_trg_Follower_Movement)
                             AddSpecialEffectTargetUnitBJ("origin", GetSpellTargetUnit(), "war3mapImported\\DarknessLeechTarget_Portrait.mdx")
-                            DestroyEffectBJ(GetLastCreatedEffectBJ())
+                            DestroyEffect(bj_lastCreatedEffect)
                         endif
                     endif
                 else
                     if udg_IG_ItemEnchant[2] == 6 then
                         udg_AbilityPower = GetUnitStateSwap(UNIT_STATE_MAX_MANA, udg_Arct) * 20.00 / 100.00
                         if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
-                            udg_RandomNumber = R2I(GetUnitStateSwap(UNIT_STATE_MAX_LIFE, GetSpellTargetUnit())) * 50 / 100
-                            if GetUnitAbilityLevelSwapped(0x41303345, GetSpellTargetUnit()) == 1 and GetUnitStateSwap(UNIT_STATE_LIFE, GetSpellTargetUnit()) < I2R(udg_RandomNumber) then
+                            udg_RandomNumber = R2I(GetUnitState(GetSpellTargetUnit(), UNIT_STATE_MAX_LIFE)) * 50 / 100
+                            if GetUnitAbilityLevel(GetSpellTargetUnit(), 0x41303345) == 1 and GetUnitState(GetSpellTargetUnit(), UNIT_STATE_LIFE) < I2R(udg_RandomNumber) then
                                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                 AddSpecialEffectTargetUnitBJ("origin", GetSpellTargetUnit(), "war3mapImported\\BloodEX-Special-2.mdx")
-                                DestroyEffectBJ(GetLastCreatedEffectBJ())
+                                DestroyEffect(bj_lastCreatedEffect)
                                 KillUnit(GetSpellTargetUnit())
                                 udg_RandomNumber = GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) / 5
                                 udg_LightOrbs[2] = udg_LightOrbs[2] + udg_RandomNumber
@@ -107,13 +107,13 @@ function Trig_Talisman_Use_Actions
                             if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                                 SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                 udg_Point = GetUnitLoc(GetSpellTargetUnit())
-                                udg_Point2 = PolarProjectionBJ(udg_Point, GetRandomReal(300.00, 450.00), GetRandomDirectionDeg())
+                                udg_Point2 = PolarProjectionBJ(udg_Point, GetRandomReal(300.00, 450.00), GetRandomReal(0, 360))
                                 CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
                                 RemoveLocation(udg_Point)
-                                UnitAddAbilityBJ(0x4130364F, GetLastCreatedUnit())
-                                UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-                                IssueTargetOrderBJ(GetLastCreatedUnit(), "hex", GetSpellTargetUnit())
-                                IssuePointOrderLocBJ(GetSpellTargetUnit(), "move", udg_Point2)
+                                UnitAddAbility(bj_lastCreatedUnit, 0x4130364F)
+                                UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
+                                IssueTargetOrder( bj_lastCreatedUnit, "hex", GetSpellTargetUnit() )
+                                IssuePointOrderLoc( GetSpellTargetUnit(), "move", udg_Point2 )
                                 RemoveLocation(udg_Point2)
                             endif
                         else
@@ -123,8 +123,8 @@ function Trig_Talisman_Use_Actions
                                     SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                     udg_Point = GetSpellTargetLoc()
                                     CreateNUnitsAtLoc(1, 0x68303035, Player(0), udg_Point, bj_UNIT_FACING)
-                                    UnitApplyTimedLifeBJ(5.00, 0x42544C46, GetLastCreatedUnit())
-                                    udg_CO_UnitGroup = GetUnitsInRangeOfLocAll(450.00, udg_Point)
+                                    UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 5.00)
+                                    udg_CO_UnitGroup = GetUnitsInRangeOfLocMatching(450.00, udg_Point, null)
                                     RemoveLocation(udg_Point)
                                     ForGroupBJ(udg_CO_UnitGroup, function Trig_Talisman_Use_Func002Func001Func001Func001Func001Func001Func001Func003Func007A)
                                     GroupClear(udg_CO_UnitGroup)
@@ -136,12 +136,12 @@ function Trig_Talisman_Use_Actions
                                     if GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) > udg_AbilityPower then
                                         SetUnitManaBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_MANA, udg_Arct) - udg_AbilityPower)
                                         udg_AbilityPower = I2R(GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true)) * 3.00
-                                        UnitDamageTargetBJ(udg_Arct, GetSpellTargetUnit(), udg_AbilityPower, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
+                                        UnitDamageTarget(udg_Arct, GetSpellTargetUnit(), udg_AbilityPower, true, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC, WEAPON_TYPE_WHOKNOWS)
                                         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + udg_AbilityPower)
                                         AddSpecialEffectTargetUnitBJ("origin", GetSpellTargetUnit(), "war3mapImported\\DarknessLeechTarget.mdx")
-                                        DestroyEffectBJ(GetLastCreatedEffectBJ())
+                                        DestroyEffect(bj_lastCreatedEffect)
                                         AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "war3mapImported\\DarknessLeechTarget_Portrait.mdx")
-                                        DestroyEffectBJ(GetLastCreatedEffectBJ())
+                                        DestroyEffect(bj_lastCreatedEffect)
                                     endif
                                 endif
                             endif

@@ -83,12 +83,12 @@ function Trig_QG_Generate_Actions
     endif
     PlaySoundBJ(gg_snd_NewQuest)
     CreateQuestBJ(bj_QUESTTYPE_REQ_DISCOVERED, "TRIGSTR_6810", "Текущий коэффициент получения опыта и Света: |cFF00FF00" + R2SW(udg_EX_Rate, 1, 1), "ReplaceableTextures\\CommandButtons\\BTNArcturus.blp")
-    CreateQuestItemBJ(GetLastCreatedQuestBJ(), udg_QG_Objective[1])
-    udg_QG_Requirement[1] = GetLastCreatedQuestItemBJ()
-    CreateQuestItemBJ(GetLastCreatedQuestBJ(), udg_QG_Objective[2])
-    udg_QG_Requirement[2] = GetLastCreatedQuestItemBJ()
-    DisplayTimedTextToForce(GetPlayersAll(), 10.00, udg_QG_Objective[1])
-    DisplayTimedTextToForce(GetPlayersAll(), 10.00, udg_QG_Objective[2])
+    CreateQuestItemBJ(bj_lastCreatedQuest, udg_QG_Objective[1])
+    udg_QG_Requirement[1] = bj_lastCreatedQuestItem
+    CreateQuestItemBJ(bj_lastCreatedQuest, udg_QG_Objective[2])
+    udg_QG_Requirement[2] = bj_lastCreatedQuestItem
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, udg_QG_Objective[1])
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, udg_QG_Objective[2])
     EnableTrigger(gg_trg_QG_Completion_Check)
 endfunction
 

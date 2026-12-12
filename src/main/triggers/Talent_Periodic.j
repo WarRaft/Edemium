@@ -4,9 +4,9 @@ trigger gg_trg_Talent_Periodic = null
 function Trig_Talent_Periodic_Func002Func001Func011A
     if GetOwningPlayer(GetEnumUnit()) == Player(11) and IsUnitAliveBJ(GetEnumUnit()) then
         udg_Point = GetUnitLoc(GetEnumUnit())
-        UnitDamageTargetBJ(udg_Arct, GetEnumUnit(), udg_AbilityPower, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL)
+        UnitDamageTarget(udg_Arct, GetEnumUnit(), udg_AbilityPower, true, false, ATTACK_TYPE_MELEE, DAMAGE_TYPE_NORMAL, WEAPON_TYPE_WHOKNOWS)
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Blue Lightning.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
         RemoveLocation(udg_Point)
     endif
 endfunction
@@ -28,12 +28,12 @@ function Trig_Talent_Periodic_Actions
         if GetRandomInt(1, 100) <= 5 then
             udg_AbilityPower = I2R(udg_ART[8]) * 50.00
             udg_Point = GetUnitLoc(udg_Arct)
-            udg_UnitGroup = GetUnitsInRangeOfLocAll(500.00, udg_Point)
+            udg_UnitGroup = GetUnitsInRangeOfLocMatching(500.00, udg_Point, null)
             RemoveLocation(udg_Point)
-            udg_UnitGroupPlayer = GetUnitsOfPlayerAll(Player(0))
+            udg_UnitGroupPlayer = GetUnitsOfPlayerMatching(Player(0), null)
             GroupRemoveGroup(udg_UnitGroupPlayer, udg_UnitGroup)
             DestroyGroup(udg_UnitGroupPlayer)
-            udg_UnitGroupPlayer = GetUnitsOfPlayerAll(Player(1))
+            udg_UnitGroupPlayer = GetUnitsOfPlayerMatching(Player(1), null)
             GroupRemoveGroup(udg_UnitGroupPlayer, udg_UnitGroup)
             DestroyGroup(udg_UnitGroupPlayer)
             ForGroupBJ(GetRandomSubGroup(1, udg_UnitGroup), function Trig_Talent_Periodic_Func002Func001Func011A)
@@ -58,7 +58,7 @@ function Trig_Talent_Periodic_Actions
                 udg_ARTInteger[4] = 1
                 SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) + 100.00 * I2R(udg_ART[14]))
                 AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl")
-                DestroyEffectBJ(GetLastCreatedEffectBJ())
+                DestroyEffect(bj_lastCreatedEffect)
             endif
         endif
     endif
@@ -66,6 +66,6 @@ endfunction
 
 function InitTrig_Talent_Periodic
     gg_trg_Talent_Periodic = CreateTrigger()
-    TriggerRegisterTimerEventPeriodic(gg_trg_Talent_Periodic, 1.00)
+    TriggerRegisterTimerEvent(gg_trg_Talent_Periodic, 1.00, true)
     TriggerAddAction(gg_trg_Talent_Periodic, function Trig_Talent_Periodic_Actions)
 endfunction

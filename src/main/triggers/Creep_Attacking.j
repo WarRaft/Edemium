@@ -6,11 +6,11 @@ function Trig_Creep_Attacking_Actions
         udg_Point2 = GetUnitLoc(GetAttacker())
         CreateNUnitsAtLoc(1, 0x68303134, Player(11), udg_Point2, bj_UNIT_FACING)
         if GetUnitTypeId(GetAttacker()) == 0x6E303047 then
-            SetUnitUserData(GetLastCreatedUnit(), 22)
+            SetUnitUserData(bj_lastCreatedUnit, 22)
         endif
-        UnitAddAbilityBJ(0x4130354B, GetLastCreatedUnit())
-        UnitApplyTimedLifeBJ(1.20, 0x42544C46, GetLastCreatedUnit())
-        IssuePointOrderLocBJ(GetLastCreatedUnit(), "carrionswarm", udg_Point)
+        UnitAddAbility(bj_lastCreatedUnit, 0x4130354B)
+        UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.20)
+        IssuePointOrderLoc( bj_lastCreatedUnit, "carrionswarm", udg_Point )
         RemoveLocation(udg_Point)
         RemoveLocation(udg_Point2)
     endif

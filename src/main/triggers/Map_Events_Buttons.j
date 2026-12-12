@@ -1,7 +1,7 @@
 trigger gg_trg_Map_Events_Buttons = null
 
 function Trig_Map_Events_Buttons_Actions
-    if GetClickedButtonBJ() == udg_EventButton[1] then
+    if GetClickedButton() == udg_EventButton[1] then
         if GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true) >= udg_EventAttribute then
             udg_EventSucces = true
         else
@@ -12,7 +12,7 @@ function Trig_Map_Events_Buttons_Actions
             endif
         endif
     else
-        if GetClickedButtonBJ() == udg_EventButton[2] then
+        if GetClickedButton() == udg_EventButton[2] then
             if GetHeroStatBJ(bj_HEROSTAT_INT, udg_Arct, true) >= udg_EventAttribute then
                 udg_EventSucces = true
             else
@@ -23,7 +23,7 @@ function Trig_Map_Events_Buttons_Actions
                 endif
             endif
         else
-            if GetClickedButtonBJ() == udg_EventButton[3] then
+            if GetClickedButton() == udg_EventButton[3] then
                 if GetHeroStatBJ(bj_HEROSTAT_AGI, udg_Arct, true) >= udg_EventAttribute then
                     udg_EventSucces = true
                 else
@@ -45,14 +45,14 @@ function Trig_Map_Events_Buttons_Actions
         endif
     endif
     udg_EventSucces = false
-    SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-    SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-    SetTextTagLifespanBJ(GetLastCreatedTextTag(), 3.00)
-    SetTextTagFadepointBJ(GetLastCreatedTextTag(), 2.50)
+    SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+    SetTextTagPermanent(bj_lastCreatedTextTag, false)
+    SetTextTagLifespan(bj_lastCreatedTextTag, 3.00)
+    SetTextTagFadepoint(bj_lastCreatedTextTag, 2.50)
 endfunction
 
 function InitTrig_Map_Events_Buttons
     gg_trg_Map_Events_Buttons = CreateTrigger()
-    TriggerRegisterDialogEventBJ(gg_trg_Map_Events_Buttons, udg_EventDialog)
+    TriggerRegisterDialogEvent(gg_trg_Map_Events_Buttons, udg_EventDialog)
     TriggerAddAction(gg_trg_Map_Events_Buttons, function Trig_Map_Events_Buttons_Actions)
 endfunction

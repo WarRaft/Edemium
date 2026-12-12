@@ -18,7 +18,7 @@ function Trig_CodeGen_Load_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_AugmentLevel[GetForLoopIndexA()] = udg_Load[udg_LoadCount]
+        udg_AugmentLevel[bj_forLoopAIndex] = udg_Load[udg_LoadCount]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
@@ -26,7 +26,7 @@ function Trig_CodeGen_Load_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_SecretUnlocked[GetForLoopIndexA()] = udg_Load[udg_LoadCount]
+        udg_SecretUnlocked[bj_forLoopAIndex] = udg_Load[udg_LoadCount]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_LoadCount = udg_LoadCount + 1
@@ -42,7 +42,7 @@ function Trig_CodeGen_Load_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_CC_Ingredient[GetForLoopIndexA()] = udg_Load[udg_LoadCount]
+        udg_CC_Ingredient[bj_forLoopAIndex] = udg_Load[udg_LoadCount]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
@@ -50,7 +50,7 @@ function Trig_CodeGen_Load_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_ART[GetForLoopIndexA()] = udg_Load[udg_LoadCount]
+        udg_ART[bj_forLoopAIndex] = udg_Load[udg_LoadCount]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     ConditionalTriggerExecute(gg_trg_CodeGen_Load_2)

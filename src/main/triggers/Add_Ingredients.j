@@ -5,7 +5,7 @@ function Trig_Add_Ingredients_Actions
     bj_forLoopAIndexEnd = 10
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_CC_Ingredient[GetForLoopIndexA()] = 10
+        udg_CC_Ingredient[bj_forLoopAIndex] = 10
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
 endfunction

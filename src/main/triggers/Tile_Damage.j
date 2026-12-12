@@ -7,14 +7,14 @@ function Trig_Tile_Damage_Actions
         udg_AbilityPower = udg_AbilityPower * I2R(udg_Difficulty)
         SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) - udg_AbilityPower)
         AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "Abilities\\Weapons\\snapMissile\\snapMissile.mdl")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
     else
         if GetTerrainTypeBJ(udg_Point) == 0x446C6176 then
             udg_AbilityPower = 25.00
             udg_AbilityPower = udg_AbilityPower * I2R(udg_Difficulty)
             SetUnitLifeBJ(udg_Arct, GetUnitStateSwap(UNIT_STATE_LIFE, udg_Arct) - udg_AbilityPower)
             AddSpecialEffectTargetUnitBJ("chest", udg_Arct, "Abilities\\Weapons\\LavaSpawnMissile\\LavaSpawnMissile.mdl")
-            DestroyEffectBJ(GetLastCreatedEffectBJ())
+            DestroyEffect(bj_lastCreatedEffect)
         endif
     endif
     RemoveLocation(udg_Point)
@@ -23,6 +23,6 @@ endfunction
 function InitTrig_Tile_Damage
     gg_trg_Tile_Damage = CreateTrigger()
     DisableTrigger(gg_trg_Tile_Damage)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Tile_Damage, 0.75)
+    TriggerRegisterTimerEvent(gg_trg_Tile_Damage, 0.75, true)
     TriggerAddAction(gg_trg_Tile_Damage, function Trig_Tile_Damage_Actions)
 endfunction

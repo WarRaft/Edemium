@@ -4,7 +4,7 @@ function Trig_Camera_Disable_Actions
     DisableTrigger(gg_trg_Camera_Fix)
     DisableTrigger(gg_trg_Camera_Hero)
     DisableTrigger(gg_trg_Camera_Tree)
-    SetCameraBoundsToRectForPlayerBJ(Player(0), GetPlayableMapRect())
+    SetCameraBoundsToRectForPlayerBJ(Player(0), bj_mapInitialPlayableArea)
     CameraSetupApplyForceDuration(gg_cam_Center, true, 0.00)
 endfunction
 

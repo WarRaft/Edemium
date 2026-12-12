@@ -18,8 +18,8 @@ function Trig_Orbs_System_1_Actions
     SetUnitTimeScalePercent(udg_JDA_Unit, udg_JDA_AnimationSpeed * 100.00)
     SetUnitAnimation(udg_JDA_Unit, udg_JDA_Animation)
     GroupAddUnitSimple(udg_JDA_Unit, udg_JD_Group)
-    UnitAddAbilityBJ(0x41726176, udg_JDA_Unit)
-    UnitRemoveAbilityBJ(0x41726176, udg_JDA_Unit)
+    UnitAddAbility(udg_JDA_Unit, 0x41726176)
+    UnitRemoveAbility(udg_JDA_Unit, 0x41726176)
     RemoveLocation(udg_JD_TempPoint[1])
     RemoveLocation(udg_JDA_TargetPoint)
 endfunction

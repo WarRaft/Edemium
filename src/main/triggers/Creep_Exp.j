@@ -1,10 +1,10 @@
 trigger gg_trg_Creep_Exp = null
 
 function Trig_Creep_Exp_Actions
-    if GetUnitAbilityLevelSwapped(0x41303345, GetTriggerUnit()) == 1 then
+    if GetUnitAbilityLevel(GetTriggerUnit(), 0x41303345) == 1 then
         AddHeroXPSwapped(R2I(10.00 * udg_EX_Rate), udg_Arct, false)
     else
-        if GetUnitAbilityLevelSwapped(0x41303559, GetTriggerUnit()) == 1 then
+        if GetUnitAbilityLevel(GetTriggerUnit(), 0x41303559) == 1 then
             AddHeroXPSwapped(R2I(20.00 * udg_EX_Rate), udg_Arct, false)
         endif
     endif

@@ -9,9 +9,9 @@ function Trig_Artefactorium_Spawn_Actions
     if CountUnitsInGroup(udg_UnitGroup) < 5 then
         udg_Point = GetRandomLocInRect(gg_rct_Artefactorium_Spawn)
         CreateNUnitsAtLoc(1, udg_D_CreepType[GetRandomInt(1, 5)], Player(11), udg_Point, bj_UNIT_FACING)
-        IssueTargetOrderBJ(GetLastCreatedUnit(), "attack", udg_Arct)
+        IssueTargetOrder( bj_lastCreatedUnit, "attack", udg_Arct )
         AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Holy_Heal_Small.mdx")
-        DestroyEffectBJ(GetLastCreatedEffectBJ())
+        DestroyEffect(bj_lastCreatedEffect)
         RemoveLocation(udg_Point)
     endif
     DestroyGroup(udg_UnitGroup)

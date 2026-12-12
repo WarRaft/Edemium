@@ -11,6 +11,6 @@ endfunction
 function InitTrig_Edemium_Transparent
     gg_trg_Edemium_Transparent = CreateTrigger()
     DisableTrigger(gg_trg_Edemium_Transparent)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Edemium_Transparent, 0.10)
+    TriggerRegisterTimerEvent(gg_trg_Edemium_Transparent, 0.10, true)
     TriggerAddAction(gg_trg_Edemium_Transparent, function Trig_Edemium_Transparent_Actions)
 endfunction

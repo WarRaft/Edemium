@@ -11,14 +11,14 @@ function Trig_Coliseum_Target_Kill_Actions
     udg_CS_TargetPower = udg_CS_TargetPower + 15
     udg_CS_Round = udg_CS_Round + 1
     udg_QG_Count[1] = udg_QG_Count[1] + 1
-    DisplayTimedTextToForce(GetPlayersAll(), 30.00, "Текущая награда: |cFFFFFF89" + (I2S(udg_CS_Reward) + " |rСвета."))
+    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 30.00, "Текущая награда: |cFFFFFF89" + (I2S(udg_CS_Reward) + " |rСвета."))
     StartTimerBJ(udg_CS_Timer, false, 1.50)
-    UnitAddAbilityBJ(0x41303644, gg_unit_n006_0028)
-    UnitAddAbilityBJ(0x41303643, gg_unit_n006_0028)
+    UnitAddAbility(gg_unit_n006_0028, 0x41303644)
+    UnitAddAbility(gg_unit_n006_0028, 0x41303643)
     udg_CS_KeeperBool = false
     SetUnitLifePercentBJ(udg_Arct, 100)
     AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Human\\Resurrect\\ResurrectTarget.mdl")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
 endfunction
 
 function InitTrig_Coliseum_Target_Kill

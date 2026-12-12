@@ -6,7 +6,7 @@ function Trig_Variables_Actions
     bj_forLoopAIndexEnd = 3
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_AugmentCost[GetForLoopIndexA()] = 50
+        udg_AugmentCost[bj_forLoopAIndex] = 50
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_DifficultyDamage[2] = 0x41303453
@@ -201,7 +201,7 @@ function Trig_Variables_Actions
     udg_Offset[4] = 125.00
     udg_Offset[5] = 250.00
     InitHashtableBJ()
-    udg_FadeSystemHash = GetLastCreatedHashtableBJ()
+    udg_FadeSystemHash = bj_lastCreatedHashtable
     udg_ChanceBlock = 6.00
     udg_ChanceCrit = 6.00
     udg_Target = udg_Arct

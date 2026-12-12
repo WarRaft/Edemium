@@ -9,9 +9,9 @@ function Trig_Secret_Found_Func003A
         udg_Point = GetUnitLoc(GetEnumUnit())
         if DistanceBetweenPoints(udg_Point, udg_D_Point1) <= 200.00 then
             AddSpecialEffectLocBJ(udg_Point, "war3mapImported\\Holy_Heal.mdx")
-            DestroyEffectBJ(GetLastCreatedEffectBJ())
+            DestroyEffect(bj_lastCreatedEffect)
             RemoveUnit(GetEnumUnit())
-            UnitRemoveBuffBJ(0x42303039, udg_Arct)
+            UnitRemoveAbility(udg_Arct, 0x42303039)
             udg_RandomNumber = GetRandomInt(1, 2)
             if udg_RandomNumber == 1 then
                 udg_RandomNumber = GetRandomInt(6, 10)
@@ -32,19 +32,19 @@ function Trig_Secret_Found_Func003A
             endif
         else
             CreateTextTagUnitBJ("TRIGSTR_6499", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
-            SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-            SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-            SetTextTagLifespanBJ(GetLastCreatedTextTag(), 2.00)
-            SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
+            SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+            SetTextTagPermanent(bj_lastCreatedTextTag, false)
+            SetTextTagLifespan(bj_lastCreatedTextTag, 2.00)
+            SetTextTagFadepoint(bj_lastCreatedTextTag, 1.50)
         endif
-        UnitRemoveAbilityBJ(0x4130335A, udg_Arct)
+        UnitRemoveAbility(udg_Arct, 0x4130335A)
         RemoveLocation(udg_Point)
     endif
 endfunction
 
 function Trig_Secret_Found_Actions
     udg_D_Point1 = GetUnitLoc(udg_Arct)
-    udg_D_Pick = GetUnitsInRangeOfLocAll(450.00, udg_D_Point1)
+    udg_D_Pick = GetUnitsInRangeOfLocMatching(450.00, udg_D_Point1, null)
     ForGroupBJ(udg_D_Pick, function Trig_Secret_Found_Func003A)
     RemoveLocation(udg_D_Point1)
     DestroyGroup(udg_D_Pick)

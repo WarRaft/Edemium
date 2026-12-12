@@ -1,8 +1,8 @@
 trigger gg_trg_Music_Edemium = null
 
 function Trig_Music_Edemium_Actions
-    StopMusicBJ(false)
-    ClearMapMusicBJ()
+    StopMusic(false)
+    ClearMapMusic()
     udg_RandomNumber = GetRandomInt(1, 4)
     if udg_RandomNumber == 1 then
         PlayMusic("/Edemium/MusicEdemium1.mp3")

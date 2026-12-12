@@ -14,12 +14,12 @@ function Trig_Dungeon_Cold_Text_Actions
             endif
         endif
     endif
-    SetTextTagPosUnitBJ(udg_DungeonColdText, udg_Arct, 0.00)
+    SetTextTagPosUnit(udg_DungeonColdText, udg_Arct, 0.00)
 endfunction
 
 function InitTrig_Dungeon_Cold_Text
     gg_trg_Dungeon_Cold_Text = CreateTrigger()
     DisableTrigger(gg_trg_Dungeon_Cold_Text)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Dungeon_Cold_Text, 0.03)
+    TriggerRegisterTimerEvent(gg_trg_Dungeon_Cold_Text, 0.03, true)
     TriggerAddAction(gg_trg_Dungeon_Cold_Text, function Trig_Dungeon_Cold_Text_Actions)
 endfunction

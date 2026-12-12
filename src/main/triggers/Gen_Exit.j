@@ -1,7 +1,7 @@
 trigger gg_trg_Gen_Exit = null
 
 function Trig_Gen_Exit_Conditions returns boolean
-    return GetClickedButtonBJ() == udg_LeaveButton
+    return GetClickedButton() == udg_LeaveButton
 endfunction
 
 
@@ -45,7 +45,7 @@ function Trig_Gen_Exit_Actions
     udg_D_Pick = GetUnitsOfTypeIdAll(0x68303038)
     ForGroupBJ(udg_D_Pick, function RemoveEnumUnit)
     DestroyGroup(udg_D_Pick)
-    udg_D_Pick = GetUnitsOfPlayerAll(Player(11))
+    udg_D_Pick = GetUnitsOfPlayerMatching(Player(11), null)
     ForGroupBJ(udg_D_Pick, function RemoveEnumUnit)
     DestroyGroup(udg_D_Pick)
     udg_D_Pick = GetUnitsInRectOfPlayer(gg_rct_Dungeon, Player(PLAYER_NEUTRAL_PASSIVE))
@@ -71,22 +71,22 @@ function Trig_Gen_Exit_Actions
     bj_forLoopAIndexEnd = 3
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveUnit(udg_Secrets_Rune[GetForLoopIndexA()])
+        RemoveUnit(udg_Secrets_Rune[bj_forLoopAIndex])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 2
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveUnit(udg_AntiCheatUnit[GetForLoopIndexA()])
+        RemoveUnit(udg_AntiCheatUnit[bj_forLoopAIndex])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    DestroyTimerDialogBJ(GetLastCreatedTimerDialogBJ())
-    EnumItemsInRectBJ(gg_rct_Dungeon, function RemoveEnumItem)
-    EnumItemsInRectBJ(gg_rct_Boss_3_Zone, function RemoveEnumItem)
-    EnumItemsInRectBJ(gg_rct_Boss_2_Zone, function RemoveEnumItem)
-    EnumItemsInRectBJ(gg_rct_Boss_Zone, function RemoveEnumItem)
-    EnumDestructablesInRectAll(gg_rct_Dungeon, function Trig_Gen_Exit_Func050A)
+    DestroyTimerDialog(bj_lastCreatedTimerDialog)
+    EnumItemsInRect(gg_rct_Dungeon, null, function RemoveEnumItem)
+    EnumItemsInRect(gg_rct_Boss_3_Zone, null, function RemoveEnumItem)
+    EnumItemsInRect(gg_rct_Boss_2_Zone, null, function RemoveEnumItem)
+    EnumItemsInRect(gg_rct_Boss_Zone, null, function RemoveEnumItem)
+    EnumDestructablesInRect(gg_rct_Dungeon, null, function Trig_Gen_Exit_Func050A)
     DisableTrigger(gg_trg_Camera_Hero)
     DisableTrigger(gg_trg_Camera_Boss)
     SetCameraBoundsToRect(gg_rct_Camera_Bound_Portal)
@@ -97,12 +97,12 @@ function Trig_Gen_Exit_Actions
     DisableTrigger(gg_trg_Camera_Decrease)
     EnableTrigger(gg_trg_Effect_6_Periodic)
     ConditionalTriggerExecute(gg_trg_Music_Castle)
-    UnitRemoveAbilityBJ(0x4176756C, udg_Arct)
+    UnitRemoveAbility(udg_Arct, 0x4176756C)
     CameraSetupApplyForPlayer(true, gg_cam_Camera_Portal, Player(0), 0)
     CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 1.50, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 100.00, 100.00, 100.00, 0)
-    ClearTextMessagesBJ(GetPlayersAll())
-    DestroyEffectBJ(udg_CO_Effect6Sweep[1])
-    DestroyEffectBJ(udg_CO_Effect6Sweep[2])
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+    DestroyEffect(udg_CO_Effect6Sweep[1])
+    DestroyEffect(udg_CO_Effect6Sweep[2])
     udg_CO_Effect6Power = 0
     if udg_AS_Effect2 then
         udg_AS_Effect2 = false
@@ -111,7 +111,7 @@ function Trig_Gen_Exit_Actions
     if udg_AS_Effect11 then
         udg_AS_Effect11 = false
         udg_ChanceBlock = udg_ChanceBlock - 20.00
-        DestroyEffectBJ(udg_AS_Effect11SE)
+        DestroyEffect(udg_AS_Effect11SE)
         SetUnitVertexColorBJ(udg_Arct, 100.00, 100.00, 100, 0)
     endif
     if udg_ART[13] > 0 then
@@ -141,7 +141,7 @@ function Trig_Gen_Exit_Actions
             bj_forLoopAIndexEnd = 4
             loop
                 exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                RemoveItem(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()))
+                RemoveItem(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex))
                 bj_forLoopAIndex = bj_forLoopAIndex + 1
             endloop
             UnitAddItemByIdSwapped(0x4930304C, udg_Arct)
@@ -182,9 +182,9 @@ function Trig_Gen_Exit_Actions
                     udg_AugmentValue = GetUnitUserData(udg_Target)
                     udg_AugmentLevel[udg_AugmentValue] = udg_AugmentLevel[udg_AugmentValue] + 1
                     udg_Point = GetUnitLoc(udg_Target)
-                    DestroyTextTagBJ(udg_GiftText[udg_AugmentValue])
+                    DestroyTextTag(udg_GiftText[udg_AugmentValue])
                     CreateTextTagLocBJ(I2S(udg_AugmentLevel[udg_AugmentValue]), udg_Point, 150.00, 10, 100, 100, 100, 0)
-                    udg_GiftText[udg_AugmentValue] = GetLastCreatedTextTag()
+                    udg_GiftText[udg_AugmentValue] = bj_lastCreatedTextTag
                     RemoveLocation(udg_Point)
                     udg_AugmentPrice = udg_AugmentCost[udg_AugmentValue]
                     udg_AugmentCost[udg_AugmentValue] = udg_AugmentCost[udg_AugmentValue] + 10
@@ -242,23 +242,23 @@ function Trig_Gen_Exit_Actions
     DisableTrigger(gg_trg_Dungeon_Deadly)
     ForGroupBJ(udg_FollowersGroup, function RemoveEnumUnit)
     GroupClear(udg_FollowersGroup)
-    DestroyTimerDialogBJ(udg_DungeonDarkTimerWindow)
+    DestroyTimerDialog(udg_DungeonDarkTimerWindow)
     ShowTextTagForceBJ(false, udg_DungeonColdText, bj_FORCE_PLAYER[0])
-    UnitRemoveAbilityBJ(0x41303348, udg_Arct)
+    UnitRemoveAbility(udg_Arct, 0x41303348)
     RemoveUnit(udg_AS_Effect10Unit)
     if udg_MeditationLogic then
         udg_MeditationLogic = false
-        AddUnitAnimationPropertiesBJ(false, "gold", udg_Arct)
+        AddUnitAnimationProperties(udg_Arct, "gold", false)
         SetUnitMoveSpeed(udg_Arct, GetUnitDefaultMoveSpeed(udg_Arct))
-        SetUnitTurnSpeedBJ(udg_Arct, 1.00)
-        DestroyEffectBJ(udg_MeditationEffect)
+        SetUnitTurnSpeed(udg_Arct, 1.00)
+        DestroyEffect(udg_MeditationEffect)
         DisableTrigger(gg_trg_Meditation_Heal)
         DisableTrigger(gg_trg_Meditation_Cast)
         DisableTrigger(gg_trg_Meditation_Turn_Off)
     endif
     if udg_SprintLogic then
         udg_SprintLogic = false
-        IssueImmediateOrderBJ(udg_Arct, "manashieldoff")
+        IssueImmediateOrder( udg_Arct, "manashieldoff" )
         DisableTrigger(gg_trg_Sprint_Energy)
     endif
     ModifyHeroStat(bj_HEROSTAT_STR, udg_Arct, bj_MODIFYMETHOD_SUB, udg_AS_Effect9Count2)
@@ -266,21 +266,21 @@ function Trig_Gen_Exit_Actions
     ModifyHeroStat(bj_HEROSTAT_INT, udg_Arct, bj_MODIFYMETHOD_SUB, udg_AS_Effect9Count2)
     udg_AS_Effect9Count2 = 0
     udg_ARTInteger[4] = 0
-    EnableWeatherEffect(GetLastCreatedWeatherEffect(), false)
-    SetPlayerAbilityAvailableBJ(false, 0x41303138, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303537, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303530, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303147, Player(0))
-    SetPlayerAbilityAvailableBJ(false, 0x41303555, Player(0))
-    UnitRemoveAbilityBJ(0x4130335A, udg_Arct)
-    UnitRemoveAbilityBJ(0x4130334B, udg_Arct)
-    DestroyFogModifier(GetLastCreatedFogModifier())
-    FogEnableOff()
-    FogMaskEnableOff()
-    CreateFogModifierRectBJ(true, Player(0), FOG_OF_WAR_VISIBLE, GetPlayableMapRect())
+    EnableWeatherEffect(bj_lastCreatedWeatherEffect, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303138, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303537, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303530, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303147, false)
+    SetPlayerAbilityAvailable(Player(0), 0x41303555, false)
+    UnitRemoveAbility(udg_Arct, 0x4130335A)
+    UnitRemoveAbility(udg_Arct, 0x4130334B)
+    DestroyFogModifier(bj_lastCreatedFogModifier)
+    FogEnable(false)
+    FogMaskEnable(false)
+    CreateFogModifierRectBJ(true, Player(0), FOG_OF_WAR_VISIBLE, bj_mapInitialPlayableArea)
     SetDayNightModels("DNCLordaeronTerrain.mdx", "DNCLordaeronUnit.mdx")
     SetTerrainFogExBJ(0, 1100.00, 15000.00, 0.50, 0.00, 20.00, 100)
-    LeaderboardDisplayBJ(false, udg_CO_ComboBoard)
+    LeaderboardDisplay(udg_CO_ComboBoard, false)
     udg_AS_Effect10 = false
     udg_EM_EncounterChance = -4
     udg_Training = true
@@ -288,7 +288,7 @@ function Trig_Gen_Exit_Actions
     bj_forLoopAIndexEnd = 4
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        DestroyEffectBJ(udg_ChestKeyEffect[GetForLoopIndexA()])
+        DestroyEffect(udg_ChestKeyEffect[bj_forLoopAIndex])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     UnitRemoveBuffsBJ(bj_REMOVEBUFFS_ALL, udg_Arct)
@@ -296,13 +296,13 @@ function Trig_Gen_Exit_Actions
     udg_Point = GetRectCenter(gg_rct_Trees_Leave)
     SetUnitFacingToFaceLocTimed(udg_Arct, udg_Point, 0)
     SetUnitMoveSpeed(GetTriggerUnit(), GetUnitDefaultMoveSpeed(GetTriggerUnit()))
-    SetUnitTurnSpeedBJ(GetTriggerUnit(), 1.00)
+    SetUnitTurnSpeed(GetTriggerUnit(), 1.00)
     RemoveLocation(udg_Point)
-    CameraSetSmoothingFactorBJ(0.00)
+    CameraSetSmoothingFactor(0.00)
     SelectUnitForPlayerSingle(udg_Arct, Player(0))
     EnablePreSelect(false, false)
     AddSpecialEffectTargetUnitBJ("origin", udg_Arct, "Abilities\\Spells\\Human\\ReviveHuman\\ReviveHuman.mdl")
-    DestroyEffectBJ(GetLastCreatedEffectBJ())
+    DestroyEffect(bj_lastCreatedEffect)
     udg_Transparent = 100.00
     MultiboardSetItemValueBJ(udg_AttributesBoard, 1, 1, "Очки навыков: " + I2S(udg_AS_Points))
     EnableTrigger(gg_trg_Edemium_Transparent)
@@ -311,7 +311,7 @@ endfunction
 
 function InitTrig_Gen_Exit
     gg_trg_Gen_Exit = CreateTrigger()
-    TriggerRegisterDialogEventBJ(gg_trg_Gen_Exit, udg_LeaveDialog)
+    TriggerRegisterDialogEvent(gg_trg_Gen_Exit, udg_LeaveDialog)
     TriggerAddCondition(gg_trg_Gen_Exit, Condition(function Trig_Gen_Exit_Conditions))
     TriggerAddAction(gg_trg_Gen_Exit, function Trig_Gen_Exit_Actions)
 endfunction

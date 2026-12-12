@@ -5,32 +5,32 @@ function Trig_Core_Select_Conditions returns boolean
 endfunction
 
 function Trig_Core_Select_Actions
-    UnitRemoveAbilityBJ(0x4130344A, GetTriggerUnit())
-    UnitRemoveAbilityBJ(0x41303449, GetTriggerUnit())
+    UnitRemoveAbility(GetTriggerUnit(), 0x4130344A)
+    UnitRemoveAbility(GetTriggerUnit(), 0x41303449)
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveItemFromAllStock(udg_CC_IngredientItem[GetForLoopIndexA()])
+        RemoveItemFromAllStock(udg_CC_IngredientItem[bj_forLoopAIndex])
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        udg_CC_Ingredient[GetForLoopIndexA()] = udg_CC_Ingredient[GetForLoopIndexA()] + udg_CC_IngredientAdded[GetForLoopIndexA()]
-        udg_CC_IngredientAdded[GetForLoopIndexA()] = 0
+        udg_CC_Ingredient[bj_forLoopAIndex] = udg_CC_Ingredient[bj_forLoopAIndex] + udg_CC_IngredientAdded[bj_forLoopAIndex]
+        udg_CC_IngredientAdded[bj_forLoopAIndex] = 0
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    ClearTextMessagesBJ(GetPlayersAll())
-    UnitAddAbilityBJ(0x4130344A, GetTriggerUnit())
-    UnitAddAbilityBJ(0x41303449, GetTriggerUnit())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
+    UnitAddAbility(GetTriggerUnit(), 0x4130344A)
+    UnitAddAbility(GetTriggerUnit(), 0x41303449)
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 10
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if udg_CC_Ingredient[GetForLoopIndexA()] > 0 then
-            AddItemToStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003, udg_CC_Ingredient[GetForLoopIndexA()], udg_CC_Ingredient[GetForLoopIndexA()])
+        if udg_CC_Ingredient[bj_forLoopAIndex] > 0 then
+            AddItemToStockBJ(udg_CC_IngredientItem[bj_forLoopAIndex], gg_unit_h00F_0003, udg_CC_Ingredient[bj_forLoopAIndex], udg_CC_Ingredient[bj_forLoopAIndex])
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop

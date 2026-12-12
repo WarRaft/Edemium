@@ -7,16 +7,16 @@ endfunction
 
 
 function Trig_Map_Move_Actions
-    UnitRemoveAbilityBJ(0x4130354D, udg_EM_Target)
+    UnitRemoveAbility(udg_EM_Target, 0x4130354D)
     if udg_EM_Encounter then
         udg_EM_Encounter = false
         ForGroupBJ(GetRandomSubGroup(1, udg_EM_EventGroup), function Trig_Map_Move_Func002Func003A)
     else
         udg_EM_Target = udg_Target
     endif
-    UnitRemoveAbilityBJ(0x4130345A, udg_EM_Target)
-    UnitRemoveAbilityBJ(0x4130354E, udg_EM_Target)
-    UnitAddAbilityBJ(0x4130354D, udg_EM_Target)
+    UnitRemoveAbility(udg_EM_Target, 0x4130345A)
+    UnitRemoveAbility(udg_EM_Target, 0x4130354E)
+    UnitAddAbility(udg_EM_Target, 0x4130354D)
     udg_EM_LevelDiscovered[R2I(GetUnitStateSwap(UNIT_STATE_LIFE, udg_EM_Target))] = 1
     udg_EM_TargetCV = R2I(GetUnitStateSwap(UNIT_STATE_LIFE, udg_EM_Target))
     GroupAddUnitSimple(udg_EM_Target, udg_EM_EventGroup)
@@ -26,7 +26,7 @@ function Trig_Map_Move_Actions
     EnumDestructablesInCircleBJ(50.00, udg_Point, function RemoveEnumDestructable)
     RemoveDestructable(udg_EM_Effect)
     CreateDestructableLoc(0x42303141, udg_TargetPoint, 0.00, 0.30, 0)
-    udg_EM_Effect = GetLastCreatedDestructable()
+    udg_EM_Effect = bj_lastCreatedDestructable
     if GetUnitUserData(udg_EM_Target) == 1 then
         CreateDestructableLoc(0x42303142, udg_Point, 270.00, 12.00, 0)
     else

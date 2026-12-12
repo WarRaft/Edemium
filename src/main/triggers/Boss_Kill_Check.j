@@ -41,10 +41,10 @@ function Trig_Boss_Kill_Check_Actions
     udg_LightOrbs[2] = udg_LightOrbs[2] + udg_RandomNumber
     udg_LightIterations = udg_LightIterations + udg_RandomNumber
     EnableTrigger(gg_trg_Orbs_Spawn)
-    StopMusicBJ(true)
+    StopMusic(true)
     DisableTrigger(gg_trg_Boss_II_Channel_Periodic)
     DisableTrigger(gg_trg_Boss_II_Channel_Init)
-    UnitAddAbilityBJ(0x4176756C, udg_Arct)
+    UnitAddAbility(udg_Arct, 0x4176756C)
     ConditionalTriggerExecute(gg_trg_Boss_Units_Remove)
 endfunction
 

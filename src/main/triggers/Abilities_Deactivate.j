@@ -5,32 +5,32 @@ function Trig_Abilities_Deactivate_Conditions returns boolean
 endfunction
 
 function Trig_Abilities_Deactivate_Actions
-    UnitRemoveAbilityBJ(0x41303649, GetTriggerUnit())
-    UnitAddAbilityBJ(0x4130364A, udg_Target)
-    UnitAddAbilityBJ(0x4130364B, udg_Target)
-    UnitAddAbilityBJ(0x4130364C, udg_Target)
-    UnitAddAbilityBJ(0x4130364D, udg_Target)
+    UnitRemoveAbility(GetTriggerUnit(), 0x41303649)
+    UnitAddAbility(udg_Target, 0x4130364A)
+    UnitAddAbility(udg_Target, 0x4130364B)
+    UnitAddAbility(udg_Target, 0x4130364C)
+    UnitAddAbility(udg_Target, 0x4130364D)
     if udg_AS_Value[GetUnitUserData(udg_Target)] == 1 then
         RemoveDestructable(udg_MagneticField[1])
-        DestroyTextTagBJ(udg_AS_TextNumber[1])
+        DestroyTextTag(udg_AS_TextNumber[1])
         udg_AS_Logic[1] = false
         udg_AS_Effect[1] = 0
     else
         if udg_AS_Value[GetUnitUserData(udg_Target)] == 2 then
             RemoveDestructable(udg_MagneticField[2])
-            DestroyTextTagBJ(udg_AS_TextNumber[2])
+            DestroyTextTag(udg_AS_TextNumber[2])
             udg_AS_Logic[2] = false
             udg_AS_Effect[2] = 0
         else
             if udg_AS_Value[GetUnitUserData(udg_Target)] == 3 then
                 RemoveDestructable(udg_MagneticField[3])
-                DestroyTextTagBJ(udg_AS_TextNumber[3])
+                DestroyTextTag(udg_AS_TextNumber[3])
                 udg_AS_Logic[3] = false
                 udg_AS_Effect[3] = 0
             else
                 if udg_AS_Value[GetUnitUserData(udg_Target)] == 4 then
                     RemoveDestructable(udg_MagneticField[4])
-                    DestroyTextTagBJ(udg_AS_TextNumber[4])
+                    DestroyTextTag(udg_AS_TextNumber[4])
                     udg_AS_Logic[4] = false
                     udg_AS_Effect[4] = 0
                 endif

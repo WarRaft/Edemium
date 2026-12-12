@@ -23,26 +23,26 @@ function Trig_Gen_Creeps_Func005Func002A
     if GetUnitUserData(GetEnumUnit()) == 2 then
         GroupRemoveUnitSimple(GetEnumUnit(), udg_D_Pick)
     endif
-    SetUnitManaPercentBJ(GetLastCreatedUnit(), 100)
-    SetUnitUserData(GetLastCreatedUnit(), udg_CO_CustomValue)
-    UnitAddAbilityBJ(0x41303345, GetLastCreatedUnit())
+    SetUnitManaPercentBJ(bj_lastCreatedUnit, 100)
+    SetUnitUserData(bj_lastCreatedUnit, udg_CO_CustomValue)
+    UnitAddAbility(bj_lastCreatedUnit, 0x41303345)
     RemoveLocation(udg_D_Point1)
 endfunction
 
 function Trig_Gen_Creeps_Func008A
     udg_RandomNumber = GetRandomInt(4, 5)
     ReplaceUnitBJ(GetEnumUnit(), udg_D_CreepType[udg_RandomNumber], bj_UNIT_STATE_METHOD_RELATIVE)
-    SetUnitOwner(GetLastReplacedUnitBJ(), Player(11), false)
-    SetUnitManaPercentBJ(GetLastReplacedUnitBJ(), 100)
+    SetUnitOwner(bj_lastReplacedUnit, Player(11), false)
+    SetUnitManaPercentBJ(bj_lastReplacedUnit, 100)
     if udg_D_CreepType[udg_RandomNumber] == 0x6E30304F then
-        udg_Point = GetUnitLoc(GetLastReplacedUnitBJ())
+        udg_Point = GetUnitLoc(bj_lastReplacedUnit)
         CreateNUnitsAtLoc(1, 0x68303039, Player(0), udg_Point, bj_UNIT_FACING)
         RemoveLocation(udg_Point)
-        UnitAddAbilityBJ(0x4130315A, GetLastCreatedUnit())
-        UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-        IssueTargetOrderBJ(GetLastCreatedUnit(), "firebolt", GetLastReplacedUnitBJ())
-        SetUnitUserData(GetLastReplacedUnitBJ(), 70)
-        SetUnitAnimation(GetLastReplacedUnitBJ(), "death")
+        UnitAddAbility(bj_lastCreatedUnit, 0x4130315A)
+        UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
+        IssueTargetOrder( bj_lastCreatedUnit, "firebolt", bj_lastReplacedUnit )
+        SetUnitUserData(bj_lastReplacedUnit, 70)
+        SetUnitAnimation(bj_lastReplacedUnit, "death")
     endif
 endfunction
 

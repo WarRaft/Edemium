@@ -8,6 +8,6 @@ endfunction
 
 function InitTrig_Poison_Timer
     gg_trg_Poison_Timer = CreateTrigger()
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Poison_Timer, udg_PoisonTimer)
+    TriggerRegisterTimerExpireEvent(gg_trg_Poison_Timer, udg_PoisonTimer)
     TriggerAddAction(gg_trg_Poison_Timer, function Trig_Poison_Timer_Actions)
 endfunction

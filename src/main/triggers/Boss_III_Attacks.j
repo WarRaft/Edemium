@@ -7,9 +7,9 @@ endfunction
 function Trig_Boss_III_Attacks_Actions
     udg_Point = GetUnitLoc(GetAttacker())
     CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_Point, bj_UNIT_FACING)
-    UnitAddAbilityBJ(0x41303634, GetLastCreatedUnit())
+    UnitAddAbility(bj_lastCreatedUnit, 0x41303634)
     RemoveLocation(udg_Point)
-    UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
+    UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
     udg_RandomNumber = GetRandomInt(1, 3)
     if udg_RandomNumber == 1 then
         udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Left)
@@ -20,11 +20,11 @@ function Trig_Boss_III_Attacks_Actions
             udg_CO_Point = GetRandomLocInRect(gg_rct_Boss_3_Area_Right)
         endif
     endif
-    IssuePointOrderLocBJ(GetLastCreatedUnit(), "clusterrockets", udg_CO_Point)
+    IssuePointOrderLoc( bj_lastCreatedUnit, "clusterrockets", udg_CO_Point )
     CreateNUnitsAtLoc(1, 0x68303039, Player(11), udg_CO_Point, bj_UNIT_FACING)
-    UnitApplyTimedLifeBJ(1.00, 0x42544C46, GetLastCreatedUnit())
-    UnitAddAbilityBJ(0x41303635, GetLastCreatedUnit())
-    IssueImmediateOrderBJ(GetLastCreatedUnit(), "stomp")
+    UnitApplyTimedLife(bj_lastCreatedUnit, 0x42544C46, 1.00)
+    UnitAddAbility(bj_lastCreatedUnit, 0x41303635)
+    IssueImmediateOrder( bj_lastCreatedUnit, "stomp" )
     RemoveLocation(udg_CO_Point)
 endfunction
 

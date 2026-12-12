@@ -7,7 +7,7 @@ function Trig_IG_Text_Actions
     else
         udg_IG_InfoBool = false
     endif
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     udg_IG_ItemValue[1] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 1, 1))
     udg_IG_ItemValue[2] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 2, 2))
     udg_IG_ItemValue[3] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 3, 3))
@@ -19,53 +19,53 @@ function Trig_IG_Text_Actions
         udg_IG_ItemValue[8] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 8, 8))
         udg_IG_ItemValue[9] = S2I(SubStringBJ(I2S(GetItemUserData(udg_IG_InfoItem)), 9, 9))
         if udg_IG_ItemValue[1] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[1]))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[1]))
         endif
         if udg_IG_ItemValue[2] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[2]))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[2]))
         endif
         if udg_IG_ItemValue[3] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Мудрость +" + I2S(udg_IG_ItemValue[3]))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Мудрость +" + I2S(udg_IG_ItemValue[3]))
         endif
         if udg_IG_ItemValue[4] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[4]) + "%"))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[4]) + "%"))
         endif
         if udg_IG_ItemValue[5] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[5]) + "%"))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[5]) + "%"))
         endif
         if udg_IG_ItemValue[6] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[6] * 30))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[6] * 30))
         endif
         if udg_IG_ItemValue[7] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Энергия +" + I2S(udg_IG_ItemValue[7] * 10))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Энергия +" + I2S(udg_IG_ItemValue[7] * 10))
         endif
         if udg_IG_ItemValue[8] > 1 then
-            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Регенерация здоровья +" + I2S(udg_IG_ItemValue[8]))
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Регенерация здоровья +" + I2S(udg_IG_ItemValue[8]))
         endif
         if udg_IG_ItemValue[9] > 1 then
             if udg_IG_ItemValue[9] == 2 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6758")
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6758")
             else
                 if udg_IG_ItemValue[9] == 3 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6765")
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6765")
                 else
                     if udg_IG_ItemValue[9] == 4 then
-                        DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6783")
+                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6783")
                     else
                         if udg_IG_ItemValue[9] == 5 then
-                            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6784")
+                            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6784")
                         else
                             if udg_IG_ItemValue[9] == 6 then
-                                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6785")
+                                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6785")
                             else
                                 if udg_IG_ItemValue[9] == 7 then
-                                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6786")
+                                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6786")
                                 else
                                     if udg_IG_ItemValue[9] == 8 then
-                                        DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6787")
+                                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6787")
                                     else
                                         if udg_IG_ItemValue[9] == 9 then
-                                            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6788")
+                                            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6788")
                                         endif
                                     endif
                                 endif
@@ -78,31 +78,31 @@ function Trig_IG_Text_Actions
     else
         if GetItemLevel(udg_IG_InfoItem) == 1 or GetItemLevel(udg_IG_InfoItem) == 2 then
             if udg_IG_ItemValue[1] > 1 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Атака +" + I2S(udg_IG_ItemValue[1] * 2))
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Атака +" + I2S(udg_IG_ItemValue[1] * 2))
             endif
             if udg_IG_ItemValue[2] > 1 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[2]) + "%"))
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Шанс разгрома +" + (I2S(udg_IG_ItemValue[2]) + "%"))
             endif
             if udg_IG_ItemValue[3] > 1 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Скорость атаки +" + (I2S(udg_IG_ItemValue[3] * 3) + "%"))
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Скорость атаки +" + (I2S(udg_IG_ItemValue[3] * 3) + "%"))
             endif
             if udg_IG_ItemValue[4] > 1 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[4]))
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Ловкость +" + I2S(udg_IG_ItemValue[4]))
             endif
             if udg_IG_ItemValue[6] == 2 then
-                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5180")
+                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_5180")
             else
                 if udg_IG_ItemValue[6] == 3 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5181")
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_5181")
                 else
                     if udg_IG_ItemValue[6] == 4 then
-                        DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5185")
+                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_5185")
                     else
                         if udg_IG_ItemValue[6] == 5 then
-                            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5182")
+                            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_5182")
                         else
                             if udg_IG_ItemValue[6] == 6 then
-                                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_5184")
+                                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_5184")
                             endif
                         endif
                     endif
@@ -111,29 +111,29 @@ function Trig_IG_Text_Actions
         else
             if GetItemLevel(udg_IG_InfoItem) == 3 then
                 if udg_IG_ItemValue[1] > 1 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Броня +" + I2S(udg_IG_ItemValue[1] * 2))
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Броня +" + I2S(udg_IG_ItemValue[1] * 2))
                 endif
                 if udg_IG_ItemValue[2] > 1 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[2]) + "%"))
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Шанс блока +" + (I2S(udg_IG_ItemValue[2]) + "%"))
                 endif
                 if udg_IG_ItemValue[3] > 1 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[3] * 30))
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Здоровье +" + I2S(udg_IG_ItemValue[3] * 30))
                 endif
                 if udg_IG_ItemValue[4] > 1 then
-                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[4]))
+                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "Стойкость +" + I2S(udg_IG_ItemValue[4]))
                 endif
                 if udg_IG_ItemValue[6] > 1 then
                     if udg_IG_ItemValue[6] == 2 then
-                        DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6745")
+                        DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6745")
                     else
                         if udg_IG_ItemValue[6] == 3 then
-                            DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6752")
+                            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6752")
                         else
                             if udg_IG_ItemValue[6] == 4 then
-                                DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6753")
+                                DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6753")
                             else
                                 if udg_IG_ItemValue[6] == 5 then
-                                    DisplayTimedTextToForce(GetPlayersAll(), 10.00, "TRIGSTR_6764")
+                                    DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 10.00, "TRIGSTR_6764")
                                 endif
                             endif
                         endif

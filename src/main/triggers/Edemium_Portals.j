@@ -30,10 +30,10 @@ function Trig_Edemium_Portals_Actions
         ForGroupBJ(GetRandomSubGroup(1, udg_D_Pick), function Trig_Edemium_Portals_Func006Func008A)
     else
         CreateTextTagUnitBJ("TRIGSTR_4095", udg_Arct, 0, 10.00, 100.00, 100.00, 100.00, 0)
-        SetTextTagVelocityBJ(GetLastCreatedTextTag(), 45.00, 90.00)
-        SetTextTagPermanentBJ(GetLastCreatedTextTag(), false)
-        SetTextTagLifespanBJ(GetLastCreatedTextTag(), 2.00)
-        SetTextTagFadepointBJ(GetLastCreatedTextTag(), 1.50)
+        SetTextTagVelocityBJ(bj_lastCreatedTextTag, 45.00, 90.00)
+        SetTextTagPermanent(bj_lastCreatedTextTag, false)
+        SetTextTagLifespan(bj_lastCreatedTextTag, 2.00)
+        SetTextTagFadepoint(bj_lastCreatedTextTag, 1.50)
     endif
     RemoveLocation(udg_D_Point1)
     RemoveLocation(udg_D_Point2)

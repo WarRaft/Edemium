@@ -8,7 +8,7 @@ endfunction
 
 
 function Trig_Flying_Missile_Loop_Func002Func001Func006Func003A
-    UnitDamageTargetBJ(udg_BL_Hero[udg_BL], GetEnumUnit(), udg_BL_Dmg[udg_BL], ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC)
+    UnitDamageTarget(udg_BL_Hero[udg_BL], GetEnumUnit(), udg_BL_Dmg[udg_BL], true, false, ATTACK_TYPE_NORMAL, DAMAGE_TYPE_MAGIC, WEAPON_TYPE_WHOKNOWS)
     udg_BL_Distance[udg_BL] = 0.00
 endfunction
 
@@ -31,8 +31,8 @@ function Trig_Flying_Missile_Loop_Actions
             RemoveLocation(udg_BL_Point[3])
             DestroyGroup(udg_BL_Group)
             if udg_BL_Distance[udg_BL] <= 0.00 then
-                DestroyEffectBJ(udg_BL_Effect1[udg_BL])
-                DestroyEffectBJ(udg_BL_Effect2[udg_BL])
+                DestroyEffect(udg_BL_Effect1[udg_BL])
+                DestroyEffect(udg_BL_Effect2[udg_BL])
                 KillUnit(udg_BL_Missile[udg_BL])
                 udg_BL_Skip = udg_BL_Skip - 1
                 udg_BL_Off[udg_BL] = false
@@ -49,6 +49,6 @@ endfunction
 function InitTrig_Flying_Missile_Loop
     gg_trg_Flying_Missile_Loop = CreateTrigger()
     DisableTrigger(gg_trg_Flying_Missile_Loop)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Flying_Missile_Loop, 0.03)
+    TriggerRegisterTimerEvent(gg_trg_Flying_Missile_Loop, 0.03, true)
     TriggerAddAction(gg_trg_Flying_Missile_Loop, function Trig_Flying_Missile_Loop_Actions)
 endfunction

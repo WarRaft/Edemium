@@ -10,6 +10,6 @@ endfunction
 function InitTrig_Camera_Hero
     gg_trg_Camera_Hero = CreateTrigger()
     DisableTrigger(gg_trg_Camera_Hero)
-    TriggerRegisterTimerEventPeriodic(gg_trg_Camera_Hero, 0.32)
+    TriggerRegisterTimerEvent(gg_trg_Camera_Hero, 0.32, true)
     TriggerAddAction(gg_trg_Camera_Hero, function Trig_Camera_Hero_Actions)
 endfunction

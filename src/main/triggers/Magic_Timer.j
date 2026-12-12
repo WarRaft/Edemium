@@ -8,6 +8,6 @@ endfunction
 
 function InitTrig_Magic_Timer
     gg_trg_Magic_Timer = CreateTrigger()
-    TriggerRegisterTimerExpireEventBJ(gg_trg_Magic_Timer, udg_EnchantCritTimer)
+    TriggerRegisterTimerExpireEvent(gg_trg_Magic_Timer, udg_EnchantCritTimer)
     TriggerAddAction(gg_trg_Magic_Timer, function Trig_Magic_Timer_Actions)
 endfunction

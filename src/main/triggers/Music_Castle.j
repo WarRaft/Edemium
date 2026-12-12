@@ -1,8 +1,8 @@
 trigger gg_trg_Music_Castle = null
 
 function Trig_Music_Castle_Actions
-    StopMusicBJ(false)
-    ClearMapMusicBJ()
+    StopMusic(false)
+    ClearMapMusic()
     udg_RandomNumber = GetRandomInt(1, 4)
     if udg_RandomNumber == 1 then
         PlayMusic("/Edemium/MusicCastle1.mp3")

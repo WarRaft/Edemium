@@ -14,7 +14,7 @@ function Trig_CodeGen_Load_3_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_LoadCount = udg_LoadCount + 1
-        udg_EM_LevelCV[GetForLoopIndexA()] = udg_Load[udg_LoadCount]
+        udg_EM_LevelCV[bj_forLoopAIndex] = udg_Load[udg_LoadCount]
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     ConditionalTriggerExecute(gg_trg_CodeGen_Load_4)

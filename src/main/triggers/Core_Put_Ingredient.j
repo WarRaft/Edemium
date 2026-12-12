@@ -13,19 +13,19 @@ function Trig_Core_Put_Ingredient_Actions
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        RemoveItemFromStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003)
-        if udg_CC_Ingredient[GetForLoopIndexA()] > 0 then
-            AddItemToStockBJ(udg_CC_IngredientItem[GetForLoopIndexA()], gg_unit_h00F_0003, udg_CC_Ingredient[GetForLoopIndexA()], udg_CC_Ingredient[GetForLoopIndexA()])
+        RemoveItemFromStockBJ(udg_CC_IngredientItem[bj_forLoopAIndex], gg_unit_h00F_0003)
+        if udg_CC_Ingredient[bj_forLoopAIndex] > 0 then
+            AddItemToStockBJ(udg_CC_IngredientItem[bj_forLoopAIndex], gg_unit_h00F_0003, udg_CC_Ingredient[bj_forLoopAIndex], udg_CC_Ingredient[bj_forLoopAIndex])
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     bj_forLoopAIndex = 1
     bj_forLoopAIndexEnd = 9
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-        if udg_CC_IngredientAdded[GetForLoopIndexA()] > 0 then
-            DisplayTimedTextToForce(GetPlayersAll(), 999.00, udg_CC_IngredientName[GetForLoopIndexA()] + (": " + I2S(udg_CC_IngredientAdded[GetForLoopIndexA()])))
+        if udg_CC_IngredientAdded[bj_forLoopAIndex] > 0 then
+            DisplayTimedTextToForce(bj_FORCE_ALL_PLAYERS, 999.00, udg_CC_IngredientName[bj_forLoopAIndex] + (": " + I2S(udg_CC_IngredientAdded[bj_forLoopAIndex])))
         endif
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop

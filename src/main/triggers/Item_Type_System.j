@@ -3,7 +3,7 @@ integer udg_Slot_Integer = 0
 trigger gg_trg_Item_Type_System = null
 
 function Trig_Item_Type_System_Conditions returns boolean
-    return GetIssuedOrderIdBJ() != String2OrderIdBJ("creepheal") and GetItemType(GetOrderTargetItem()) == ITEM_TYPE_CHARGED
+    return GetIssuedOrderId() != String2OrderIdBJ("creepheal") and GetItemType(GetOrderTargetItem()) == ITEM_TYPE_CHARGED
 endfunction
 
 function Trig_Item_Type_System_Actions
@@ -22,8 +22,8 @@ function Trig_Item_Type_System_Actions
             bj_forLoopAIndexEnd = 6
             loop
                 exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 1 then
-                    UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
+                if GetItemLevel(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex)) == 1 then
+                    UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex), udg_Arct)
                     UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                 endif
                 bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -45,8 +45,8 @@ function Trig_Item_Type_System_Actions
                 bj_forLoopAIndexEnd = 6
                 loop
                     exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                    if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 2 then
-                        UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
+                    if GetItemLevel(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex)) == 2 then
+                        UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex), udg_Arct)
                         UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                     endif
                     bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -68,8 +68,8 @@ function Trig_Item_Type_System_Actions
                     bj_forLoopAIndexEnd = 6
                     loop
                         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                        if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 3 then
-                            UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
+                        if GetItemLevel(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex)) == 3 then
+                            UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex), udg_Arct)
                             UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                         endif
                         bj_forLoopAIndex = bj_forLoopAIndex + 1
@@ -91,8 +91,8 @@ function Trig_Item_Type_System_Actions
                         bj_forLoopAIndexEnd = 6
                         loop
                             exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
-                            if GetItemLevel(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA())) == 4 then
-                                UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, GetForLoopIndexA()), udg_Arct)
+                            if GetItemLevel(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex)) == 4 then
+                                UnitRemoveItemSwapped(UnitItemInSlotBJ(udg_Arct, bj_forLoopAIndex), udg_Arct)
                                 UnitAddItemSwapped(GetOrderTargetItem(), udg_Arct)
                             endif
                             bj_forLoopAIndex = bj_forLoopAIndex + 1

@@ -3,7 +3,7 @@ trigger gg_trg_Gen_Events = null
 function Trig_Gen_Events_Func002Func001Func001Func005A
     udg_Point = GetUnitLoc(GetEnumUnit())
     CreateNUnitsAtLoc(1, 0x6E303048, Player(PLAYER_NEUTRAL_PASSIVE), udg_Point, bj_UNIT_FACING)
-    SetUnitUserData(GetLastCreatedUnit(), 100)
+    SetUnitUserData(bj_lastCreatedUnit, 100)
     RemoveLocation(udg_Point)
 endfunction
 
@@ -18,8 +18,8 @@ function Trig_Gen_Events_Actions
         SetDayNightModels("", "")
         SetTerrainFogExBJ(0, 0.00, 4000.00, 0.50, 0.00, 0.00, 0.00)
         StartTimerBJ(udg_DungeonDarkTimer, false, 120.00 + I2R(GetHeroStatBJ(bj_HEROSTAT_STR, udg_Arct, true)))
-        CreateTimerDialogBJ(GetLastCreatedTimerBJ(), "TRIGSTR_6730")
-        udg_DungeonDarkTimerWindow = GetLastCreatedTimerDialogBJ()
+        CreateTimerDialogBJ(bj_lastStartedTimer, "TRIGSTR_6730")
+        udg_DungeonDarkTimerWindow = bj_lastCreatedTimerDialog
         EnableTrigger(gg_trg_Dungeon_Dark)
     else
         if GetUnitUserData(udg_EM_Target) == 72 then
@@ -40,7 +40,7 @@ function Trig_Gen_Events_Actions
             else
                 if GetUnitUserData(udg_EM_Target) == 74 then
                     udg_DungeonDeadlyCleansing = 3
-                    UnitAddAbilityBJ(0x41303348, udg_Arct)
+                    UnitAddAbility(udg_Arct, 0x41303348)
                     EnableTrigger(gg_trg_Dungeon_Deadly)
                 endif
             endif

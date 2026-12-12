@@ -1,15 +1,15 @@
 trigger gg_trg_Map_Enter = null
 
 function Trig_Map_Enter_Conditions returns boolean
-    return GetClickedButtonBJ() == udg_DialogButton[1]
+    return GetClickedButton() == udg_DialogButton[1]
 endfunction
 
 function Trig_Map_Enter_Actions
     VolumeGroupSetVolumeBJ(SOUND_VOLUMEGROUP_FIRE, 0.00)
     CinematicFadeBJ(bj_CINEFADETYPE_FADEIN, 2.00, "ReplaceableTextures\\CameraMasks\\Black_mask.blp", 0, 0, 0, 0)
-    ClearTextMessagesBJ(GetPlayersAll())
+    ClearTextMessagesBJ(bj_FORCE_ALL_PLAYERS)
     SetDayNightModels("Environment\\DNC\\DNCLordaeron\\DNCLordaeronTerrain\\DNCLordaeronTerrain.mdl", "Environment\\DNC\\DNCLordaeron\\DNCLordaeronUnit\\DNCLordaeronUnit.mdl")
-    ResetTerrainFogBJ()
+    ResetTerrainFog()
     EnableTrigger(gg_trg_Trees_Camera_Off)
     udg_Point = GetRectCenter(gg_rct_Stop_Unit)
     SetUnitPositionLoc(udg_Arct, udg_Point)
@@ -41,12 +41,12 @@ function Trig_Map_Enter_Actions
     SelectUnitSingle(udg_EM_Target)
     udg_CameraDistance = 1150
     udg_CameraAngle = 275
-    UnitAddAbilityBJ(0x4130354D, udg_EM_Target)
+    UnitAddAbility(udg_EM_Target, 0x4130354D)
 endfunction
 
 function InitTrig_Map_Enter
     gg_trg_Map_Enter = CreateTrigger()
-    TriggerRegisterDialogEventBJ(gg_trg_Map_Enter, udg_TeleportDialog)
+    TriggerRegisterDialogEvent(gg_trg_Map_Enter, udg_TeleportDialog)
     TriggerAddCondition(gg_trg_Map_Enter, Condition(function Trig_Map_Enter_Conditions))
     TriggerAddAction(gg_trg_Map_Enter, function Trig_Map_Enter_Actions)
 endfunction

@@ -1,7 +1,7 @@
 trigger gg_trg_Exp = null
 
 function Trig_Exp_Actions
-    AddHeroXPSwapped(100, gg_unit_H000_0004, false)
+    AddHeroXP(gg_unit_H000_0004, 100, false)
 endfunction
 
 function InitTrig_Exp

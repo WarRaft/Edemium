@@ -28,7 +28,7 @@ function Trig_CodeGen_Save_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_AS_AbilityLVL[GetForLoopIndexB()]
+        udg_Save[udg_SaveCount] = udg_AS_AbilityLVL[bj_forLoopBIndex]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -36,7 +36,7 @@ function Trig_CodeGen_Save_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_AS_AbilityEXP[GetForLoopIndexB()]
+        udg_Save[udg_SaveCount] = udg_AS_AbilityEXP[bj_forLoopBIndex]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopBIndex = 1
@@ -44,7 +44,7 @@ function Trig_CodeGen_Save_2_Actions
     loop
         exitwhen bj_forLoopBIndex > bj_forLoopBIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = udg_AS_AbilityStudied[GetForLoopIndexB()]
+        udg_Save[udg_SaveCount] = udg_AS_AbilityStudied[bj_forLoopBIndex]
         bj_forLoopBIndex = bj_forLoopBIndex + 1
     endloop
     bj_forLoopAIndex = 1
@@ -52,7 +52,7 @@ function Trig_CodeGen_Save_2_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Item = UnitItemInSlotBJ(udg_Hero, GetForLoopIndexA())
+        udg_Item = UnitItemInSlotBJ(udg_Hero, bj_forLoopAIndex)
         udg_Save[udg_SaveCount] = CodeGen_ConvertItem(GetItemTypeId(udg_Item))
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
@@ -61,7 +61,7 @@ function Trig_CodeGen_Save_2_Actions
     loop
         exitwhen bj_forLoopAIndex > bj_forLoopAIndexEnd
         udg_SaveCount = udg_SaveCount + 1
-        udg_Save[udg_SaveCount] = GetItemUserData(UnitItemInSlotBJ(udg_Hero, GetForLoopIndexA()))
+        udg_Save[udg_SaveCount] = GetItemUserData(UnitItemInSlotBJ(udg_Hero, bj_forLoopAIndex))
         bj_forLoopAIndex = bj_forLoopAIndex + 1
     endloop
     udg_SaveCount = udg_SaveCount + 1
