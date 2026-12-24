@@ -3,3 +3,4 @@ build/
 .wc3/
 .backup/
 .idea/
+.generated/
