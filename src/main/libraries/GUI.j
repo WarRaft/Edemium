@@ -24,9 +24,11 @@ function HideInterface
     Place(BlzGetOriginFrame(ORIGIN_FRAME_PEON_BAR, 0), FRAMEPOINT_BOTTOMLEFT, FRAMEPOINT_BOTTOMLEFT, 1.0, 1.0)
     Place(BlzGetOriginFrame(ORIGIN_FRAME_HERO_BAR, 0), FRAMEPOINT_TOPLEFT, FRAMEPOINT_TOPLEFT, 1.0, 0.0)
     Place(BlzGetOriginFrame(ORIGIN_FRAME_TIME_OF_DAY_INDICATOR, 0), FRAMEPOINT_BOTTOMLEFT, FRAMEPOINT_BOTTOMLEFT, 1.0, 1.0)
-    // The unit's (the hero's) details: above the screen.
-    BlzFrameClearAllPoints(BlzGetFrameByName("SimpleInfoPanelUnitDetail", 0))
-    Place(BlzGetFrameByName("SimpleInfoPanelUnitDetail", 0), FRAMEPOINT_BOTTOMRIGHT, FRAMEPOINT_TOPLEFT, 1.0, 0.0)
+    // The clock's tooltip (nameless: the clock's one child).
+    Place(BlzFrameGetChild(BlzGetOriginFrame(ORIGIN_FRAME_TIME_OF_DAY_INDICATOR, 0), 0), FRAMEPOINT_TOP, FRAMEPOINT_TOP, 1.0, 0.0)
+    // The inventory's cover, shown for a unit without one (nameless: after
+    // the info bar's six panels and its items).
+    Place(BlzFrameGetChild(BlzGetOriginFrame(ORIGIN_FRAME_INFO_BAR, 0), 7), FRAMEPOINT_BOTTOMRIGHT, FRAMEPOINT_TOPLEFT, 1.0, 0.0)
 endfunction
 
 function EditBlackBorders takes real upperHeight, real bottomHeight
