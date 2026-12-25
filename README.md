@@ -78,10 +78,6 @@ found while checking it, 2026-12-25:
   Wanted: said that the extension is older, and to reload the window.
 - **The version doesn't tell the build:** the binary with the fixes says
   `0.0.49 (bc94b5f)`, a commit made before them, so it can't be told from
-  one without them. Wanted: a mark of changes not committed, or the
-  build's time.
-- **Not checked by hand:** in the layers view only the selected frame is
-  dragged (wc3-run `43a81c8`): read in the code, not tried with a mouse.
-- **This map, not the tools:** with `BlzGetLocalClientWidth`/`Height` in
-  logical pixels (a window of 1440x1080 points) the buttons Инфо, Меню,
-  Лог are cut by the screen's bottom edge. Why isn't looked into.
+  one without them. 0.0.50 names its own commit, but wc3-rs's
+  `cli/build.rs` still takes only `HEAD`. Wanted: a mark of changes not committed (wc3-mcp's
+  and wc3-run's too), or the build's time.
