@@ -67,60 +67,21 @@ with WC3: Build Map (`build/map.w3x`, not in git).
 ## wc3-rs and its MCP: to fix, found here
 
 This map is where [wc3-rs](../wc3-rs), its MCP server
-([wc3-mcp](../wc3-mcp)) and [wc3-run](../wc3-run) are tried. Its interface
-(moved from a memory hack to jvm's frame natives) checked through the
-tools against a screenshot, 2026-12-24, wc3 0.0.46.
+([wc3-mcp](../wc3-mcp)) and [wc3-run](../wc3-run) are tried. The list is
+temporary: what's fixed (and checked here) is taken out of it, and with
+the last one the section goes. The first list (2026-12-24) is fixed;
+found while checking it, 2026-12-25:
 
-The list is temporary: what's fixed (and checked here) is taken out of
-it, and with the last one the section goes.
-
-What worked: `ui_frames` gave every frame's rectangle, points and native
-(`origin`), enough to compare to the pixel.
-
-- **`ui_start` answers too early:** on the loading screen (20 frames; the
-  map's own, about 1500, come later), so the caller sleeps and guesses.
-  Wanted: wait for the map's UI, or say in `status` which it is.
-- **The game can't be seen or pressed:** no tool gives its picture, none
-  clicks a button or a dialog. At the start the user had to press a button
-  by hand (`press_key=0` was in the map; what asked for it isn't looked
-  into), and moved the world's frame (`CWorldFrameWar3`) in the layers
-  view by accident: the world was gone from the screen. Wanted: a
-  picture, a click, a change of Edit UI undone, and a frame not dragged
-  before it's meant.
-- **`ui_frames` `shown`** goes by the frame's own flag: what's inside a
-  hidden dialog (Log, Alliances ...) is given as shown. 827 frames, 108
-  thousand characters, more than a client takes. Wanted: shown with all
-  its parents; a frame's subtree alone; an offset.
-- **Names `ui_frames` gives aren't taken back:** `children` has
-  `ORIGIN_FRAME_INFO_BAR 0`, but `frame` refuses it and `find` finds
-  nothing: only the id, which is another each run.
-- **A nameless frame's way isn't said:** the inventory's cover is
-  `BlzFrameGetChild(BlzGetOriginFrame(ORIGIN_FRAME_INFO_BAR, 0), 7)`, but
-  the answer has no `origin` for it, and `children` can't be counted (a
-  simple frame's regions are among them, the order is another).
-- **`jass_natives` doesn't know jvm's:** in a project with `script=jvm`,
-  `ORIGIN_FRAME` gives 0 (only common.j, Blizzard.j, common.ai are read),
-  though the build and `code_check` know them.
-- **`project_build` `compare`** refuses a build with `script=jvm` ("no
-  war3map.j in it": its script is `war3map.jvm`), and nothing is built.
-- **`ui_start` takes `project`** for what it works on; by wc3-mcp's
-  rule (its README, Rules) it's `path` (as `test_map`).
-- **wc3-run: `BlzGetLocalClientWidth`/`Height` in logical pixels**
-  (decided by the user, 2026-12-24; not done). Now they're the display's
-  own: 2880 for a window of 1440 points at scale 2, so a map that lays its
-  UI out in pixels (`src/main/libraries/GUI.j`: `i * 0.8 / BlzGetLocalClientWidth()`)
-  has it half the size. A map asks the size to lay out by it, and frames
-  are placed in 0.8 × 0.6 anyway: nothing gets less sharp. To do in wc3-run:
-  - `src/game/frames.rs`: `client_width`, `client_height` divided by
-    `host::scale()`, rounded; only these two;
-  - left in the display's pixels: `frames::window()` (`frame_cage.rs`
-    uses it) and the size the game itself is told (its display modes, the
-    back buffer);
-  - said in `jvm.j` by the two natives and in wc3-run's README; the test
-    map `frames` (`window [...]`) expects the logical size;
-  - if a map ever needs the display's pixels: a native of its own giving
-    the scale.
-
-  Check: this map in a window of 1440x1080 points at scale 2 gets 1440 and
-  1080, its health bar (400 pixels) is 400 points wide, `ui_frames` gives
-  it 0.2222 of 0.8 (0.1111 now). The map's code stays as it is.
+- **A new MCP server with an older extension** (VS Code not reloaded since
+  the extension changed): `ui_start` fails with `undefined: no wc3.bni
+  there` (the older bridge reads `project`, the server sends `path`).
+  Wanted: said that the extension is older, and to reload the window.
+- **The version doesn't tell the build:** the binary with the fixes says
+  `0.0.49 (bc94b5f)`, a commit made before them, so it can't be told from
+  one without them. Wanted: a mark of changes not committed, or the
+  build's time.
+- **Not checked by hand:** in the layers view only the selected frame is
+  dragged (wc3-run `43a81c8`): read in the code, not tried with a mouse.
+- **This map, not the tools:** with `BlzGetLocalClientWidth`/`Height` in
+  logical pixels (a window of 1440x1080 points) the buttons Инфо, Меню,
+  Лог are cut by the screen's bottom edge. Why isn't looked into.
